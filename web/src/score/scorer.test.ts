@@ -1,0 +1,99 @@
+/** Golden fixtures: 6 hand-written records x 2 profiles. Asserts ordering and exclusions, not exact numbers. */
+import { describe, expect, it } from 'vitest';
+import type { JobRecord } from '../data/types';
+import type { Profile } from '../profile/types';
+import { companyKey } from './text';
+import { compileProfile, scoreAll, scoreRecord, titleLevel, VOCAB } from './scorer';
+
+function fids(...terms: string[]): number[] {
+  return terms.map((t) => {
+    const id = VOCAB.indexOf(t);
+    if (id < 0) throw new Error(`not in vocab: ${t}`);
+    return id;
+  });
+}
+
+function rec(i: string, t: string, c: string, l: string, f: number[], extra: Partial<JobRecord> = {}): JobRecord {
+  return { i, t, c, l, r: 0, u: `https://example.com/${i}`, s: 'c', v: null, g: 'in', f, x: '', d: '2026-12-25', ...extra };
+}
+
+const R1 = rec('r1', 'Head of Product', 'Paylane', 'Bengaluru, India',
+  fids('roadmap', 'product strategy', 'fintech', 'lending', '0 to 1', 'ownership'));
+const R2 = rec('r2', 'Chief of Staff to the CEO', 'Northwind', 'Mumbai',
+  fids("founder's office", 'okrs', 'startup'), { s: 'v', v: 'Example Ventures' });
+const R3 = rec('r3', 'Senior Backend Engineer', 'Cloudloom', 'Remote (Worldwide)',
+  fids('python', 'kubernetes', 'distributed systems', 'ownership', 'low latency'), { r: 1, g: 'rm' });
+const R4 = rec('r4', 'Software Engineer', 'Acme Technologies Pvt. Ltd.', 'Bengaluru',
+  fids('java', 'aws', 'mysql', 'docker'));
+const R5 = rec('r5', 'Senior Product Manager', 'Stackbay', 'Remote - United States',
+  fids('roadmap', 'metrics', 'b2b saas'), { r: 1, g: 'rm' });
+const R6 = rec('r6', 'Backend Engineering Intern', 'Tinkerly', 'Pune', fids('python', 'node.js'));
+const RECORDS = [R1, R2, R3, R4, R5, R6];
+
+const base: Profile = {
+  families: [], titleTermOverrides: {}, seniority: [], cities: [], remoteIndia: false, globalRemote: false,
+  relocate: false, indiaFirst: 1, sectors: [], neverTitles: [], neverCompanies: [], createdAt: '2026-12-25',
+};
+
+/** A Bengaluru product leader open to founder's-office roles, India first, into fintech. */
+const PRODUCT_LEAD: Profile = {
+  ...base, families: ['product', 'founders_office'], seniority: ['senior', 'lead', 'director'],
+  cities: ['Bengaluru'], indiaFirst: 1, sectors: ['fintech'],
+};
+
+/** A mid/senior engineer who wants global remote work and never wants Acme or internships. */
+const REMOTE_ENGINEER: Profile = {
+  ...base, families: ['engineering'], seniority: ['mid', 'senior'], globalRemote: true, indiaFirst: 0,
+  neverCompanies: ['ACME'], neverTitles: ['intern'],
+};
+
+const order = (p: Profile) => scoreAll(RECORDS, p).map((r) => r.i);
+
+describe('scorer golden fixtures', () => {
+  it('ranks a product leader profile', () => {
+    expect(order(PRODUCT_LEAD)).toEqual(['r1', 'r2', 'r5']); // engineering roles do not match at all
+    const [top] = scoreAll(RECORDS, PRODUCT_LEAD);
+    expect(top.family).toBe('product');
+    expect(top.score).toBeGreaterThanOrEqual(75);
+    expect(top.reason).toMatch(/^Product · .*fintech.* · asks: .* · Bengaluru$/);
+  });
+
+  it('applies the VC-board boost for founders-office profiles', () => {
+    const cp = compileProfile(PRODUCT_LEAD);
+    const vc = scoreRecord(R2, cp)!;
+    const plain = scoreRecord({ ...R2, s: 'c', v: null }, cp)!;
+    expect(vc.score - plain.score).toBe(3);
+    expect(vc.reason).toMatch(/VC portfolio$/);
+    expect(vc.family).toBe('founders_office');
+  });
+
+  it('ranks a remote engineer profile and applies never-show exclusions', () => {
+    expect(order(REMOTE_ENGINEER)).toEqual(['r3']);
+    // Without the exclusions: remote senior role > onsite India role (remote-only seeker) > internship.
+    expect(order({ ...REMOTE_ENGINEER, neverCompanies: [], neverTitles: [] })).toEqual(['r3', 'r4', 'r6']);
+  });
+
+  it('drops titles hit by the family exclude_terms', () => {
+    const cp = compileProfile({ ...REMOTE_ENGINEER, neverCompanies: [] });
+    expect(scoreRecord({ ...R4, t: 'Sales Engineer' }, cp)).toBeNull();
+    expect(scoreRecord(R4, cp)).not.toBeNull();
+  });
+
+  it('ranks levels outside the selection lower but never removes them', () => {
+    const cp = compileProfile({ ...PRODUCT_LEAD, seniority: ['director'] });
+    const head = scoreRecord(R1, cp)!;
+    const pm = scoreRecord({ ...R1, t: 'Product Manager' }, cp)!;
+    expect(pm).not.toBeNull();
+    expect(head.score).toBeGreaterThan(pm.score);
+  });
+
+  it('normalises company names and title levels', () => {
+    expect(companyKey('Acme Technologies Pvt. Ltd.')).toBe(companyKey('ACME'));
+    expect(companyKey('The Company')).toBe('thecompany');
+    expect(titleLevel('senior product manager')[0]).toBe('senior');
+    expect(titleLevel('product manager')[0]).toBe('mid');
+    expect(titleLevel('engineering manager')[0]).toBe('lead');
+    expect(titleLevel('associate director product')[0]).toBe('director');
+    expect(titleLevel('backend engineering intern')[0]).toBe('intern');
+  });
+});

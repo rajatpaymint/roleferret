@@ -1,0 +1,358 @@
+/**
+ * Profile-driven job scorer (spec §3.2), a port of the portal's scorer.py `score_job` and
+ * `apply_source_rules` to the compact record. Weights: track 30, domain 20, asks 20, seniority 10,
+ * location 20, plus a +3 VC-board boost. Returns null for jobs that match no selected family or that
+ * the profile excludes.
+ */
+import familiesJson from '../../../shared/families.json';
+import vocabJson from '../../../shared/vocab.json';
+import type { JobRecord } from '../data/types';
+import { LEVELS, type Level, type Profile } from '../profile/types';
+import { CITY_ALIASES, INDIA_TERMS, lnorm, NON_INDIA_REGIONS, REMOTE_TERMS, UNKNOWN_LOCATIONS } from './geo';
+import { companyKey, Matcher, termRe, tnorm } from './text';
+
+export interface Family {
+  id: string;
+  label: string;
+  title_terms: string[];
+  domain_terms: string[];
+  ask_terms: string[];
+  exclude_terms: string[];
+}
+
+export interface FamilyLibrary {
+  version: number;
+  families: Family[];
+  sectors: Record<string, string[]>;
+  generic_title_terms: string[];
+}
+
+export const LIBRARY = familiesJson as FamilyLibrary;
+export const VOCAB = vocabJson as string[];
+export const FAMILIES: Family[] = LIBRARY.families;
+export const SECTORS: string[] = Object.keys(LIBRARY.sectors);
+
+export interface ScoreResult {
+  /** record id */
+  i: string;
+  score: number;
+  /** matched family id */
+  family: string;
+  reason: string;
+}
+
+/** Tunables. The weights are the portal's; the description shares are a little more generous than
+ * the portal's 0.4 cap because the vocabulary is curated (no free-text boilerplate matching). */
+export const WEIGHTS = { track: 30, domain: 20, asks: 20, seniority: 10, location: 20 };
+const DESC_ONLY_TRACK = 0.3; // track factor when only the description (feature ids) matched
+const DESC_ONLY_MIN = 3; // domain-term hits needed for a description-only family match
+const DESC_CAP = 0.7; // max share of domain / asks that description hits alone can earn
+const DOMAIN_DENOM = { title: 3, desc: 6 };
+const ASKS_DENOM = { title: 4, desc: 5 };
+const SHORT_DESC_IDS = 3; // fewer feature ids than this = short or missing description
+const SHORT_DESC_CREDIT = 0.4; // neutral description share for short descriptions with a title hit
+const VC_BOARD_BOOST = 3;
+const VC_BOOST_FAMILIES = new Set(['vc_investing', 'founders_office']);
+const TITLE_STRIP = ['office of the cto', 'office of the cfo', 'office of the cpo'].map((p) => termRe(tnorm(p)));
+
+// Individual-contributor rule (profile.leadershipOnly), from the portal's ic_engineering config.
+const IC_TITLES = new Matcher(['engineer', 'developer', 'sde', 'scientist']);
+const IC_LEADERSHIP = new Matcher(['head', 'director', 'vp', 'vice president', 'chief', 'principal', 'staff', 'manager']);
+const IC_FOUNDING = new Matcher(['founding']);
+const FOUNDING_IC_FACTOR = 0.5;
+
+// Seniority detection on the normalised title. The highest level found wins, except intern.
+const SEN_INTERN = new Matcher(['intern', 'internship', 'trainee', 'apprentice']);
+const SEN_DIRECTOR = new Matcher([
+  'director', 'vp', 'svp', 'evp', 'vice president', 'head', 'chief', 'cto', 'ceo', 'cfo', 'coo', 'cpo', 'cmo', 'cro',
+  'cbo', 'chro', 'founder', 'co-founder', 'cofounder', 'general manager', 'managing director', 'general partner',
+  'managing partner', 'venture partner', 'investment partner', 'operating partner', 'country manager', 'president',
+]);
+const SEN_LEAD = new Matcher(['lead', 'manager', 'staff', 'principal', 'architect', 'senior manager', 'team lead']);
+/** "<function> manager" titles that are usually mid-level ICs, not people managers. */
+const ROLE_MANAGER = new Matcher([
+  'product manager', 'account manager', 'project manager', 'program manager', 'relationship manager',
+  'community manager', 'success manager', 'territory manager', 'brand manager', 'category manager',
+  'marketing manager', 'content manager', 'social media manager', 'campaign manager', 'implementation manager',
+  'onboarding manager', 'partner manager', 'partnerships manager', 'office manager', 'crm manager', 'growth manager',
+]);
+const SEN_SENIOR = new Matcher(['senior', 'sr', 'sr.', 'iii', 'iv', 'senior associate']);
+const SEN_ENTRY = new Matcher(['junior', 'jr', 'jr.', 'associate', 'graduate', 'fresher', 'new grad', 'entry level', 'entry-level']);
+
+/** Seniority level of a normalised title, and whether any level word was present. */
+export function titleLevel(title: string): [Level, boolean] {
+  if (SEN_INTERN.any(title)) return ['intern', true];
+  if (SEN_DIRECTOR.any(title)) return ['director', true];
+  const senior = SEN_SENIOR.any(title);
+  const entry = SEN_ENTRY.any(title);
+  if (SEN_LEAD.any(title)) {
+    // "Product Manager" is a mid IC role; "Senior Product Manager" senior; "Associate PM" entry.
+    const leadWords = title.replace(/\bmanager\b/g, ' ');
+    const stillLead = ROLE_MANAGER.any(title) ? SEN_LEAD.any(leadWords) : true;
+    if (stillLead) return ['lead', true];
+    return [senior ? 'senior' : entry ? 'entry' : 'mid', true];
+  }
+  if (senior) return ['senior', true];
+  if (entry) return ['entry', true];
+  return ['mid', false];
+}
+
+interface CompiledFamily {
+  id: string;
+  label: string;
+  title: Matcher;
+  exclude: Matcher;
+  famDomain: Set<number>; // family domain term ids (for the family match)
+  domain: Set<number>; // family domain + selected sector term ids (for the domain component)
+  asks: Set<number>;
+}
+
+export interface CompiledProfile {
+  families: CompiledFamily[];
+  vcBoost: boolean;
+  neverTitles: Matcher;
+  neverCompanies: Set<string>;
+  cities: Matcher;
+  hasCities: boolean;
+  levels: Set<Level>;
+  leadershipOnly: boolean;
+  remoteIndia: boolean;
+  globalRemote: boolean;
+  relocate: boolean;
+  indiaFirst: number;
+  vocab: string[];
+  /** lazily filled: normalised vocab term and its word-bounded regex, by term id */
+  vocabNorm: (string | undefined)[];
+  vocabRe: (RegExp | undefined)[];
+}
+
+const INDIA = new Matcher(INDIA_TERMS, lnorm);
+const REMOTE = new Matcher(REMOTE_TERMS, lnorm);
+const NON_INDIA = new Matcher(NON_INDIA_REGIONS, lnorm);
+
+function ids(terms: readonly string[], index: Map<string, number>): number[] {
+  const out: number[] = [];
+  for (const t of terms) {
+    const id = index.get(t.trim().toLowerCase());
+    if (id !== undefined) out.push(id);
+  }
+  return out;
+}
+
+/** Precompute everything that depends only on the profile, once per scoring pass. */
+export function compileProfile(profile: Profile, library: FamilyLibrary = LIBRARY, vocab: string[] = VOCAB): CompiledProfile {
+  const index = new Map<string, number>();
+  vocab.forEach((t, i) => index.set(t.trim().toLowerCase(), i));
+  const sectorIds = (profile.sectors || []).flatMap((s) => ids(library.sectors[s] || [], index));
+  const byId = new Map(library.families.map((f) => [f.id, f]));
+  const families: CompiledFamily[] = [];
+  for (const id of profile.families || []) {
+    const f = byId.get(id);
+    if (!f) continue;
+    const override = profile.titleTermOverrides?.[id];
+    const famDomain = new Set(ids(f.domain_terms, index));
+    families.push({
+      id,
+      label: f.label,
+      title: new Matcher(override && override.length ? override : f.title_terms),
+      exclude: new Matcher(f.exclude_terms),
+      famDomain,
+      domain: new Set([...famDomain, ...sectorIds]),
+      asks: new Set(ids(f.ask_terms, index)),
+    });
+  }
+  const cityTerms = (profile.cities || []).flatMap((c) => CITY_ALIASES[c] || [c]);
+  return {
+    families,
+    vcBoost: families.some((f) => VC_BOOST_FAMILIES.has(f.id)),
+    neverTitles: new Matcher(profile.neverTitles || []),
+    neverCompanies: new Set((profile.neverCompanies || []).map(companyKey).filter(Boolean)),
+    cities: new Matcher(cityTerms, lnorm),
+    hasCities: cityTerms.length > 0,
+    levels: new Set((profile.seniority || []).filter((l) => LEVELS.includes(l))),
+    leadershipOnly: !!profile.leadershipOnly,
+    remoteIndia: !!profile.remoteIndia,
+    globalRemote: !!profile.globalRemote,
+    relocate: !!profile.relocate,
+    indiaFirst: Math.min(1, Math.max(0, Number.isFinite(profile.indiaFirst) ? profile.indiaFirst : 1)),
+    vocab,
+    vocabNorm: [],
+    vocabRe: [],
+  };
+}
+
+function normTitle(raw: string): string {
+  const t = tnorm(raw);
+  if (!t.includes('office of')) return t;
+  let out = t;
+  for (const rx of TITLE_STRIP) out = out.replace(rx, ' ');
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+/** Everything about a record that does not depend on the profile. Cached per record object, so the
+ * wizard's live preview and filter changes rescore without redoing the text work. */
+interface Prepared {
+  title: string;
+  level: Level;
+  levelKnown: boolean;
+  /** companyKey, computed on first use (only profiles with never-show companies need it) */
+  company?: string;
+  loc: string;
+  india: boolean;
+  remote: boolean;
+  nonIndia: boolean;
+  first: string;
+}
+
+const PREPARED = new WeakMap<JobRecord, Prepared>();
+
+export function prepare(rec: JobRecord): Prepared {
+  let p = PREPARED.get(rec);
+  if (p) return p;
+  const title = normTitle(rec.t);
+  const [level, levelKnown] = titleLevel(title);
+  let loc = lnorm(rec.l);
+  if (UNKNOWN_LOCATIONS.has(loc)) loc = '';
+  p = {
+    title,
+    level,
+    levelKnown,
+    loc,
+    // The ATS remote flag is unreliable, so trust the location text when there is one.
+    remote: REMOTE.any(loc) || (rec.r === 1 && !loc),
+    india: INDIA.any(loc) || (!loc && rec.g === 'in'),
+    nonIndia: NON_INDIA.any(loc),
+    first: (rec.l || '').split(/[,·]/)[0].trim() || 'India',
+  };
+  PREPARED.set(rec, p);
+  return p;
+}
+
+/** Title hits count fully; description-only hits are capped; desc_floor is the neutral share used for
+ * short descriptions. */
+function component(tHits: number, dHits: number, denom: { title: number; desc: number }, floor: number): number {
+  return Math.min(1, tHits / denom.title + Math.max(floor, Math.min(DESC_CAP, dHits / denom.desc)));
+}
+
+/** Split the record's feature ids in `set` into title hits and description-only hits (term strings). */
+function splitHits(rec: JobRecord, title: string, set: Set<number>, cp: CompiledProfile): [string[], string[]] {
+  const th: string[] = [];
+  const dh: string[] = [];
+  for (const id of rec.f) {
+    if (!set.has(id)) continue;
+    const term = cp.vocab[id];
+    if (term === undefined) continue;
+    let norm = cp.vocabNorm[id];
+    let rx = cp.vocabRe[id];
+    if (norm === undefined || !rx) {
+      norm = cp.vocabNorm[id] = tnorm(term);
+      rx = cp.vocabRe[id] = termRe(norm);
+    }
+    (norm && title.includes(norm) && rx.test(title) ? th : dh).push(term);
+  }
+  return [th, dh];
+}
+
+function seniorityFactor(level: Level, known: boolean, cp: CompiledProfile): [number, Level] {
+  if (cp.levels.size === 0 || cp.levels.has(level)) return [1, level];
+  const at = LEVELS.indexOf(level);
+  let dist = LEVELS.length;
+  for (const l of cp.levels) dist = Math.min(dist, Math.abs(LEVELS.indexOf(l) - at));
+  // Outside the chosen levels: ranked lower, never zeroed. An unlabelled title is only a guess at "mid".
+  const f = dist === 1 ? 0.5 : 0.25;
+  return [known ? f : Math.max(f, 0.5), level];
+}
+
+function locationFactor(p: Prepared, cp: CompiledProfile): [number, string] {
+  const { loc, remote, india, first } = p;
+  if (india) {
+    if (cp.hasCities && cp.cities.any(loc)) return [1, first];
+    if (remote) return [cp.remoteIndia ? 1 : 0.85, 'remote (India)'];
+    if (cp.hasCities) return [0.9, first];
+    // No cities chosen: anywhere in India is fine, unless the visitor only asked for remote roles.
+    return [cp.remoteIndia || cp.globalRemote ? 0.5 : 1, first];
+  }
+  if (remote && !p.nonIndia) {
+    return [cp.globalRemote ? 0.4 + 0.3 * (1 - cp.indiaFirst) : 0.2, 'remote (global)'];
+  }
+  if (!loc) return [0.5, 'location unknown'];
+  return [cp.relocate ? 0.4 : 0.1, remote ? 'remote (region-restricted)' : 'abroad'];
+}
+
+/** Score one record, or null when no selected family matches or the profile excludes it. */
+export function scoreRecord(rec: JobRecord, cp: CompiledProfile): ScoreResult | null {
+  const p = prepare(rec);
+  const title = p.title;
+  if (cp.neverTitles.size && cp.neverTitles.any(title)) return null;
+  if (cp.neverCompanies.size && cp.neverCompanies.has((p.company ??= companyKey(rec.c)))) return null;
+
+  let foundingIc = false;
+  if (cp.leadershipOnly && IC_TITLES.any(title) && !IC_LEADERSHIP.any(title)) {
+    if (!IC_FOUNDING.any(title)) return null;
+    foundingIc = true;
+  }
+
+  // Track: the best selected family. A title hit beats a description-only match; then 2*title + desc.
+  let best: CompiledFamily | null = null;
+  let bestTitle = false;
+  let bestKey = -1;
+  for (const fam of cp.families) {
+    const t = fam.title.count(title);
+    let d = 0;
+    for (const id of rec.f) if (fam.famDomain.has(id)) d++;
+    if (t === 0 && d < DESC_ONLY_MIN) continue;
+    if (fam.exclude.size && fam.exclude.any(title)) continue;
+    const key = (t > 0 ? 1000 : 0) + 2 * t + d;
+    if (key > bestKey) {
+      best = fam;
+      bestKey = key;
+      bestTitle = t > 0;
+    }
+  }
+  if (!best) return null;
+
+  let trackF = bestTitle ? 1 : DESC_ONLY_TRACK;
+  const floor = bestTitle && rec.f.length < SHORT_DESC_IDS ? SHORT_DESC_CREDIT : 0;
+  const [domTitle, domDesc] = splitHits(rec, title, best.domain, cp);
+  const [askTitle, askDesc] = splitHits(rec, title, best.asks, cp);
+  const domainF = component(domTitle.length, domDesc.length, DOMAIN_DENOM, floor);
+  const asksF = component(askTitle.length, askDesc.length, ASKS_DENOM, floor);
+  let [senF] = seniorityFactor(p.level, p.levelKnown, cp);
+  if (foundingIc) {
+    trackF *= FOUNDING_IC_FACTOR;
+    senF *= FOUNDING_IC_FACTOR;
+  }
+  const [locF, locLabel] = locationFactor(p, cp);
+
+  let total =
+    WEIGHTS.track * trackF +
+    WEIGHTS.domain * domainF +
+    WEIGHTS.asks * asksF +
+    WEIGHTS.seniority * senF +
+    WEIGHTS.location * locF;
+  const boosted = cp.vcBoost && rec.s === 'v';
+  if (boosted) total += VC_BOARD_BOOST;
+
+  const label = best.label + (foundingIc ? ' (founding IC)' : bestTitle ? '' : ' (desc only)');
+  const domainHits = [...domTitle, ...domDesc];
+  const askHits = [...askTitle, ...askDesc];
+  const parts = [
+    label,
+    domainHits.slice(0, 3).join(', ') || 'no domain match',
+    'asks: ' + (askHits.slice(0, 3).join(', ') || 'none'),
+    locLabel,
+  ];
+  if (boosted) parts.push('VC portfolio');
+  return { i: rec.i, score: Math.max(0, Math.min(100, Math.round(total))), family: best.id, reason: parts.join(' · ') };
+}
+
+/** Score every record; the non-null results, best first (ties keep the input order, newest first). */
+export function scoreAll(records: readonly JobRecord[], profile: Profile): ScoreResult[] {
+  const cp = compileProfile(profile);
+  const out: ScoreResult[] = [];
+  for (const r of records) {
+    const s = scoreRecord(r, cp);
+    if (s) out.push(s);
+  }
+  return out.sort((a, b) => b.score - a.score);
+}

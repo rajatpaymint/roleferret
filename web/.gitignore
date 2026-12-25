@@ -1,0 +1,2 @@
+# The root .gitignore ignores every data/ directory (pipeline output); the app source folder is not data.
+!/src/data/
