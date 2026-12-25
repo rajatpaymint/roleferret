@@ -1,0 +1,41 @@
+[
+ {
+  "uuid": "b48e1f15-ec41-44c1-944b-329c4d9dcb0f",
+  "name": "Customer Success Manager (Secure Projects)",
+  "department": {
+   "id": "Customer Success",
+   "label": "Customer Success"
+  },
+  "url": "https://ats.rippling.com/asite/jobs/b48e1f15-ec41-44c1-944b-329c4d9dcb0f",
+  "workLocation": {
+   "label": "London, United Kingdom",
+   "id": "London, United Kingdom"
+  }
+ },
+ {
+  "uuid": "8e35d675-0dc0-4d98-b229-37cd462ee145",
+  "name": "Customer Support Associate",
+  "department": {
+   "id": "Customer Support",
+   "label": "Customer Support"
+  },
+  "url": "https://ats.rippling.com/asite/jobs/8e35d675-0dc0-4d98-b229-37cd462ee145",
+  "workLocation": {
+   "label": "Ahmedabad, India",
+   "id": "Ahmedabad, India"
+  }
+ },
+ {
+  "uuid": "f467682c-8d6b-44c5-ad7c-b8109a7d167c",
+  "name": "Junior IT Support Technician",
+  "department": {
+   "id": "IT",
+   "label": "IT"
+  },
+  "url": "https://ats.rippling.com/asite/jobs/f467682c-8d6b-44c5-ad7c-b8109a7d167c",
+  "workLocation": {
+   "label": "Ahmedabad, India",
+   "id": "Ahmedabad, India"
+  }
+ }
+]

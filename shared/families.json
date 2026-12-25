@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "families": [
+    {
+      "id": "engineering",
+      "label": "Software Engineering",
+      "title_terms": ["software engineer", "developer", "sde", "backend", "frontend", "full stack", "android", "ios", "devops", "platform engineer", "site reliability", "sre", "security engineer", "qa engineer", "sdet", "engineering manager", "tech lead", "head of engineering", "cto", "architect"],
+      "domain_terms": ["python", "java", "golang", "node.js", "nodejs", "typescript", "javascript", "react", "kotlin", "swift", "rust", "c++", "ruby", "django", "spring boot", "microservices", "distributed systems", "kubernetes", "docker", "aws", "gcp", "azure", "terraform", "ci/cd", "postgresql", "mysql", "mongodb", "redis", "kafka", "graphql", "rest api", "system design", "scalability", "observability", "linux"],
+      "ask_terms": ["ownership", "code review", "mentoring", "on-call", "high availability", "low latency", "performance optimization", "architecture", "open source", "hands-on", "greenfield", "0 to 1"],
+      "exclude_terms": ["sales engineer", "civil engineer", "mechanical engineer", "electrical engineer"]
+    },
+    {
+      "id": "data_ml",
+      "label": "Data & ML",
+      "title_terms": ["data scientist", "data analyst", "data engineer", "analytics engineer", "machine learning", "ml engineer", "mlops", "ai engineer", "applied scientist", "research scientist", "computer vision", "nlp", "llm", "generative ai", "business intelligence", "analytics manager", "head of data", "head of analytics", "head of ai", "decision scientist"],
+      "domain_terms": ["sql", "python", "pyspark", "spark", "airflow", "dbt", "snowflake", "bigquery", "redshift", "databricks", "tableau", "power bi", "looker", "pandas", "scikit-learn", "pytorch", "tensorflow", "statistics", "a/b testing", "experimentation", "forecasting", "recommendation systems", "rag", "transformers", "fine-tuning", "vector database", "data pipelines", "etl", "data warehouse", "feature engineering"],
+      "ask_terms": ["machine learning", "llm", "ai", "model deployment", "production ml", "insights", "dashboards", "stakeholder management", "research", "publications", "hands-on", "data-driven"],
+      "exclude_terms": ["data entry"]
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "title_terms": ["product manager", "product management", "apm", "product lead", "product owner", "head of product", "vp product", "vp of product", "vice president product", "director of product", "product director", "chief product officer", "cpo", "product analyst", "product operations", "founding product", "product head", "group product manager"],
+      "domain_terms": ["roadmap", "product strategy", "product discovery", "user research", "prd", "product requirements", "product-market fit", "metrics", "north star", "funnel", "retention", "engagement", "jira", "figma", "mixpanel", "amplitude", "b2b saas", "platform", "api", "go-to-market"],
+      "ask_terms": ["0 to 1", "0-1", "zero to one", "new product", "build from scratch", "launch", "customer empathy", "prioritization", "cross-functional", "ownership", "experimentation", "ai", "llm", "hands-on", "startup"],
+      "exclude_terms": ["product designer", "product marketing"]
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "title_terms": ["designer", "ux", "ui/ux", "ux/ui", "ux researcher", "user researcher", "design lead", "head of design", "design manager", "design director", "creative director", "art director", "illustrator", "ux writer", "visual design", "interaction design", "brand design", "product design", "animator"],
+      "domain_terms": ["figma", "sketch", "adobe xd", "prototyping", "wireframes", "design system", "user research", "usability testing", "information architecture", "interaction design", "visual design", "typography", "accessibility", "illustrator", "photoshop", "after effects", "branding", "user experience", "user interface"],
+      "ask_terms": ["portfolio", "craft", "user empathy", "end-to-end", "design thinking", "storytelling", "cross-functional", "ownership", "0 to 1", "startup"],
+      "exclude_terms": ["interior designer", "fashion designer", "mechanical design"]
+    },
+    {
+      "id": "marketing_growth",
+      "label": "Marketing & Growth",
+      "title_terms": ["marketing", "growth", "seo", "sem", "social media", "community manager", "brand manager", "content strategist", "content writer", "copywriter", "crm manager", "demand generation", "cmo", "chief marketing officer", "communications", "public relations", "pr manager", "influencer", "user acquisition", "aso"],
+      "domain_terms": ["paid acquisition", "google ads", "meta ads", "facebook ads", "cac", "ltv", "roas", "conversion rate", "funnel", "retention", "attribution", "brand", "positioning", "go-to-market", "content", "influencer", "affiliate", "seo", "app store optimization", "hubspot", "marketing automation", "growth loops"],
+      "ask_terms": ["experimentation", "a/b testing", "data-driven", "creative", "storytelling", "budget ownership", "scale", "0 to 1", "hands-on", "startup"],
+      "exclude_terms": ["marketing intern"]
+    },
+    {
+      "id": "sales_bd",
+      "label": "Sales & BD",
+      "title_terms": ["sales", "account executive", "account manager", "key account", "business development", "bdr", "sdr", "partnerships", "alliances", "channel partner", "solutions engineer", "solutions consultant", "presales", "pre-sales", "relationship manager", "territory manager", "chief revenue officer", "cro", "revenue manager", "deal desk"],
+      "domain_terms": ["b2b", "enterprise", "smb", "mid-market", "saas", "pipeline", "quota", "arr", "mrr", "crm", "salesforce", "hubspot", "lead generation", "prospecting", "negotiation", "closing", "deal cycle", "channel partners", "distribution", "upsell", "cross-sell"],
+      "ask_terms": ["quota attainment", "target-driven", "hunter", "relationship building", "travel", "revenue ownership", "0 to 1", "startup", "founding sales"],
+      "exclude_terms": ["sales associate retail", "telecaller"]
+    },
+    {
+      "id": "customer_success",
+      "label": "Customer Success",
+      "title_terms": ["customer success", "csm", "customer experience", "cx", "customer support", "support specialist", "technical support", "support engineer", "client success", "client services", "account management", "implementation manager", "implementation specialist", "onboarding manager", "customer operations", "customer care", "support lead", "escalation manager", "service delivery", "customer service"],
+      "domain_terms": ["churn", "retention", "nps", "csat", "renewals", "onboarding", "adoption", "zendesk", "freshdesk", "intercom", "gainsight", "sla", "ticketing", "escalations", "customer health", "expansion revenue", "b2b saas"],
+      "ask_terms": ["customer empathy", "problem solving", "stakeholder management", "communication", "process improvement", "scale", "startup"],
+      "exclude_terms": []
+    },
+    {
+      "id": "operations_strategy",
+      "label": "Operations & Strategy",
+      "title_terms": ["operations", "bizops", "strategy", "business analyst", "program manager", "project manager", "supply chain", "logistics", "procurement", "category manager", "city manager", "cluster manager", "revops", "coo", "chief operating officer", "consultant", "planning manager", "process excellence", "transformation", "expansion manager"],
+      "domain_terms": ["process improvement", "unit economics", "business planning", "operating plan", "okrs", "kpis", "forecasting", "supply chain", "last mile", "fulfilment", "warehouse", "vendor management", "market expansion", "pricing", "excel", "sql", "dashboards", "p&l", "cost optimization", "automation"],
+      "ask_terms": ["structured problem solving", "first principles", "consulting", "ownership", "ambiguity", "execution", "cross-functional", "data-driven", "scale", "0 to 1", "startup"],
+      "exclude_terms": ["operations executive", "operations clerk", "data entry"]
+    },
+    {
+      "id": "finance",
+      "label": "Finance",
+      "title_terms": ["finance", "financial analyst", "fp&a", "financial planning", "controller", "accountant", "accounting", "chartered accountant", "treasury", "tax", "audit", "investor relations", "cfo", "chief financial officer", "payroll", "credit analyst", "risk analyst", "credit manager", "underwriter", "compliance"],
+      "domain_terms": ["fp&a", "budgeting", "forecasting", "financial modelling", "financial modeling", "variance analysis", "month-end close", "gst", "ind as", "ifrs", "gaap", "statutory audit", "compliance", "cash flow", "working capital", "unit economics", "fundraising", "cap table", "erp", "sap", "tally", "netsuite", "mis", "board reporting"],
+      "ask_terms": ["chartered accountant", "cfa", "mba", "fundraising", "m&a", "attention to detail", "stakeholder management", "ownership", "startup"],
+      "exclude_terms": []
+    },
+    {
+      "id": "people_hr",
+      "label": "People / HR",
+      "title_terms": ["hr", "human resources", "people operations", "people partner", "hrbp", "talent acquisition", "recruiter", "recruitment", "talent partner", "head of people", "chief people officer", "chro", "learning and development", "l&d", "compensation", "total rewards", "employer branding", "people analytics", "hr generalist", "culture"],
+      "domain_terms": ["hiring", "sourcing", "employer branding", "onboarding", "performance management", "compensation", "benefits", "esop", "employee engagement", "culture", "policies", "labour law", "hris", "payroll", "retention", "diversity", "learning and development", "org design"],
+      "ask_terms": ["scale hiring", "stakeholder management", "culture building", "empathy", "ownership", "startup"],
+      "exclude_terms": []
+    },
+    {
+      "id": "founders_office",
+      "label": "Founder's Office / Chief of Staff",
+      "title_terms": ["chief of staff", "founder's office", "founders office", "office of the ceo", "office of the founder", "ceo's office", "co-founder", "cofounder", "founding team", "founding member", "entrepreneur in residence", "eir", "corporate development", "strategy & operations", "strategy and operations", "special projects", "business associate", "associate to the ceo", "founder associate"],
+      "domain_terms": ["founder's office", "work directly with the ceo", "work closely with the founders", "special projects", "strategic initiatives", "board meetings", "investor updates", "okrs", "business planning", "fundraising", "new initiatives"],
+      "ask_terms": ["zero to one", "0 to 1", "0-1", "co-founder", "generalist", "ownership", "ambiguity", "first principles", "high agency", "hands-on", "startup", "build"],
+      "exclude_terms": ["executive assistant"]
+    },
+    {
+      "id": "vc_investing",
+      "label": "VC & Investing",
+      "title_terms": ["venture", "vc", "venture capital", "investment associate", "investment analyst", "investment principal", "investment manager", "investment partner", "venture partner", "partner, investments", "associate - investments", "associate, investments", "principal - investments", "investments team", "investment team", "private equity", "growth equity", "platform team", "portfolio manager", "portfolio operations"],
+      "domain_terms": ["venture capital", "portfolio companies", "fund", "deal flow", "due diligence", "investment committee", "term sheet", "valuation", "cap table", "sourcing", "thesis", "lps", "limited partners", "exits", "seed", "series a", "early stage", "growth stage"],
+      "ask_terms": ["founder", "fundraising", "m&a", "financial modelling", "market research", "network", "operator experience", "startup"],
+      "exclude_terms": ["expert opportunity", "investment banking"]
+    },
+    {
+      "id": "general_management",
+      "label": "General Management / Leadership",
+      "title_terms": ["general manager", "business head", "head of business", "business unit head", "country manager", "country head", "managing director", "ceo", "chief executive officer", "president", "chief business officer", "cbo", "chief operating officer", "coo", "vp operations", "vp growth", "vp strategy", "head of strategy", "strategy lead", "growth lead", "head of growth", "head of operations", "p&l owner", "new business", "new initiative", "incubation"],
+      "domain_terms": ["p&l", "p&l ownership", "business operations", "strategy and operations", "operating plan", "okrs", "business planning", "market expansion", "go-to-market", "unit economics", "board of directors", "revenue growth", "team building", "new product", "launch"],
+      "ask_terms": ["founder", "0 to 1", "0-1", "zero to one", "p&l", "fundraising", "m&a", "leadership", "build", "scale", "hands-on", "startup"],
+      "exclude_terms": ["hotel general manager", "restaurant", "resort"]
+    }
+  ],
+  "sectors": {
+    "fintech": ["fintech", "lending", "credit", "payment", "payments", "wealth", "wealthtech", "mutual fund", "investing", "nbfc", "insurance", "insurtech", "banking", "neobank", "upi", "rbi", "sebi"],
+    "ai": ["ai", "artificial intelligence", "machine learning", "llm", "generative ai", "genai", "deep learning"],
+    "saas": ["saas", "b2b saas", "enterprise software", "subscription software", "cloud software"],
+    "consumer": ["consumer", "consumer internet", "b2c", "marketplace", "social", "gaming", "media"],
+    "health": ["healthtech", "healthcare", "health", "medtech", "pharma", "diagnostics", "wellness"],
+    "climate": ["climate", "climatetech", "cleantech", "sustainability", "renewable energy", "electric vehicles", "ev", "carbon"],
+    "edtech": ["edtech", "education", "learning platform", "upskilling"],
+    "d2c": ["d2c", "dtc", "direct to consumer", "e-commerce", "ecommerce", "consumer brand"],
+    "deeptech": ["deeptech", "deep tech", "robotics", "semiconductor", "spacetech", "drones", "hardware", "quantum"]
+  },
+  "generic_title_terms": ["head", "lead", "manager", "director", "founder", "chief", "vp"]
+}

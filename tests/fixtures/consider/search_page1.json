@@ -1,0 +1,28 @@
+{
+ "jobs": [
+  {
+   "title": "Architect",
+   "companyName": "Brick&Bolt",
+   "locations": [
+    "Gurugram, Haryana"
+   ],
+   "url": "https://in.indeed.com/cmp/Brick&Bolt/jobs?jk=1cff87b4eddc1761",
+   "applyUrl": "https://in.indeed.com/cmp/Brick&Bolt/jobs?jk=1cff87b4eddc1761",
+   "remote": false
+  },
+  {
+   "title": "Brand Success Manager",
+   "companyName": "UrbanPiper",
+   "locations": [
+    "Bengaluru, KA, India"
+   ],
+   "url": "https://urbanpiper.keka.com/careers/jobdetails/101251",
+   "applyUrl": "",
+   "remote": false
+  }
+ ],
+ "meta": {
+  "size": 2,
+  "sequence": "abc"
+ }
+}

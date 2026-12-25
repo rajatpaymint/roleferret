@@ -1,0 +1,300 @@
+{
+ "offers": [
+  {
+   "sharing_title": "Talent Acquisition Intern",
+   "position": 154,
+   "sharing_image": null,
+   "published_at": "2026-12-01 17:38:42 UTC",
+   "hybrid": true,
+   "title": "Talent Acquisition Intern",
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "requirements": null,
+   "department": "People Success",
+   "careers_url": "https://careers.aftershoot.com/o/talent-acquisition-intern",
+   "category_code": "recruitment_hr",
+   "options_cover_letter": "optional",
+   "location_question_visible": false,
+   "updated_at": "2026-12-01 17:40:48 UTC",
+   "locations_question": "What is your preferred work location?",
+   "country": "India",
+   "close_at": null,
+   "min_hours_per_week": null,
+   "postal_code": "110017",
+   "slug": "talent-acquisition-intern",
+   "options_title": "off",
+   "location": "Delhi, Delhi, India",
+   "guid": "obpva",
+   "employment_type_code": "internship",
+   "locations_question_type": "multiple_choice",
+   "highlight": null,
+   "dynamic_fields": [],
+   "options_photo": "off",
+   "city": "Delhi",
+   "education_code": "bachelor_degree",
+   "options_salutation": "off",
+   "company_name": "Aftershoot",
+   "locations": [
+    {
+     "id": 281222,
+     "name": "Delhi",
+     "state": "Delhi",
+     "country": "India",
+     "city": "Delhi",
+     "translations": {
+      "en": {
+       "name": "Delhi",
+       "city": "Delhi",
+       "postal_code": "110017",
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "IN",
+     "state_code": "DL",
+     "postal_code": "110017",
+     "street": null,
+     "note": null
+    }
+   ],
+   "options_phone": "required",
+   "on_site": false,
+   "max_hours": null,
+   "description": "<h3>About Aftershoot</h3><p style=\"text-align:start;\">At Aftershoot, we’re building more than just AI tools; we’re building a global community of photographers who spend less time behind their screens and more time behind the lens. Every feature we create, every update we ship, is designed to make p",
+   "options_cv": "required",
+   "cover_image": null,
+   "locations_question_required": true,
+   "careers_apply_url": "https://careers.aftershoot.com/o/talent-acquisition-intern/c/new",
+   "country_code": "IN",
+   "created_at": "2026-12-01 17:35:26 UTC",
+   "state_name": "Delhi",
+   "remote": false,
+   "tags": [],
+   "sharing_description": "About Aftershoot At Aftershoot, we’re building more than just AI tools; we’re building a global community of photographers who spend less time behind their screens and more time behind the lens. Every",
+   "id": 2849399,
+   "status": "published",
+   "max_hours_per_week": null,
+   "open_questions": [],
+   "experience_code": "entry_level",
+   "state_code": "DL",
+   "min_hours": null
+  },
+  {
+   "sharing_title": "Senior Machine Learning Engineer",
+   "position": 128,
+   "sharing_image": null,
+   "published_at": "2026-09-12 18:03:20 UTC",
+   "hybrid": false,
+   "title": "Senior Machine Learning Engineer",
+   "salary": {
+    "max": null,
+    "min": null,
+    "period": null,
+    "currency": null
+   },
+   "requirements": null,
+   "department": "Engineering",
+   "careers_url": "https://careers.aftershoot.com/o/senior-machine-learning-engineer-1",
+   "category_code": "information_technology",
+   "options_cover_letter": "off",
+   "location_question_visible": false,
+   "updated_at": "2026-10-19 14:54:35 UTC",
+   "locations_question": "What is your preferred work location?",
+   "country": "Finland",
+   "close_at": null,
+   "min_hours_per_week": null,
+   "postal_code": null,
+   "slug": "senior-machine-learning-engineer-1",
+   "options_title": "off",
+   "location": "Remote job",
+   "guid": "ckb2n",
+   "employment_type_code": "fulltime_permanent",
+   "locations_question_type": "multiple_choice",
+   "highlight": null,
+   "dynamic_fields": [],
+   "options_photo": "off",
+   "city": "Tampere",
+   "education_code": "master_degree",
+   "options_salutation": "off",
+   "company_name": "Aftershoot",
+   "locations": [
+    {
+     "id": 296687,
+     "name": "Tampere",
+     "state": "Pirkanmaa",
+     "country": "Finland",
+     "city": "Tampere",
+     "translations": {
+      "en": {
+       "name": "Tampere",
+       "city": "Tampere",
+       "postal_code": null,
+       "street": null,
+       "note": null
+      }
+     },
+     "country_code": "FI",
+     "state_code": "11",
+     "postal_code": null,
+     "street": null,
+     "note": null
+    }
+   ],
+   "options_phone": "required",
+   "on_site": false,
+   "max_hours": null,
+   "description": "<p>At Aftershoot, we’re building a global community of photographers who spend less time behind their screens and more time behind the lens. Every feature we create, every update we ship, is designed to make post-processing easier, faster, and smarter for photographers around the world.</p><p>From c",
+   "options_cv": "required",
+   "cover_image": null,
+   "locations_question_required": true,
+   "careers_apply_url": "https://careers.aftershoot.com/o/senior-machine-learning-engineer-1/c/new",
+   "country_code": "FI",
+   "created_at": "2026-09-12 18:01:08 UTC",
+   "state_name": "Pirkanmaa",
+   "remote": true,
+   "tags": [],
+   "sharing_description": "At Aftershoot, we’re building a global community of photographers who spend less time behind their screens and more time behind the lens. Every feature we create, every update we ship, is designed to ",
+   "id": 2744183,
+   "status": "published",
+   "max_hours_per_week": null,
+   "open_questions": [
+    {
+     "id": 4354177,
+     "position": 1,
+     "options": {},
+     "required": true,
+     "body": "Your Linkedin Profile",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "Your Linkedin Profile"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4354186,
+     "position": 2,
+     "options": {},
+     "required": true,
+     "body": "Would you like to work in a full time capacity or part time capacity?",
+     "kind": "multi_choice",
+     "translations": {
+      "en": {
+       "body": "Would you like to work in a full time capacity or part time capacity?"
+      }
+     },
+     "open_question_options": [
+      {
+       "id": 6701245,
+       "position": 0,
+       "body": "Full-Time",
+       "translations": {
+        "en": {
+         "body": "Full-Time"
+        }
+       }
+      },
+      {
+       "id": 6701246,
+       "position": 1,
+       "body": "Part-Time",
+       "translations": {
+        "en": {
+         "body": "Part-Time"
+        }
+       }
+      },
+      {
+       "id": 6723641,
+       "position": 2,
+       "body": "Internship",
+       "translations": {
+        "en": {
+         "body": "Internship"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "id": 4354181,
+     "position": 3,
+     "options": {},
+     "required": true,
+     "body": "Are you eligible to work for this role in the capacity mentioned in the job description?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Are you eligible to work for this role in the capacity mentioned in the job description?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4367934,
+     "position": 4,
+     "options": {},
+     "required": true,
+     "body": "Do you have experience working on Tone Mapping Methods? ",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Do you have experience working on Tone Mapping Methods? "
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4354182,
+     "position": 5,
+     "options": {},
+     "required": true,
+     "body": "When can you start working with Aftershoot?",
+     "kind": "date",
+     "translations": {
+      "en": {
+       "body": "When can you start working with Aftershoot?"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4354209,
+     "position": 6,
+     "options": {},
+     "required": false,
+     "body": "What is your compensation expectation from this role? (Eg: €xxx/Month)",
+     "kind": "string",
+     "translations": {
+      "en": {
+       "body": "What is your compensation expectation from this role? (Eg: €xxx/Month)"
+      }
+     },
+     "open_question_options": []
+    },
+    {
+     "id": 4357552,
+     "position": 7,
+     "options": {},
+     "required": false,
+     "body": "Will you be attending ICIP Tampere?",
+     "kind": "boolean",
+     "translations": {
+      "en": {
+       "body": "Will you be attending ICIP Tampere?"
+      }
+     },
+     "open_question_options": []
+    }
+   ],
+   "experience_code": "experienced",
+   "state_code": "11",
+   "min_hours": null
+  }
+ ]
+}

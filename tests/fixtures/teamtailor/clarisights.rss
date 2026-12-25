@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:tt="https://teamtailor.com/locations">
+  <channel>
+    <title>Clarisights</title>
+    <description>Current job openings</description>
+    <link>https://clarisights.teamtailor.com/jobs</link>
+    <item>
+      <title>Forward Deployed Engineer</title>
+      <description>Short description.</description>
+      <pubDate>Tue, 15 Dec 2026 21:04:56 +0530</pubDate>
+      <link>https://clarisights.teamtailor.com/jobs/8890627-forward-deployed-engineer</link>
+      <remoteStatus>onsite</remoteStatus>
+      <guid>8d789b2e-02f9-4d16-b797-70cb270a95bd</guid>
+      <tt:locations>
+        <tt:location>
+          <tt:name/>
+          <tt:address>749 1st Cross Road, Indiara Nagar 1st Stage</tt:address>
+          <tt:zip>560038</tt:zip>
+          <tt:city>Bengaluru</tt:city>
+          <tt:country>India</tt:country>
+        </tt:location>
+      </tt:locations>
+      <tt:department>Customer Success</tt:department>
+      <tt:role/>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,187 @@
+{
+ "offset": 0,
+ "limit": 3,
+ "totalFound": 9,
+ "content": [
+  {
+   "id": "744000168853789",
+   "name": "Growth Engineer (Full stack)",
+   "uuid": "1effd511-5a69-4583-bbcd-932b363231c2",
+   "jobAdId": "13f648a7-31f5-478e-9091-36837f95d095",
+   "defaultJobAd": true,
+   "refNumber": "REF410L",
+   "company": {
+    "identifier": "ixigo",
+    "name": "ixigo"
+   },
+   "releasedDate": "2026-12-24T04:28:03.913Z",
+   "location": {
+    "city": "Gurgaon",
+    "country": "in",
+    "address": "Gurgaon",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Gurgaon, , India"
+   },
+   "industry": {
+    "id": "internet",
+    "label": "Internet"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    },
+    {
+     "fieldId": "5f20028fee262d68c71d6715",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "ixigo"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/ixigo/postings/744000168853789",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000168266110",
+   "name": "Product Analyst",
+   "uuid": "2fa9e658-fb97-4642-b29b-923eb2206143",
+   "jobAdId": "9b9f5af3-ae71-4dc8-b9bc-52e2dcdef432",
+   "defaultJobAd": true,
+   "refNumber": "REF380E",
+   "company": {
+    "identifier": "ixigo",
+    "name": "ixigo"
+   },
+   "releasedDate": "2026-12-21T15:55:08.153Z",
+   "location": {
+    "city": "New Delhi",
+    "region": "DL",
+    "country": "in",
+    "address": "Gurgaon - Delhi Expressway",
+    "remote": false,
+    "hybrid": true,
+    "latitude": "28.547868",
+    "longitude": "77.1256401",
+    "fullLocation": "New Delhi, DL, India"
+   },
+   "industry": {
+    "id": "leisure_and_travel",
+    "label": "Leisure And Travel"
+   },
+   "department": {},
+   "function": {
+    "id": "analyst",
+    "label": "Analyst"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    },
+    {
+     "fieldId": "5f20028fee262d68c71d6715",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "ixigo"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/ixigo/postings/744000168266110",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  },
+  {
+   "id": "744000166926384",
+   "name": "Talent Acquisition",
+   "uuid": "fd743fb5-796a-4ce6-b6ba-19cac58a61f1",
+   "jobAdId": "4cd7ba4e-151d-470c-b707-5cfc2ca63b0e",
+   "defaultJobAd": true,
+   "refNumber": "REF400Y",
+   "company": {
+    "identifier": "ixigo",
+    "name": "ixigo"
+   },
+   "releasedDate": "2026-12-14T11:29:38.678Z",
+   "location": {
+    "city": "Gurgaon",
+    "country": "in",
+    "address": "Gurgaon",
+    "remote": false,
+    "hybrid": false,
+    "fullLocation": "Gurgaon, , India"
+   },
+   "industry": {
+    "id": "internet",
+    "label": "Internet"
+   },
+   "department": {},
+   "function": {
+    "id": "engineering",
+    "label": "Engineering"
+   },
+   "typeOfEmployment": {
+    "id": "permanent",
+    "label": "Full-time"
+   },
+   "experienceLevel": {
+    "id": "mid_senior_level",
+    "label": "Mid-Senior Level"
+   },
+   "customField": [
+    {
+     "fieldId": "COUNTRY",
+     "fieldLabel": "Country/Region",
+     "valueId": "in",
+     "valueLabel": "India"
+    },
+    {
+     "fieldId": "5f20028fee262d68c71d6715",
+     "fieldLabel": "Brands",
+     "valueId": "default",
+     "valueLabel": "ixigo"
+    }
+   ],
+   "visibility": "PUBLIC",
+   "ref": "https://api.smartrecruiters.com/v1/companies/ixigo/postings/744000166926384",
+   "language": {
+    "code": "en",
+    "label": "English",
+    "labelNative": "English (US)"
+   }
+  }
+ ]
+}

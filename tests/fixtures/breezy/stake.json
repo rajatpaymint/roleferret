@@ -1,0 +1,423 @@
+[
+ {
+  "id": "6b308ed4444e",
+  "friendly_id": "6b308ed4444e-engineering-technical-lead-banking",
+  "name": "Engineering Technical Lead - Banking",
+  "url": "https://stake.breezy.hr/p/6b308ed4444e-engineering-technical-lead-banking",
+  "published_date": "2026-12-11T03:23:40.753Z",
+  "type": {
+   "id": "fullTime",
+   "name": "Full-Time"
+  },
+  "location": {
+   "id": "57bc158dec90",
+   "country": {
+    "id": "AU",
+    "name": "Australia"
+   },
+   "state": {
+    "id": "NSW",
+    "name": "New South Wales"
+   },
+   "city": "Sydney",
+   "primary": true,
+   "is_remote": false,
+   "streetAddress": {
+    "location": "level 20/201 Kent St, Sydney NSW 2000, Australia",
+    "components": [
+     {
+      "long_name": "level 20",
+      "short_name": "level 20",
+      "types": [
+       "subpremise"
+      ]
+     },
+     {
+      "long_name": "201",
+      "short_name": "201",
+      "types": [
+       "street_number"
+      ]
+     },
+     {
+      "long_name": "Kent Street",
+      "short_name": "Kent St",
+      "types": [
+       "route"
+      ]
+     },
+     {
+      "long_name": "Sydney",
+      "short_name": "Sydney",
+      "types": [
+       "locality",
+       "political"
+      ]
+     },
+     {
+      "long_name": "Council of the City of Sydney",
+      "short_name": "Sydney",
+      "types": [
+       "administrative_area_level_2",
+       "political"
+      ]
+     },
+     {
+      "long_name": "New South Wales",
+      "short_name": "NSW",
+      "types": [
+       "administrative_area_level_1",
+       "political"
+      ]
+     },
+     {
+      "long_name": "Australia",
+      "short_name": "AU",
+      "types": [
+       "country",
+       "political"
+      ]
+     },
+     {
+      "long_name": "2000",
+      "short_name": "2000",
+      "types": [
+       "postal_code"
+      ]
+     }
+    ],
+    "lat": -33.8637375,
+    "lng": 151.2036969
+   },
+   "name": "Sydney, NSW"
+  },
+  "department": "Engineering",
+  "salary": "",
+  "company": {
+   "name": "Stake",
+   "logo_url": null,
+   "friendly_id": "stake",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "id": "57bc158dec90",
+    "country": {
+     "id": "AU",
+     "name": "Australia"
+    },
+    "state": {
+     "id": "NSW",
+     "name": "New South Wales"
+    },
+    "city": "Sydney",
+    "primary": true,
+    "is_remote": false,
+    "streetAddress": {
+     "location": "level 20/201 Kent St, Sydney NSW 2000, Australia",
+     "components": [
+      {
+       "long_name": "level 20",
+       "short_name": "level 20",
+       "types": [
+        "subpremise"
+       ]
+      },
+      {
+       "long_name": "201",
+       "short_name": "201",
+       "types": [
+        "street_number"
+       ]
+      },
+      {
+       "long_name": "Kent Street",
+       "short_name": "Kent St",
+       "types": [
+        "route"
+       ]
+      },
+      {
+       "long_name": "Sydney",
+       "short_name": "Sydney",
+       "types": [
+        "locality",
+        "political"
+       ]
+      },
+      {
+       "long_name": "Council of the City of Sydney",
+       "short_name": "Sydney",
+       "types": [
+        "administrative_area_level_2",
+        "political"
+       ]
+      },
+      {
+       "long_name": "New South Wales",
+       "short_name": "NSW",
+       "types": [
+        "administrative_area_level_1",
+        "political"
+       ]
+      },
+      {
+       "long_name": "Australia",
+       "short_name": "AU",
+       "types": [
+        "country",
+        "political"
+       ]
+      },
+      {
+       "long_name": "2000",
+       "short_name": "2000",
+       "types": [
+        "postal_code"
+       ]
+      }
+     ],
+     "lat": -33.8637375,
+     "lng": 151.2036969
+    },
+    "name": "Sydney, NSW"
+   }
+  ]
+ },
+ {
+  "id": "a254f8342bad",
+  "friendly_id": "a254f8342bad-intermediate-smsf-accountant-pune-india",
+  "name": "Intermediate SMSF Accountant \u2013 Pune, India",
+  "url": "https://stake.breezy.hr/p/a254f8342bad-intermediate-smsf-accountant-pune-india",
+  "published_date": "2026-11-26T06:05:27.718Z",
+  "type": {
+   "id": "fullTime",
+   "name": "Full-Time"
+  },
+  "location": {
+   "id": "8ea27b073f74",
+   "country": {
+    "name": "India",
+    "id": "IN"
+   },
+   "city": "Pune",
+   "primary": true,
+   "is_remote": true,
+   "remote_details": {
+    "value": "hybrid",
+    "label": "Hybrid (Some remote, some in person)"
+   },
+   "name": "Pune, IN"
+  },
+  "department": "Operations",
+  "salary": "",
+  "company": {
+   "name": "Stake",
+   "logo_url": null,
+   "friendly_id": "stake",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "id": "8ea27b073f74",
+    "country": {
+     "name": "India",
+     "id": "IN"
+    },
+    "city": "Pune",
+    "primary": true,
+    "is_remote": true,
+    "remote_details": {
+     "value": "hybrid",
+     "label": "Hybrid (Some remote, some in person)"
+    },
+    "name": "Pune, IN"
+   }
+  ]
+ },
+ {
+  "id": "d1a0d78b05c2",
+  "friendly_id": "d1a0d78b05c2-operations-manager-finance-custody",
+  "name": "Operations Manager, Finance & Custody",
+  "url": "https://stake.breezy.hr/p/d1a0d78b05c2-operations-manager-finance-custody",
+  "published_date": "2026-12-22T00:04:43.883Z",
+  "type": {
+   "id": "fullTime",
+   "name": "Full-Time"
+  },
+  "location": {
+   "id": "7aca68716eae",
+   "country": {
+    "id": "AU",
+    "name": "Australia"
+   },
+   "state": {
+    "id": "NSW",
+    "name": "New South Wales"
+   },
+   "city": "Sydney",
+   "primary": true,
+   "is_remote": false,
+   "streetAddress": {
+    "location": "level 20/201 Kent St, Sydney NSW 2000, Australia",
+    "components": [
+     {
+      "long_name": "level 20",
+      "short_name": "level 20",
+      "types": [
+       "subpremise"
+      ]
+     },
+     {
+      "long_name": "201",
+      "short_name": "201",
+      "types": [
+       "street_number"
+      ]
+     },
+     {
+      "long_name": "Kent Street",
+      "short_name": "Kent St",
+      "types": [
+       "route"
+      ]
+     },
+     {
+      "long_name": "Sydney",
+      "short_name": "Sydney",
+      "types": [
+       "locality",
+       "political"
+      ]
+     },
+     {
+      "long_name": "Council of the City of Sydney",
+      "short_name": "Sydney",
+      "types": [
+       "administrative_area_level_2",
+       "political"
+      ]
+     },
+     {
+      "long_name": "New South Wales",
+      "short_name": "NSW",
+      "types": [
+       "administrative_area_level_1",
+       "political"
+      ]
+     },
+     {
+      "long_name": "Australia",
+      "short_name": "AU",
+      "types": [
+       "country",
+       "political"
+      ]
+     },
+     {
+      "long_name": "2000",
+      "short_name": "2000",
+      "types": [
+       "postal_code"
+      ]
+     }
+    ],
+    "lat": -33.8637375,
+    "lng": 151.2036969
+   },
+   "name": "Sydney, NSW"
+  },
+  "department": "Operations",
+  "salary": "",
+  "company": {
+   "name": "Stake",
+   "logo_url": null,
+   "friendly_id": "stake",
+   "isMultipleLocationsEnabled": true
+  },
+  "locations": [
+   {
+    "id": "7aca68716eae",
+    "country": {
+     "id": "AU",
+     "name": "Australia"
+    },
+    "state": {
+     "id": "NSW",
+     "name": "New South Wales"
+    },
+    "city": "Sydney",
+    "primary": true,
+    "is_remote": false,
+    "streetAddress": {
+     "location": "level 20/201 Kent St, Sydney NSW 2000, Australia",
+     "components": [
+      {
+       "long_name": "level 20",
+       "short_name": "level 20",
+       "types": [
+        "subpremise"
+       ]
+      },
+      {
+       "long_name": "201",
+       "short_name": "201",
+       "types": [
+        "street_number"
+       ]
+      },
+      {
+       "long_name": "Kent Street",
+       "short_name": "Kent St",
+       "types": [
+        "route"
+       ]
+      },
+      {
+       "long_name": "Sydney",
+       "short_name": "Sydney",
+       "types": [
+        "locality",
+        "political"
+       ]
+      },
+      {
+       "long_name": "Council of the City of Sydney",
+       "short_name": "Sydney",
+       "types": [
+        "administrative_area_level_2",
+        "political"
+       ]
+      },
+      {
+       "long_name": "New South Wales",
+       "short_name": "NSW",
+       "types": [
+        "administrative_area_level_1",
+        "political"
+       ]
+      },
+      {
+       "long_name": "Australia",
+       "short_name": "AU",
+       "types": [
+        "country",
+        "political"
+       ]
+      },
+      {
+       "long_name": "2000",
+       "short_name": "2000",
+       "types": [
+        "postal_code"
+       ]
+      }
+     ],
+     "lat": -33.8637375,
+     "lng": 151.2036969
+    },
+    "name": "Sydney, NSW"
+   }
+  ]
+ }
+]

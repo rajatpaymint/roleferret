@@ -1,0 +1,109 @@
+{
+ "jobs": [
+  {
+   "id": 6000168689,
+   "title": "Brand Strategist & Copywriter",
+   "description": "<h1 dir=\"ltr\" style=\"line-height:1.2;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:12pt;font-family:Roboto,sans-serif;color:#262626;background-color:transparent;font-weight:700;font-style:normal;font-variant:small-caps;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;\">ABOUT ZOLVE</span></h1><div><br></div><div align=\"left\" dir=\"ltr\" style=\"margin-left:0pt;\"><table style=\"border:none;border-collapse:collapse;\"><tbody><tr style=\"height:167.25pt;\"><td style=\"border-left:solid #ff911c 4.5pt;border-right:solid #bfbfbf 0.5pt;border-bottom:solid #bfbfbf 0",
+   "no_of_openings": null,
+   "job_type": 2,
+   "status": 2,
+   "position_level": null,
+   "ctc_details": null,
+   "deleted": false,
+   "closing_date": null,
+   "created_at": "2025-12-31T09:51:09.000Z",
+   "show_position_in_portal": null,
+   "url": "https://zolve.freshteam.com/jobs/OqG_9GjoYRX_/brand-strategist-copywriter",
+   "unique_id": "OqG_9GjoYRX_",
+   "show_ctc_in_portal": null,
+   "remote": false,
+   "skip_assign_requisition_for_applicants": null,
+   "branch_id": 6000006120,
+   "jt_job_id": null,
+   "custom_field_attributes": {},
+   "preferred_remote_job_locations": "",
+   "job_role_id": 6000015015
+  },
+  {
+   "id": 6000167481,
+   "title": "Business Development Associate",
+   "description": "<h1 dir=\"ltr\" style=\"line-height:1.2;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:15pt;font-family:Cambria,serif;color:#262626;background-color:transparent;font-weight:700;font-style:normal;font-variant:small-caps;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;\">ABOUT ZOLVE</span></h1><div><br></div><div align=\"left\" dir=\"ltr\" style=\"margin-left:0pt;\"><table style=\"border:none;border-collapse:collapse;\"><tbody><tr style=\"height:212.70703125pt;\"><td style=\"border-left:solid #ff911c 4.5pt;border-right:solid #bfbfbf 0.5pt;border-bottom:solid #bfbfbf",
+   "no_of_openings": null,
+   "job_type": 2,
+   "status": 2,
+   "position_level": null,
+   "ctc_details": null,
+   "deleted": false,
+   "closing_date": null,
+   "created_at": "2025-10-14T12:01:02.000Z",
+   "show_position_in_portal": null,
+   "url": "https://zolve.freshteam.com/jobs/a9RXe6KvQMP8/business-development-associate",
+   "unique_id": "a9RXe6KvQMP8",
+   "show_ctc_in_portal": null,
+   "remote": false,
+   "skip_assign_requisition_for_applicants": null,
+   "branch_id": 6000006120,
+   "jt_job_id": null,
+   "custom_field_attributes": {},
+   "preferred_remote_job_locations": "",
+   "job_role_id": 6000015015
+  },
+  {
+   "id": 6000168331,
+   "title": "Collection Executive",
+   "description": "<div><br></div><div><br></div><div><br></div><div><br></div><h1 dir=\"ltr\" style=\"line-height:1.2;margin-top:0pt;margin-bottom:0pt;\"><span style=\"font-size:17pt;font-family:Cambria,serif;color:#262626;background-color:transparent;font-weight:700;font-style:normal;font-variant:small-caps;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;\">ABOUT ZOLVE</span></h1><div><br></div><div align=\"left\" dir=\"ltr\" style=\"margin-left:0pt;\"><table style=\"border:none;border-collapse:collapse;\"><tbody><tr style=\"height:167.25pt;\"><td style=\"border-left:solid #ff911c 4.5pt;border",
+   "no_of_openings": null,
+   "job_type": 2,
+   "status": 2,
+   "position_level": null,
+   "ctc_details": null,
+   "deleted": false,
+   "closing_date": null,
+   "created_at": "2025-12-03T08:56:12.000Z",
+   "show_position_in_portal": null,
+   "url": "https://zolve.freshteam.com/jobs/PuN7ZOHqFCk3/collection-executive",
+   "unique_id": "PuN7ZOHqFCk3",
+   "show_ctc_in_portal": null,
+   "remote": false,
+   "skip_assign_requisition_for_applicants": null,
+   "branch_id": 6000006120,
+   "jt_job_id": null,
+   "custom_field_attributes": {},
+   "preferred_remote_job_locations": "",
+   "job_role_id": 6000015067
+  }
+ ],
+ "branches": [
+  {
+   "id": 6000006120,
+   "account_id": 67235,
+   "name": "Default - Head office",
+   "street": null,
+   "city": "Bengaluru",
+   "state": null,
+   "country_code": "IN",
+   "zip": null,
+   "time_zone": "Asia/Calcutta",
+   "contact_info": {},
+   "currency": "USD",
+   "main_office": true,
+   "deleted": false,
+   "language": "en",
+   "holiday_list": [],
+   "location": "Bengaluru, India",
+   "date_format": "MonthFirst"
+  }
+ ],
+ "job_roles": [
+  {
+   "id": 6000015015,
+   "name": "Marketing",
+   "deleted": false
+  },
+  {
+   "id": 6000015067,
+   "name": "Credit Assessment",
+   "deleted": false
+  }
+ ]
+}
