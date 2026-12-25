@@ -1,0 +1,2068 @@
+ats,token,company,domain,sector,region,method,status,last_checked
+ashby,1mind,1Mind,1mind.com,,global,site_scan,active,2026-12-25
+ashby,1password,1Password,1password.com,,india,site_scan,active,2026-12-25
+ashby,1uphealth,1upHealth,1up.health,,global,site_scan,active,2026-12-25
+ashby,4M,4M Analytics,,,global,mined,active,2026-12-25
+ashby,a-place-for-mom,A Place for Mom,aplaceformom.com,,global,site_scan,active,2026-12-25
+ashby,a-team,A.Team,a.team,,global,site_scan,active,2026-12-25
+ashby,Abridge,Abridge,abridge.com,,india,site_scan,active,2026-12-25
+ashby,accurx,AccuRx,accurx.com,,global,site_scan,active,2026-12-25
+ashby,adapt,Adapt Api,adaptinsurance.com,,global,site_scan,active,2026-12-25
+ashby,aegis-ai,AegisAI,,,global,mined,active,2026-12-25
+ashby,affinity.co,Affinity,affinity.co,,global,site_scan,active,2026-12-25
+ashby,Agave,Agave,agaveapi.com,,india,site_scan,active,2026-12-25
+ashby,agentio,Agentio,agentio.com,,india,site_scan,active,2026-12-25
+ashby,agentmail,AgentMail (YC S25),agentmail.to,,global,site_scan,active,2026-12-25
+ashby,aim,AIM Intelligent Machines,aim.vision,,global,slug_guess,active,2026-12-25
+ashby,aiprise,AiPrise,,,india,research,active,2026-12-25
+ashby,airbound,Airbound,,deeptech,global,config,active,2026-12-25
+ashby,airgarage,AirGarage,airgarage.com,,global,site_scan,active,2026-12-25
+ashby,airspace-intelligence.com,Air Space Intelligence,,,global,mined,active,2026-12-25
+ashby,airwallex,Airwallex,,,india,research,active,2026-12-25
+ashby,aiwyn,Aiwyn,aiwyn.ai,,global,site_scan,active,2026-12-25
+ashby,akasa,Akasa,akasa.com,,global,site_scan,active,2026-12-25
+ashby,alan,Alan,alan.com,,global,site_scan,active,2026-12-25
+ashby,alchemy,Alchemy,alchemy.com,,india,site_scan,active,2026-12-25
+ashby,allica-bank,Allica Bank,,,india,research,active,2026-12-25
+ashby,allium,Allium,allium.so,,global,site_scan,active,2026-12-25
+ashby,allocate,Allocate,allocate.co,,global,site_scan,active,2026-12-25
+ashby,Almabase,Almabase,,,india,research,active,2026-12-25
+ashby,alphalifesci,Alphalife Sciences,alphalifesci.com,,global,site_scan,active,2026-12-25
+ashby,ambiencehealthcare,Ambience Healthcare,ambiencehealthcare.com,,global,site_scan,active,2026-12-25
+ashby,amboss,AMBOSS,amboss.com,,global,slug_guess,active,2026-12-25
+ashby,amenitiz,Amenitiz,amenitiz.com,,global,site_scan,active,2026-12-25
+ashby,American Terawatt,American Terawatt,americanterawatt.com,,india,site_scan,active,2026-12-25
+ashby,american-housing,American Housing Corp,americanhousing.co,,india,site_scan,active,2026-12-25
+ashby,amo,Amo,amo.co,,global,site_scan,active,2026-12-25
+ashby,amperos,Amperos,,,india,research,active,2026-12-25
+ashby,Ampersand,Ampersand,ampersand.ai,,global,site_scan,active,2026-12-25
+ashby,analog,Analog,analog.one,,global,slug_guess,active,2026-12-25
+ashby,andera,Andera,andera.ai,,india,site_scan,active,2026-12-25
+ashby,Anima,Anima,animahealth.com,,global,site_scan,active,2026-12-25
+ashby,anrok,Anrok,anrok.com,,global,site_scan,active,2026-12-25
+ashby,answersnow,Getanswersnow,getanswersnow.com,,global,site_scan,active,2026-12-25
+ashby,anterior,Anterior,anterior.com,,global,site_scan,active,2026-12-25
+ashby,aplazo,Aplazo,aplazo.mx,,global,slug_guess,active,2026-12-25
+ashby,apollo,Apollo,,,global,mined,active,2026-12-25
+ashby,applied,Applied Intuition,applied.co,,global,site_scan,active,2026-12-25
+ashby,arcade,Arcade Software,arcade.software,,global,site_scan,active,2026-12-25
+ashby,Arch,Arch,getarch.com,,global,site_scan,active,2026-12-25
+ashby,archive,Archive Resale,archiveresale.co,,india,site_scan,active,2026-12-25
+ashby,Archy,Archy,archy.com,,global,site_scan,active,2026-12-25
+ashby,arena,Arena,arena.ai,,india,site_scan,active,2026-12-25
+ashby,arkoselabs,Arkose Labs,,,global,mined,active,2026-12-25
+ashby,arrive,Arrive,,,india,research,active,2026-12-25
+ashby,artafinance,Arta Finance,,fintech,global,config,active,2026-12-25
+ashby,artian,Artian AI,artian.ai,,global,site_scan,active,2026-12-25
+ashby,ashby,Ashby,ashbyhq.com,,global,slug_guess,active,2026-12-25
+ashby,assorthealth,Assort Health,assorthealth.com,,india,site_scan,active,2026-12-25
+ashby,astronomer,Astronomer,,,global,mined,active,2026-12-25
+ashby,atira,Atira,,,india,mined,active,2026-12-25
+ashby,atlan,Atlan,,ai,global,config,active,2026-12-25
+ashby,atlys,Atlys,,,india,research,active,2026-12-25
+ashby,atob,AtoB,atob.com,,global,site_scan,active,2026-12-25
+ashby,atticus,Atticus,atticus.com,,global,site_scan,active,2026-12-25
+ashby,atumworks,Atum Works,atum.works,,global,slug_guess,active,2026-12-25
+ashby,aurorasolar,Aurora Solar,aurorasolar.com,,global,site_scan,active,2026-12-25
+ashby,avantos,Avantos.ai,avantos.ai,,global,site_scan,active,2026-12-25
+ashby,avarra,Avarra,avarra.ai,,india,site_scan,active,2026-12-25
+ashby,Aven,Aven,,,global,mined,active,2026-12-25
+ashby,axion,Axion,axionray.com,,global,site_scan,active,2026-12-25
+ashby,bankjoy,Bankjoy,bankjoy.com,,global,site_scan,active,2026-12-25
+ashby,base-operations,Base Operations,,,global,mined,active,2026-12-25
+ashby,basecamp-research,Basecamp Research,basecamp-research.com,,global,site_scan,active,2026-12-25
+ashby,baseten,Baseten,baseten.co,,global,site_scan,active,2026-12-25
+ashby,basis-ai,Basis,,,india,mined,active,2026-12-25
+ashby,bedrock-robotics,Bedrock Robotics,bedrockrobotics.com,,global,slug_guess,active,2026-12-25
+ashby,believer,The Believer Company,believer.gg,,india,slug_guess,active,2026-12-25
+ashby,belvo,Belvo,belvo.com,,india,site_scan,active,2026-12-25
+ashby,benchling,Benchling,benchling.com,,global,site_scan,active,2026-12-25
+ashby,bereal,bere.al,,,india,mined,active,2026-12-25
+ashby,bestow,Bestow,bestow.com,,global,site_scan,active,2026-12-25
+ashby,betterup,BetterUp,betterup.com,,india,site_scan,active,2026-12-25
+ashby,biggergames,Bigger Games,biggergames.com,,global,site_scan,active,2026-12-25
+ashby,biorender-inc,BioRender,biorender.com,,global,site_scan,active,2026-12-25
+ashby,bjakcareer,Bjakcareer,,,india,research,active,2026-12-25
+ashby,blackbird-labs-inc,Blackbird,blackbird.xyz,,global,site_scan,active,2026-12-25
+ashby,Blackpoint Cyber,BlackPoint,,,india,mined,active,2026-12-25
+ashby,blockdaemon,Blockdaemon,blockdaemon.com,,global,site_scan,active,2026-12-25
+ashby,blockit,Blockit,blockit.com,,global,site_scan,active,2026-12-25
+ashby,blooming-health,Blooming Health,,,global,mined,active,2026-12-25
+ashby,bolna,Bolna,,,india,research,active,2026-12-25
+ashby,brale,Brale,brale.xyz,,india,site_scan,active,2026-12-25
+ashby,BranchInsurance,Branch Insurance,ourbranch.com,,global,site_scan,active,2026-12-25
+ashby,breaker,Breaker,breakerindustries.com,,global,site_scan,active,2026-12-25
+ashby,brightwheel,brightwheel,mybrightwheel.com,,global,site_scan,active,2026-12-25
+ashby,brigit,Brigit,hellobrigit.com,,india,site_scan,active,2026-12-25
+ashby,brisk-teaching,Brisk Teaching,briskteaching.com,,global,site_scan,active,2026-12-25
+ashby,bunch,Bunch,bunch.capital,,global,site_scan,active,2026-12-25
+ashby,bunkerhillhealth,Bunkerhill Health,bunkerhillhealth.com,,global,site_scan,active,2026-12-25
+ashby,bureau,Bureau,,fintech,india,config,active,2026-12-25
+ashby,buspatrol,BusPatrol,,,india,research,active,2026-12-25
+ashby,C1,ConductorOne,,,india,mined,active,2026-12-25
+ashby,cambly,Cambly,,,global,mined,active,2026-12-25
+ashby,campfire,Campfire,,,india,mined,active,2026-12-25
+ashby,capchase,Capchase,capchase.com,,global,site_scan,active,2026-12-25
+ashby,Cape,Cape,,,global,mined,active,2026-12-25
+ashby,captivateiq,CaptivateIQ,captivateiq.com,,global,slug_guess,active,2026-12-25
+ashby,cardboard,Cardboard,cardboard.ai,ai,india,site_scan,active,2026-12-25
+ashby,cartesia,Cartesia,,,india,research,active,2026-12-25
+ashby,carwow,carwow,carwow.co.uk,,global,site_scan,active,2026-12-25
+ashby,cerebras,Cerebras,cerebras.net,,global,slug_guess,active,2026-12-25
+ashby,certa,Certa,,,india,research,active,2026-12-25
+ashby,certifyos,CertifyOS,,,india,research,active,2026-12-25
+ashby,chaidiscovery,Chai Discovery,,,global,mined,active,2026-12-25
+ashby,chainalysis-careers,Chainalysis,chainalysis.com,,india,site_scan,active,2026-12-25
+ashby,check-technologies,Check Technologies,,,global,mined,active,2026-12-25
+ashby,Chief,Chief,chief.com,,global,site_scan,active,2026-12-25
+ashby,cinder,Cinder,,,india,mined,active,2026-12-25
+ashby,circlegames,Circle Games,circle.gs,,global,slug_guess,active,2026-12-25
+ashby,ciridae,Ciridae,,,india,mined,active,2026-12-25
+ashby,ClassDojo,ClassDojo,,,global,mined,active,2026-12-25
+ashby,claylabs,Clay,clay.com,,global,site_scan,active,2026-12-25
+ashby,cleo-2,Cleo,,,global,mined,active,2026-12-25
+ashby,clickhouse,ClickHouse,,,india,research,active,2026-12-25
+ashby,clipboard,Clipboard Health,clipboardhealth.com,,global,site_scan,active,2026-12-25
+ashby,cloaked,Cloaked,,,global,mined,active,2026-12-25
+ashby,cloudbees,CloudBees,cloudbees.com,,india,slug_guess,active,2026-12-25
+ashby,clouted,Clout Kitchen,clouted.com,,india,site_scan,active,2026-12-25
+ashby,clueso,Clueso,clueso.io,saas,global,slug_guess,active,2026-12-25
+ashby,CoachHub Careers,CoachHub,coachhub.com,,global,site_scan,active,2026-12-25
+ashby,code-metal,Code Metal,,,india,mined,active,2026-12-25
+ashby,coder,Coder,coder.com,,global,site_scan,active,2026-12-25
+ashby,cognition,Cognition,cognition.ai,,global,site_scan,active,2026-12-25
+ashby,cointracker,CoinTracker,,,india,mined,active,2026-12-25
+ashby,collective,Collective,collective.com,,global,site_scan,active,2026-12-25
+ashby,Commons,Commons,thecommons.earth,,global,site_scan,active,2026-12-25
+ashby,Commure,Commure,,,india,research,active,2026-12-25
+ashby,complete,Complete,,,india,mined,active,2026-12-25
+ashby,composio,Composio,composio.dev,,india,site_scan,active,2026-12-25
+ashby,conduit-health,Conduit Health,,,global,mined,active,2026-12-25
+ashby,conversion,Conversion AI,conversion.ai,,india,site_scan,active,2026-12-25
+ashby,coram-ai,Coram AI,,,global,mined,active,2026-12-25
+ashby,covera-health,Covera Health,,,global,mined,active,2026-12-25
+ashby,coverdash,Coverdash,coverdash.com,,global,site_scan,active,2026-12-25
+ashby,creem,Creem,creem.io,,india,site_scan,active,2026-12-25
+ashby,crosby,Crosby,crosby.ai,,global,site_scan,active,2026-12-25
+ashby,crucibl,Crucibl,crucibl.ai,,global,site_scan,active,2026-12-25
+ashby,CUBE,CUBE,,,india,research,active,2026-12-25
+ashby,current-advisors,Current,,,global,mined,active,2026-12-25
+ashby,curri,Curri,curri.com,,global,slug_guess,active,2026-12-25
+ashby,cuspai,CuspAI,cusp.ai,,india,site_scan,active,2026-12-25
+ashby,cylake-inc,Cylake,cylake.com,,india,site_scan,active,2026-12-25
+ashby,d-Matrix,d-matrix,,,india,research,active,2026-12-25
+ashby,DatologyAI,DatologyAI,,,global,mined,active,2026-12-25
+ashby,dave,Dave,dave.com,,global,site_scan,active,2026-12-25
+ashby,ddn,DDN,,,india,research,active,2026-12-25
+ashby,dealops,Dealops,,,global,mined,active,2026-12-25
+ashby,decagon,Decagon,,,india,mined,active,2026-12-25
+ashby,DeepL,DeepL,deepl.com,,global,site_scan,active,2026-12-25
+ashby,delphi,Delphi,delphi.ai,,global,site_scan,active,2026-12-25
+ashby,demandbase,Demandbase,,,global,mined,active,2026-12-25
+ashby,diagrid,Diagrid,,,india,mined,active,2026-12-25
+ashby,dialogueai,Dialogue,dialogueai.com,,india,site_scan,active,2026-12-25
+ashby,dispatch,Dispatch,dispatch.io,,global,site_scan,active,2026-12-25
+ashby,Distyl,Distyl AI,distyl.ai,,india,site_scan,active,2026-12-25
+ashby,doctronic,Doctronic,doctronic.ai,,india,site_scan,active,2026-12-25
+ashby,Dominion Dynamics,Dominion Dynamics,dominion-dynamics.com,,global,site_scan,active,2026-12-25
+ashby,drivewealth,DriveWealth,drivewealth.com,,india,site_scan,active,2026-12-25
+ashby,dualentry,DualEntry,,,india,research,active,2026-12-25
+ashby,duna,Duna,duna.com,,global,site_scan,active,2026-12-25
+ashby,dust,Dust,dust.tt,,global,site_scan,active,2026-12-25
+ashby,eagle,Eagle,eagleeng.com,,india,site_scan,active,2026-12-25
+ashby,ediphi,Ediphi,ediphi.com,,global,site_scan,active,2026-12-25
+ashby,edra,Edra,edra.ai,,global,site_scan,active,2026-12-25
+ashby,egym,EGYM,egym.com,,global,slug_guess,active,2026-12-25
+ashby,eightsleep,Eight Sleep,,,global,mined,active,2026-12-25
+ashby,elevenlabs,ElevenLabs,,,india,research,active,2026-12-25
+ashby,eli,Eli,,,global,mined,active,2026-12-25
+ashby,EliseAI,EliseAI,eliseai.com,,global,site_scan,active,2026-12-25
+ashby,ema,Ema,,ai,india,config,active,2026-12-25
+ashby,Etched,Etched,etched.com,,global,site_scan,active,2026-12-25
+ashby,evenup,EvenUp,,,global,mined,active,2026-12-25
+ashby,evermore,evermore,evermoreoutcomes.com,,india,site_scan,active,2026-12-25
+ashby,exa,Exa,,,india,research,active,2026-12-25
+ashby,factory,Factory,,,global,mined,active,2026-12-25
+ashby,fal-ai,Fal,,,global,mined,active,2026-12-25
+ashby,farmraise,Farmraise,farmraise.com,,global,site_scan,active,2026-12-25
+ashby,fathom,Fathom,fathomhealth.com,,india,site_scan,active,2026-12-25
+ashby,fieldguide,Fieldguide,fieldguide.io,,global,site_scan,active,2026-12-25
+ashby,fin,Fin,fin.tech,,global,site_scan,active,2026-12-25
+ashby,finagra,Finagra,,,india,research,active,2026-12-25
+ashby,fireworks,Fireworks AI,fireworks.ai,,india,site_scan,active,2026-12-25
+ashby,firstround,First Round Capital,firstround.com,,global,site_scan,active,2026-12-25
+ashby,fizz,Fizz,fizzsocial.app,,india,site_scan,active,2026-12-25
+ashby,flaglerhealth,Flagler Health,flaglerhealth.io,,global,slug_guess,active,2026-12-25
+ashby,flint,Flint,,,india,mined,active,2026-12-25
+ashby,flock,Flock,flockcover.com,,global,site_scan,active,2026-12-25
+ashby,flowengineering,Flow Engineering,flowengineering.com,,global,site_scan,active,2026-12-25
+ashby,footprint,Footprint,onefootprint.com,,global,site_scan,active,2026-12-25
+ashby,forus,Forus,,,india,mined,active,2026-12-25
+ashby,fossa,FOSSA,fossa.com,,global,site_scan,active,2026-12-25
+ashby,found,Found,found.app,,india,site_scan,active,2026-12-25
+ashby,fourier,Fourier,fftai.com,,global,slug_guess,active,2026-12-25
+ashby,foxglove,Foxglove,foxglove.dev,,global,site_scan,active,2026-12-25
+ashby,fractile,Fractile,fractile.ai,,india,site_scan,active,2026-12-25
+ashby,freed,Freed,getfreed.ai,,global,site_scan,active,2026-12-25
+ashby,freehand,Freehand,,saas,india,config,active,2026-12-25
+ashby,freewill,FreeWill,freewill.com,,global,site_scan,active,2026-12-25
+ashby,frontcareers,Front,,,global,mined,active,2026-12-25
+ashby,fundamental,Fundamental,,,global,mined,active,2026-12-25
+ashby,fundingcircle,Funding Circle,,,india,mined,active,2026-12-25
+ashby,G2,G2,,,india,research,active,2026-12-25
+ashby,gainsight,Gainsight,,,global,mined,active,2026-12-25
+ashby,gamma,Gamma,,,india,mined,active,2026-12-25
+ashby,gardens,Gardens Interactive,gardens.dev,,india,slug_guess,active,2026-12-25
+ashby,gen-digital,Gen Digital,moneylion.com,,india,site_scan_validated,active,2026-12-25
+ashby,geniusai,GlossGenius,,,global,mined,active,2026-12-25
+ashby,genki,Genki Robotics,genki.com,,global,site_scan,active,2026-12-25
+ashby,geordieai,Geordie AI,,,global,mined,active,2026-12-25
+ashby,gigaml,Giga,,ai,global,config,active,2026-12-25
+ashby,glomo,Glomo,,fintech,india,config,active,2026-12-25
+ashby,goodstack,Goodstack,,,global,mined,active,2026-12-25
+ashby,goteleport,Teleport,goteleport.com,,global,site_scan,active,2026-12-25
+ashby,granola,Granola,granola.so,,india,site_scan,active,2026-12-25
+ashby,groundnews,Ground,,,global,mined,active,2026-12-25
+ashby,hadrian-automation,Hadrian,hadrian.co,,global,site_scan,active,2026-12-25
+ashby,handshake,Handshake,,,india,research,active,2026-12-25
+ashby,harmony,Harmony,harmony.io,,india,site_scan,active,2026-12-25
+ashby,harperinsure,Harper,harperinsure.com,,india,site_scan,active,2026-12-25
+ashby,Harrison.ai,Harrison,,,india,research,active,2026-12-25
+ashby,harvey,Harvey,,,india,research,active,2026-12-25
+ashby,hcompany,H Company,,,india,mined,active,2026-12-25
+ashby,headout,Headout,,,india,research,active,2026-12-25
+ashby,healthleap,Healthleap,healthleap.ai,,global,site_scan,active,2026-12-25
+ashby,helion,Helion,helionenergy.com,,india,site_scan,active,2026-12-25
+ashby,helmguard,Helmguard Ai,helmguard.ai,,global,site_scan,active,2026-12-25
+ashby,hex,Hex Technologies Inc.,hex.tech,,global,slug_guess,active,2026-12-25
+ashby,hifi,HIFI,hifibridge.com,,india,site_scan,active,2026-12-25
+ashby,higgsfieldai,Higgsfield AI,,,india,mined,active,2026-12-25
+ashby,Higharc,Higharc,,,global,mined,active,2026-12-25
+ashby,hinge-health,Hinge Health,,,global,mined,active,2026-12-25
+ashby,Hippocratic AI,Hippocraticai,hippocraticai.com,,global,site_scan,active,2026-12-25
+ashby,hirehangar,Hirehangar,,,india,research,active,2026-12-25
+ashby,hived,Hived,hived.space,,global,site_scan,active,2026-12-25
+ashby,hook,Hook,hook.co,,india,site_scan,active,2026-12-25
+ashby,hyperscience,Hyperscience,,,global,mined,active,2026-12-25
+ashby,iambic-therapeutics,Iambic Therapeutics,iambic.ai,,global,site_scan,active,2026-12-25
+ashby,ignite-reading,Ignite Reading,ignite-reading.com,,global,site_scan,active,2026-12-25
+ashby,illumio,Illumio,,,india,mined,active,2026-12-25
+ashby,imagineart,Imagineart,,,india,research,active,2026-12-25
+ashby,imprint,Imprint,imprint.co,,global,site_scan,active,2026-12-25
+ashby,ineffable,Ineffable Intelligence,ineffable.ai,,india,site_scan,active,2026-12-25
+ashby,inertia,Inertia,inertia.com,,global,site_scan,active,2026-12-25
+ashby,Influxdata,InfluxData,influxdata.com,,global,site_scan,active,2026-12-25
+ashby,inshur,Inshur,inshur.com,,india,site_scan,active,2026-12-25
+ashby,insitro,Insitro,insitro.com,,global,slug_guess,active,2026-12-25
+ashby,inspiren,Inspiren,,,global,mined,active,2026-12-25
+ashby,interfere,Interfere,interfere.com,,global,site_scan,active,2026-12-25
+ashby,interview-kickstart,Interview Kickstart,,,india,research,active,2026-12-25
+ashby,inworld-ai,Inworld AI,inworld.ai,,india,site_scan,active,2026-12-25
+ashby,iSpeedToLead,Ispeedtolead,,,india,research,active,2026-12-25
+ashby,jack-jill,Jack &amp; Jill,jackandjill.ai,,india,site_scan_validated,active,2026-12-25
+ashby,jellyfishcareers,Jellyfish,,,india,research,active,2026-12-25
+ashby,judgmentlabs,Judgment Labs,judgmentlabs.ai,,india,site_scan,active,2026-12-25
+ashby,k-ID,k-ID,k-id.com,,india,site_scan,active,2026-12-25
+ashby,kaigentic,kAIgentic,,,india,research,active,2026-12-25
+ashby,kaizenlabs,Kaizen,,,india,mined,active,2026-12-25
+ashby,kantiv,Kantiv,,,india,research,active,2026-12-25
+ashby,karta,Karta,conkarta.com,,global,slug_guess,active,2026-12-25
+ashby,kayak,KAYAK,,,global,mined,active,2026-12-25
+ashby,keplar,Keplar.io,keplar.io,,global,site_scan,active,2026-12-25
+ashby,kiddom,Kiddom,kiddom.co,,global,site_scan,active,2026-12-25
+ashby,kin,Kin Insurance,kin.com,,india,site_scan,active,2026-12-25
+ashby,kindred,Kindred,livekindred.com,,global,site_scan,active,2026-12-25
+ashby,knoetic,Knoetic,,,india,mined,active,2026-12-25
+ashby,kong,Kong,,,india,research,active,2026-12-25
+ashby,krakentech,Kraken,kraken.tech,,global,site_scan,active,2026-12-25
+ashby,langchain,LangChain,langchain.com,,global,site_scan,active,2026-12-25
+ashby,layerfi,Layer,layerfi.com,,global,site_scan,active,2026-12-25
+ashby,layerzerolabs,LayerZero Labs,layerzero.network,,global,site_scan,active,2026-12-25
+ashby,LeanTech,Lean Technologies,,,global,mined,active,2026-12-25
+ashby,legora,Legora,legora.com,,global,slug_guess,active,2026-12-25
+ashby,lemon-markets,lemon.markets,lemon.markets,,india,site_scan,active,2026-12-25
+ashby,leona,Leona Health,,,india,mined,active,2026-12-25
+ashby,Levelpath,Levelpath,,,global,mined,active,2026-12-25
+ashby,Lightfield,Lightfield,lightfield.app,,india,site_scan,active,2026-12-25
+ashby,limbic,Limbic,,,global,mined,active,2026-12-25
+ashby,linear,Linear,linear.app,,india,site_scan,active,2026-12-25
+ashby,listenlabs,Listen Labs,listenlabs.ai,,global,slug_guess,active,2026-12-25
+ashby,long-lake,Long Lake,longlake.ai,,global,site_scan,active,2026-12-25
+ashby,Lorikeet,Lorikeet,lorikeetcx.ai,,global,site_scan,active,2026-12-25
+ashby,lovable,Lovable,,,india,mined,active,2026-12-25
+ashby,lumana,Lumana,lumana.ai,,global,site_scan,active,2026-12-25
+ashby,luminai,Luminai,,,global,mined,active,2026-12-25
+ashby,lunar,Lunar,golunar.com,,global,site_scan,active,2026-12-25
+ashby,lyric,Lyric,,,global,mined,active,2026-12-25
+ashby,lyzr,Lyzr,,ai,global,config,active,2026-12-25
+ashby,M-KOPA,M-KOPA,m-kopa.com,,global,site_scan,active,2026-12-25
+ashby,macroscope,Macroscope,macroscope.com,,india,site_scan,active,2026-12-25
+ashby,magentic,Magentic,magentic.com,,global,site_scan,active,2026-12-25
+ashby,mandl,Mandl,mandl.ai,,india,site_scan,active,2026-12-25
+ashby,manex,Manex AI,manex.ai,,india,site_scan,active,2026-12-25
+ashby,mast,Mast,usemast.com,,india,site_scan,active,2026-12-25
+ashby,materialize,Materialize,materialize.com,,india,slug_guess,active,2026-12-25
+ashby,mecka.ai,Mecka AI,mecka.ai,,global,site_scan,active,2026-12-25
+ashby,MediCircle,MediCircle,,,global,mined,active,2026-12-25
+ashby,Melio-payments,Melio,,,global,mined,active,2026-12-25
+ashby,menlosecurity,Menlo Security,,,global,mined,active,2026-12-25
+ashby,meow,Meow,meow.co,,global,site_scan,active,2026-12-25
+ashby,Meraki-Labs,Meraki Labs,,,india,research,active,2026-12-25
+ashby,merge,Merge,,,india,mined,active,2026-12-25
+ashby,metaforms,Metaforms,,,india,research,active,2026-12-25
+ashby,metal.so,Metal,metal.so,ai,global,site_scan,active,2026-12-25
+ashby,meter,Meter,,,global,mined,active,2026-12-25
+ashby,mia-labs,Mia Labs,mia.inc,,global,site_scan,active,2026-12-25
+ashby,microagi,MicroAGI,microagi.ai,,global,site_scan,active,2026-12-25
+ashby,middesk,Middesk,middesk.com,,global,site_scan,active,2026-12-25
+ashby,mindrobotics,Mind Robotics,,,india,mined,active,2026-12-25
+ashby,mirage,Mirage,mirage.app,,global,site_scan,active,2026-12-25
+ashby,mirendil,mirendil,,,global,mined,active,2026-12-25
+ashby,mistral.ai,Mistral AI,,,india,research,active,2026-12-25
+ashby,miter,Miter,,,global,mined,active,2026-12-25
+ashby,modal,Modal Labs,,,india,mined,active,2026-12-25
+ashby,modus,Modus,modusalliance.com,,india,site_scan,active,2026-12-25
+ashby,monarchmoney,Monarch Money,,,india,mined,active,2026-12-25
+ashby,monk,Monk,monk.com,,global,site_scan,active,2026-12-25
+ashby,monumental,Monumental,monumental.co,,global,slug_guess,active,2026-12-25
+ashby,multiplier-holdings,Multiplier Holdings,multiplierholdings.com,,india,site_scan,active,2026-12-25
+ashby,multiply,Multiply,withmultiply.com,,global,site_scan,active,2026-12-25
+ashby,multiverse,Multiverse,,,global,mined,active,2026-12-25
+ashby,mural,Mural,,,global,mined,active,2026-12-25
+ashby,Mutiny,Mutiny,mutinyhq.com,,global,site_scan,active,2026-12-25
+ashby,mycroft,Mycroft,mycroft.io,,india,site_scan,active,2026-12-25
+ashby,mystenlabs,Mysten Labs,mystenlabs.com,,india,site_scan,active,2026-12-25
+ashby,n8n,n8n.io,n8n.io,,global,site_scan,active,2026-12-25
+ashby,netbird,Netbird,netbird.io,,india,site_scan,active,2026-12-25
+ashby,netgear,Netgear,,,india,research,active,2026-12-25
+ashby,neuralconcept,Neural Concept,,,india,research,active,2026-12-25
+ashby,nexus.xyz,Nexus,nexus.xyz,,india,site_scan,active,2026-12-25
+ashby,nightfall-ai,Nightfall AI,,,india,research,active,2026-12-25
+ashby,nirvana,Nirvana Insurance,,,india,mined,active,2026-12-25
+ashby,Nivoda,Nivoda,,,india,research,active,2026-12-25
+ashby,nooks,Nooks,nooks.ai,,global,slug_guess,active,2026-12-25
+ashby,NormalComputing,Normal Computing,normalcomputing.com,,india,site_scan,active,2026-12-25
+ashby,notion,Notion,,,india,research,active,2026-12-25
+ashby,novaintelligence,novasoftware.ai,,,india,mined,active,2026-12-25
+ashby,nubank,Nubank,nubank.com.br,,global,slug_guess,active,2026-12-25
+ashby,numeral,Numeral,,,global,mined,active,2026-12-25
+ashby,oaknorth,OakNorth,,,india,research,active,2026-12-25
+ashby,odysseyml,Odyssey.ml,odyssey.ml,,global,site_scan,active,2026-12-25
+ashby,olix,OLIX,olix.com,,global,slug_guess,active,2026-12-25
+ashby,omnea,Omnea,omnea.co,,global,site_scan,active,2026-12-25
+ashby,omnifold,Omnifold,omnifold.ai,,india,site_scan,active,2026-12-25
+ashby,oneapp,Oneapp,,,india,research,active,2026-12-25
+ashby,onebrief,Onebrief,,,global,mined,active,2026-12-25
+ashby,onerobot,One Robot (YC W26),,,india,mined,active,2026-12-25
+ashby,ontra,Ontra,,,global,mined,active,2026-12-25
+ashby,Opal,Opal,,,global,mined,active,2026-12-25
+ashby,openai,OpenAI Startup Fund,openai.com,,india,slug_guess,active,2026-12-25
+ashby,opengov,OpenGov,,,india,research,active,2026-12-25
+ashby,openloophealth,OpenLoop,,,global,mined,active,2026-12-25
+ashby,openly,Openly,,,global,mined,active,2026-12-25
+ashby,openobserve-careers,Openobserve,,,india,research,active,2026-12-25
+ashby,openrouter,OpenRouter,openrouter.ai,,global,site_scan,active,2026-12-25
+ashby,opusclip,Opus Clip,opus.pro,,global,site_scan,active,2026-12-25
+ashby,ossium-health,Ossium Health,ossiumhealth.com,healthtech,india,slug_guess,active,2026-12-25
+ashby,Outpostnow,Outpost,outpost.ai,,global,site_scan,active,2026-12-25
+ashby,outschool,Outschool,outschool.com,,india,site_scan,active,2026-12-25
+ashby,Overjet,Overjet,,,global,mined,active,2026-12-25
+ashby,overstory,Overstory,,,global,mined,active,2026-12-25
+ashby,paid,Paid,paid.ai,,india,site_scan,active,2026-12-25
+ashby,paireyewear,Pair Eyewear,paireyewear.com,,global,slug_guess,active,2026-12-25
+ashby,PAR%20Technology,PAR Technology,,,india,research,active,2026-12-25
+ashby,parloa,Parloa,,,global,mined,active,2026-12-25
+ashby,PaveBank,pavebank.com/en,pavebank.com,,india,site_scan,active,2026-12-25
+ashby,Pear-VC,Wexler,,,india,mined,active,2026-12-25
+ashby,pebl,Pebl,,,global,mined,active,2026-12-25
+ashby,peec,Peec AI,peec.ai,,india,site_scan,active,2026-12-25
+ashby,Pelico,Pelico,,,global,mined,active,2026-12-25
+ashby,pennylane,Pennylane,pennylane.tech,,global,site_scan,active,2026-12-25
+ashby,periodic-labs,Periodic Labs,periodic.com,,india,site_scan,active,2026-12-25
+ashby,perk,Perk.com,perk.com,,global,slug_guess,active,2026-12-25
+ashby,permitflow,PermitFlow,permitflow.com,,india,site_scan,active,2026-12-25
+ashby,permutive,Permutive,permutive.com,,global,site_scan,active,2026-12-25
+ashby,Perplexity,Perplexity,,,global,mined,active,2026-12-25
+ashby,phantom,Phantom,phantom.app,,india,site_scan,active,2026-12-25
+ashby,phasebiolabs,Phase Biolabs,phasebiolabs.com,,global,site_scan,active,2026-12-25
+ashby,physicalintelligence,Physical Intelligence,,,india,mined,active,2026-12-25
+ashby,picogrid,Picogrid,picogrid.com,,global,slug_guess,active,2026-12-25
+ashby,pika,Pika,pika.art,,india,site_scan,active,2026-12-25
+ashby,pivotal-health,Pivotal Health,pivotalhealth.ai,,global,site_scan,active,2026-12-25
+ashby,plaid,Plaid,,fintech,global,config,active,2026-12-25
+ashby,plane,plane,,,india,research,active,2026-12-25
+ashby,playpowerlabs,Playpower Labs,,,india,mined,active,2026-12-25
+ashby,plenful,Plenful,plenful.com,,global,site_scan,active,2026-12-25
+ashby,plugmotors,Plug,plugmotors.com,,india,site_scan,active,2026-12-25
+ashby,podium-automation,Podium Automation,podiumautomation.com,,global,site_scan,active,2026-12-25
+ashby,pointfive,PointFive,,,india,mined,active,2026-12-25
+ashby,poshmark,Button,poshmark.com,,global,slug_guess,active,2026-12-25
+ashby,powerlattice,PowerLattice,powerlatticeinc.com,,india,site_scan,active,2026-12-25
+ashby,prelude,Prelude,,,india,research,active,2026-12-25
+ashby,preply,Preply,preply.com,,global,slug_guess,active,2026-12-25
+ashby,preql,Preql,preql.com,,global,site_scan,active,2026-12-25
+ashby,profound,Profound,tryprofound.com,,india,slug_guess,active,2026-12-25
+ashby,projectdiscovery,ProjectDiscovery,projectdiscovery.io,,india,site_scan,active,2026-12-25
+ashby,propel,Propel,joinpropel.com,,india,site_scan,active,2026-12-25
+ashby,prosus,Prosus,,vc,global,config,active,2026-12-25
+ashby,protegrity,Protegrity,,,india,research,active,2026-12-25
+ashby,proxima-fusion,Proxima Fusion,proximafusion.com,,india,slug_guess,active,2026-12-25
+ashby,qlub,Qlub,,,india,research,active,2026-12-25
+ashby,qonto,qonto.com/en,qonto.com,,global,site_scan,active,2026-12-25
+ashby,qorelo,Qorelo,qorelo.com,,india,site_scan,active,2026-12-25
+ashby,quantstamp,Quantstamp,quantstamp.com,,global,site_scan,active,2026-12-25
+ashby,quicknode,QuickNode,quicknode.com,,global,site_scan,active,2026-12-25
+ashby,qumulo,Qumulo,qumulo.com,,global,slug_guess,active,2026-12-25
+ashby,quo,Quo,,,global,mined,active,2026-12-25
+ashby,radar,Radar,,,india,mined,active,2026-12-25
+ashby,radical-health,Radical Health Ai,,,global,mined,active,2026-12-25
+ashby,rain,Rain,rain.xyz,,india,site_scan,active,2026-12-25
+ashby,rain-technologies,Rain,rainapp.com,,global,site_scan_validated,active,2026-12-25
+ashby,Raindrop,Raindrop,raindrop.ai,,india,site_scan,active,2026-12-25
+ashby,rainforest-pay,Rainforest,,,india,mined,active,2026-12-25
+ashby,ramp,Ramp,,fintech,global,config,active,2026-12-25
+ashby,Recall,Recall.ai,recall.ai,,global,site_scan,active,2026-12-25
+ashby,Redesign Health,Redesign Health,,,india,mined,active,2026-12-25
+ashby,Redis,Redis Labs,redis.com,,global,slug_guess,active,2026-12-25
+ashby,reflect-orbital,Reflect Orbital,reflectorbital.com,,global,site_scan,active,2026-12-25
+ashby,reflectionai,Reflection AI,reflection.ai,,india,site_scan,active,2026-12-25
+ashby,refoldai,Refold AI,,,india,research,active,2026-12-25
+ashby,reindeer-ai,Reindeer AI,reindeer.ai,,india,site_scan,active,2026-12-25
+ashby,relayfi,Relay,relayfi.com,,global,site_scan,active,2026-12-25
+ashby,relevanceai,Relevance AI,relevanceai.com,,india,slug_guess,active,2026-12-25
+ashby,render,Render,render.com,,global,site_scan,active,2026-12-25
+ashby,reo-dev,Reo,reo.dev,,india,site_scan_validated,active,2026-12-25
+ashby,Replicant,Replicant,replicant.ai,,global,site_scan,active,2026-12-25
+ashby,ResolveAI,Resolve AI,resolve.ai,,india,site_scan,active,2026-12-25
+ashby,rev,Rev,rev.com,,global,site_scan,active,2026-12-25
+ashby,revenuebase-inc,RevenueBase,,,global,mined,active,2026-12-25
+ashby,rewind,Rewind,rewind.com,,global,site_scan,active,2026-12-25
+ashby,rezolv,Rezolv,rezolv.com,,india,slug_guess,active,2026-12-25
+ashby,rhoda-ai,Rhoda,rhoda.ai,,global,site_scan,active,2026-12-25
+ashby,Ricursive Intelligence,Ricursive Intelligence,ricursive.com,,india,site_scan,active,2026-12-25
+ashby,rillet,Rillet,,,global,mined,active,2026-12-25
+ashby,riveron,Riveron,,,india,research,active,2026-12-25
+ashby,robco,RobCo,rob.co,,india,site_scan,active,2026-12-25
+ashby,Rogo,Rogo,rogo.com,,global,site_scan,active,2026-12-25
+ashby,Rothys,Rothy's,rothys.com,,india,site_scan,active,2026-12-25
+ashby,rox-data-corp,Rox,,,global,mined,active,2026-12-25
+ashby,rundoo,Rundoo,rundoo.ai,,global,site_scan,active,2026-12-25
+ashby,runway-ml,RunwayML,runwayml.com,,global,site_scan,active,2026-12-25
+ashby,sapiom,Sapiom,,,india,mined,active,2026-12-25
+ashby,sardine,Sardine,sardine.ai,,global,slug_guess,active,2026-12-25
+ashby,saronic,Saronic Technologies,saronic.com,,india,site_scan,active,2026-12-25
+ashby,sarvam,Sarvam AI,,ai,india,config,active,2026-12-25
+ashby,scaled-cognition,Scaledcognition,scaledcognition.com,,global,site_scan,active,2026-12-25
+ashby,secfix,Secfix,,,india,research,active,2026-12-25
+ashby,Second-Front-Systems,Second Front Systems,,,global,mined,active,2026-12-25
+ashby,secureframe,Secureframe,secureframe.com,,global,site_scan,active,2026-12-25
+ashby,sema4.ai,Sema4.ai,sema4.ai,,global,site_scan,active,2026-12-25
+ashby,semgrep,Semgrep,semgrep.dev,,india,site_scan,active,2026-12-25
+ashby,seneca,Seneca,flyseneca.com,,global,site_scan,active,2026-12-25
+ashby,sentilink,Sentilink,sentilink.com,,global,site_scan,active,2026-12-25
+ashby,sentry,SENTRY,,,india,mined,active,2026-12-25
+ashby,Serval,Serval,serval.com,,global,site_scan,active,2026-12-25
+ashby,ServiceTitan,ServiceTitan,servicetitan.com,,india,site_scan,active,2026-12-25
+ashby,sesame,Sesame,sesame.com,,global,site_scan,active,2026-12-25
+ashby,Sierra,Sierra,sierra.ai,,india,site_scan,active,2026-12-25
+ashby,sieve,Sieve,,,india,research,active,2026-12-25
+ashby,SigNoz,SigNoz,,,india,research,active,2026-12-25
+ashby,simetrik,Simetrik,simetrik.com,,global,site_scan,active,2026-12-25
+ashby,simpleclosure,SimpleClosure,simpleclosure.com,,global,site_scan,active,2026-12-25
+ashby,singular,Singular,,,global,mined,active,2026-12-25
+ashby,sisense,Sisense,sisense.com,,global,site_scan,active,2026-12-25
+ashby,skydio,Skydio,,,india,mined,active,2026-12-25
+ashby,skyflow,Skyflow,,,india,research,active,2026-12-25
+ashby,smallest,Smallest.ai,,ai,global,config,active,2026-12-25
+ashby,snapdocs,Snapdocs,snapdocs.com,,global,site_scan,active,2026-12-25
+ashby,snowflake,Snowflake,,,india,research,active,2026-12-25
+ashby,socure,Socure,socure.com,fintech,india,site_scan,active,2026-12-25
+ashby,sona,Sona,getsona.com,,india,site_scan,active,2026-12-25
+ashby,spade,Spade,spade.com,,india,slug_guess,active,2026-12-25
+ashby,span,Span,,,india,research,active,2026-12-25
+ashby,spotdraft,SpotDraft,,ai,india,config,active,2026-12-25
+ashby,spruce,Spruce,spruce.eco,,india,slug_guess,active,2026-12-25
+ashby,squint.ai,Squint,squint.ai,,global,site_scan,active,2026-12-25
+ashby,stacks,Stacks,stacks.ai,,india,slug_guess,active,2026-12-25
+ashby,StandardBots,Standard Bots,standardbots.com,,global,site_scan,active,2026-12-25
+ashby,starbridge,Starbridge,starbridge.ai,,global,site_scan,active,2026-12-25
+ashby,strella,Strella,strella.io,,global,site_scan,active,2026-12-25
+ashby,substack,Substack,,,global,mined,active,2026-12-25
+ashby,summerhealth,Summer Health,summerhealth.com,,global,slug_guess,active,2026-12-25
+ashby,suno,Suno,suno.com,,india,site_scan,active,2026-12-25
+ashby,supabase,Supabase,,,india,research,active,2026-12-25
+ashby,Superhuman Platform Inc,Coda,,,global,mined,active,2026-12-25
+ashby,surveymonkey,SurveyMonkey,,,india,research,active,2026-12-25
+ashby,swap,Swap,swap-commerce.com,,global,site_scan,active,2026-12-25
+ashby,sweatpals,SweatPals,sweatpals.com,,india,site_scan,active,2026-12-25
+ashby,sylvera,Sylvera,,,global,mined,active,2026-12-25
+ashby,synthesia,Synthesia,synthesia.io,,global,slug_guess,active,2026-12-25
+ashby,tactiq,Tactiq,tactiq.io,,india,slug_guess,active,2026-12-25
+ashby,tacto,Tacto,tacto.ai,,global,site_scan,active,2026-12-25
+ashby,TaptapSend,Taptap Send,taptapsend.com,,india,site_scan,active,2026-12-25
+ashby,tavrn,Tavrn,tavrn.ai,,global,site_scan,active,2026-12-25
+ashby,tavus,Tavus,tavus.io,,global,site_scan,active,2026-12-25
+ashby,taxwire,taxwire.com,,,global,mined,active,2026-12-25
+ashby,tebi,Tebi,tebi.com,,global,site_scan,active,2026-12-25
+ashby,Tekion,Tekion,,,india,research,active,2026-12-25
+ashby,temporal,Temporal Technologies,,,india,research,active,2026-12-25
+ashby,tennr,Tennr,tennr.com,,india,site_scan,active,2026-12-25
+ashby,tessera-labs,Tessera Therapeutics,,,global,mined,active,2026-12-25
+ashby,teya,Teya,,,india,mined,active,2026-12-25
+ashby,thatgamecompany,thatgamecompany,thatgamecompany.com,,global,site_scan,active,2026-12-25
+ashby,The Zebra,The Zebra,,,india,mined,active,2026-12-25
+ashby,the-exploration-company,The Exploration Company,exploration.space,,global,site_scan,active,2026-12-25
+ashby,thinkingmachines,Thinkingmachines,thinkingmachines.ai,,india,slug_guess,active,2026-12-25
+ashby,thoughtworks,Thoughtworks,thoughtworks.com,saas,india,slug_guess,active,2026-12-25
+ashby,thumbtack,Thumbtack,thumbtack.com,,global,slug_guess,active,2026-12-25
+ashby,tilthq,Tilt,,,india,research,active,2026-12-25
+ashby,titan,Titan,,,india,mined,active,2026-12-25
+ashby,tolmo,tolmo.com,,,india,mined,active,2026-12-25
+ashby,tourlane,Tourlane,tourlane.com,,global,site_scan,active,2026-12-25
+ashby,tracebit,Tracebit,,,india,mined,active,2026-12-25
+ashby,tractable,Tractable,tractable.ai,,global,site_scan,active,2026-12-25
+ashby,trailhq,trailhq,,,india,mined,active,2026-12-25
+ashby,traversal,Traversal,traversal.com,,global,site_scan,active,2026-12-25
+ashby,tread,Tread,,,global,mined,active,2026-12-25
+ashby,triomics,Triomics,,,india,research,active,2026-12-25
+ashby,trm-labs,TRM Labs,trmlabs.com,,global,slug_guess,active,2026-12-25
+ashby,truelayer,TrueLayer,truelayer.com,,global,site_scan,active,2026-12-25
+ashby,truelinkfinancial,True Link,truelinkfinancial.com,,global,site_scan,active,2026-12-25
+ashby,Trunk Tools,Trunk Tools,,,global,mined,active,2026-12-25
+ashby,twenty,Twenty,,,india,mined,active,2026-12-25
+ashby,unify,Unify,,,global,mined,active,2026-12-25
+ashby,unit,Unit,unit.co,,india,site_scan,active,2026-12-25
+ashby,uplane,Uplane Yc F25,uplane.com,,global,site_scan,active,2026-12-25
+ashby,upside,Upside,upside.com,,global,site_scan,active,2026-12-25
+ashby,uptimeai,Uptimeai,,,india,research,active,2026-12-25
+ashby,upvest,Upvest,upvest.co,,global,site_scan,active,2026-12-25
+ashby,vanilla,Vanilla,,,global,mined,active,2026-12-25
+ashby,vanta,Vanta,vanta.com,,global,site_scan,active,2026-12-25
+ashby,vapi,Vapi,vapi.ai,,global,site_scan,active,2026-12-25
+ashby,VectorSolutions,Vector Solutions,vectorsolutions.com,,global,site_scan,active,2026-12-25
+ashby,veho-tech-inc,Veho,,,global,mined,active,2026-12-25
+ashby,vertice,Vertice,vertice.one,,global,site_scan,active,2026-12-25
+ashby,verto,Vertofx,vertofx.com,,india,site_scan,active,2026-12-25
+ashby,vitalize,Vitalize Care,vitalize.care,,global,site_scan,active,2026-12-25
+ashby,vivun,Vivun,,,india,mined,active,2026-12-25
+ashby,Viz.ai,Viz.ai,,,global,mined,active,2026-12-25
+ashby,voltrac,Voltrac,voltrac.eu,,india,slug_guess,active,2026-12-25
+ashby,Vultr,Vultr,,,india,research,active,2026-12-25
+ashby,warp-sciences,Warp,warp.xyz,,global,site_scan,active,2026-12-25
+ashby,watershed,Watershed,watershed.com,,global,slug_guess,active,2026-12-25
+ashby,watney,Watney,watneyrobotics.com,,global,site_scan,active,2026-12-25
+ashby,wayflyer,Wayflyer,wayflyer.com,,global,site_scan,active,2026-12-25
+ashby,wayve,Wayve,wayve.ai,,global,site_scan,active,2026-12-25
+ashby,webflow,Webflow,webflow.com,,global,slug_guess,active,2026-12-25
+ashby,weekend,Weekend,volleythat.com,,india,site_scan,active,2026-12-25
+ashby,wheel,Wheel,wheel.com,,india,site_scan,active,2026-12-25
+ashby,whitecircle,White Circle,whitecircle.ai,,global,site_scan,active,2026-12-25
+ashby,whop,Whop,,,global,mined,active,2026-12-25
+ashby,wirescreen,WireScreen,wirescreen.ai,,global,site_scan,active,2026-12-25
+ashby,Wisdom-AI,Wisdom Ai,,,india,research,active,2026-12-25
+ashby,wonderful,Wonderful,,,global,mined,active,2026-12-25
+ashby,wordsmith,Wordsmith AI,,,global,mined,active,2026-12-25
+ashby,workos,WorkOS,workos.com,,india,site_scan,active,2026-12-25
+ashby,wrapbook,Wrapbook,wrapbook.com,,global,site_scan,active,2026-12-25
+ashby,writer,Writer,writer.com,,global,site_scan,active,2026-12-25
+ashby,xbowcareers,XBOW,xbow.com,,global,site_scan,active,2026-12-25
+ashby,xero,Xero,xero.com,,global,site_scan,active,2026-12-25
+ashby,zafran-security,Zafran Security,zafran.io,,global,site_scan,active,2026-12-25
+ashby,zapier,Zapier,,,global,mined,active,2026-12-25
+ashby,zefir,Zefir,zefir.fr,,global,site_scan,active,2026-12-25
+ashby,zego,Zego,,,global,mined,active,2026-12-25
+bamboohr,accelbyte,AccelByte,accelbyte.io,,global,site_scan,active,2026-12-25
+bamboohr,alkira,Alkira,,,global,mined,active,2026-12-25
+bamboohr,alogent,Alogent,alogent.com,,global,site_scan,active,2026-12-25
+bamboohr,americanyouthworks,American YouthWorks,americanyouthworks.org,,global,site_scan,active,2026-12-25
+bamboohr,beehiiv,beehiiv,beehiiv.com,,india,site_scan,active,2026-12-25
+bamboohr,bettermode,Bettermode,bettermode.com,,global,site_scan,active,2026-12-25
+bamboohr,bitso,Bitso,bitso.com,,global,site_scan,active,2026-12-25
+bamboohr,chowdeck,Chowdeck,chowdeck.com,,global,site_scan,active,2026-12-25
+bamboohr,digitalai,Xebialabs,,,india,mined,active,2026-12-25
+bamboohr,embroker,Embroker,embroker.com,,global,site_scan,active,2026-12-25
+bamboohr,enghouse,Veraz Networks,enghouse.com,,global,site_scan,active,2026-12-25
+bamboohr,exaze,Exaze,,,india,research,active,2026-12-25
+bamboohr,expedock,Expedock,,,global,mined,active,2026-12-25
+bamboohr,flutterwavego,Flutterwave,,,global,mined,active,2026-12-25
+bamboohr,graphiant,Graphiant,graphiant.com,,global,site_scan,active,2026-12-25
+bamboohr,iqgeo,IQGeo,,saas,global,config,active,2026-12-25
+bamboohr,jemhr,Jemhr,jemhr.com,,india,site_scan,active,2026-12-25
+bamboohr,jiko,Jiko,jiko.com,,global,site_scan,active,2026-12-25
+bamboohr,kandou,Kandou,kandou.com,,global,site_scan,active,2026-12-25
+bamboohr,leah,Leah,leahai.com,,india,site_scan,active,2026-12-25
+bamboohr,lifebit,Lifebit Biotech,,,global,mined,active,2026-12-25
+bamboohr,moises,Moises,moises.ai,,global,site_scan,active,2026-12-25
+bamboohr,nexthopai,Nexthop AI,,,india,mined,active,2026-12-25
+bamboohr,nilus,Nilus,nilus.com,,global,site_scan,active,2026-12-25
+bamboohr,novospace,Novo Space,,,global,mined,active,2026-12-25
+bamboohr,papa,Papa,papa.com,,global,site_scan,active,2026-12-25
+bamboohr,powerfinancialwellness,Power Financial Wellness Inc,yourpower.io,,india,site_scan,active,2026-12-25
+bamboohr,raenest,Raenest,raenest.com,,global,site_scan,active,2026-12-25
+bamboohr,reactiv,Reactiv,reactiv.ai,,global,site_scan,active,2026-12-25
+bamboohr,saltmine,Saltmine,saltmine.com,,india,slug_guess,active,2026-12-25
+bamboohr,sistemaaccount,Sistema.bio,sistema.bio,climate,india,site_scan,active,2026-12-25
+bamboohr,skedulo,Skedulo,skedulo.com,,global,site_scan,active,2026-12-25
+bamboohr,unravelapp,Unravel,unravelapp.com,,india,slug_guess,active,2026-12-25
+bamboohr,vellum,Vellum Insurance,velluminsurance.com,,india,site_scan,active,2026-12-25
+bamboohr,vistairhr,Comply365,,,global,mined,active,2026-12-25
+breezy,2ulaundry,2ULaundry,2ulaundry.com,,global,site_scan,active,2026-12-25
+breezy,alasco,Alasco,alasco.de,,global,site_scan,active,2026-12-25
+breezy,alliance,Alliance,alliance.xyz,,global,site_scan,active,2026-12-25
+breezy,bitdeer,BitDeer,bitdeer.com,,global,site_scan,active,2026-12-25
+breezy,cowrywise,Cowrywise,cowrywise.com,,india,site_scan,active,2026-12-25
+breezy,creative-capsule,Creative Capsule,,,india,research,active,2026-12-25
+breezy,lastro,Lastro,lastro.co,,global,site_scan,active,2026-12-25
+breezy,lulalend,lula.co.za,lula.co.za,,india,site_scan,active,2026-12-25
+breezy,marlabs,Marlabs,,,india,research,active,2026-12-25
+breezy,movandi,Movandi,movandi.com,,india,site_scan,active,2026-12-25
+breezy,nationsbenefits,NationsBenefits,,,india,research,active,2026-12-25
+breezy,righthand-robotics,RightHand Robotics,righthandrobotics.com,,global,site_scan,active,2026-12-25
+breezy,solvative,Solvative,,,india,research,active,2026-12-25
+breezy,spherical,Spherical,spherical.si,,india,site_scan,active,2026-12-25
+breezy,stake,Stake,,fintech,global,config,active,2026-12-25
+breezy,superdispatch,Super Dispatch,,,global,mined,active,2026-12-25
+breezy,zero-hash,Zero Hash,zerohash.com,,global,site_scan,active,2026-12-25
+freshteam,akridata,Akridata,akridata.ai,ai,india,slug_guess,active,2026-12-25
+freshteam,astrekinnovations,Astrekinnovations,astrekinnovations.com,,global,site_scan,active,2026-12-25
+freshteam,bharatforge,Bharat Forge,bharatforge.com,other,india,slug_guess,active,2026-12-25
+freshteam,bharatpe,BharatPe,bharatpe.com,fintech,india,slug_guess,active,2026-12-25
+freshteam,cambridgetechnology,Cambridgetechnology,,,india,research,active,2026-12-25
+freshteam,cashflo-talent,Cashflo,,,india,research,active,2026-12-25
+freshteam,citymall,CityMall,citymall.live,d2c,india,slug_guess,active,2026-12-25
+freshteam,crimsoniteam,Crimson Interactive,,,india,research,active,2026-12-25
+freshteam,dpdzero,DPDzero,dpdzero.com,fintech,india,slug_guess,active,2026-12-25
+freshteam,ensemblehp-hr,Ensemblehp Hr,,,india,research,active,2026-12-25
+freshteam,entytle,Entytle,entytle.com,ai,india,slug_guess,active,2026-12-25
+freshteam,evindia,Evindia,evindia.online,,global,slug_guess,active,2026-12-25
+freshteam,exmyb,EMB Global,,,india,mined,active,2026-12-25
+freshteam,explara,Explara,explara.com,,global,slug_guess,active,2026-12-25
+freshteam,fasal,Fasal,fasal.co,,india,slug_guess,active,2026-12-25
+freshteam,flynote,Flynote,,,india,mined,active,2026-12-25
+freshteam,foradian,Foradian,foradian.com,saas,india,slug_guess,active,2026-12-25
+freshteam,geopits,Geopits,geopits.com,other,india,slug_guess,active,2026-12-25
+freshteam,getomnify,Omnify,getomnify.com,saas,india,slug_guess,active,2026-12-25
+freshteam,hippovideo,Hippo Video,hippovideo.io,,india,slug_guess,active,2026-12-25
+freshteam,incommon,InCommon,incommonhq.com,,global,slug_guess,active,2026-12-25
+freshteam,intugine,intugine,intugine.com,,global,site_scan,active,2026-12-25
+freshteam,kennect,Kennect,kennect.io,,india,slug_guess,active,2026-12-25
+freshteam,klaarhq,Klaarhq,klaarhq.com,,global,slug_guess,active,2026-12-25
+freshteam,leher,Leher,leher.app,saas,india,slug_guess,active,2026-12-25
+freshteam,letstransport,LetsTransport,letstransport.in,saas,india,slug_guess,active,2026-12-25
+freshteam,log9materials-talent,Log 9 Materials,,,india,mined,active,2026-12-25
+freshteam,mesh,Mesh,,,india,mined,active,2026-12-25
+freshteam,mindler,Mindler,mindler.com,saas,india,slug_guess,active,2026-12-25
+freshteam,myglamm,MyGlamm,myglamm.com,d2c,india,slug_guess,active,2026-12-25
+freshteam,nextbillion,NextBillion.ai,nextbillion.ai,,india,slug_guess,active,2026-12-25
+freshteam,ninjacart,Ninjacart,ninjacart.com,d2c,india,site_scan,active,2026-12-25
+freshteam,nxtwave,Nxtwave,ccbp.in,,india,site_scan,active,2026-12-25
+freshteam,oml,OML,,,india,research,active,2026-12-25
+freshteam,oneassure,OneAssure,oneassure.in,,india,slug_guess,active,2026-12-25
+freshteam,onnbikes,ONN Bikes,onnbikes.com,other,india,slug_guess,active,2026-12-25
+freshteam,openinapp,Openinapp,,,india,research,active,2026-12-25
+freshteam,payatu,Payatu,,saas,global,config,active,2026-12-25
+freshteam,peppercontent-talent,Pepper Content,,,global,mined,active,2026-12-25
+freshteam,qweebi,Qweebi,qweebi.com,,india,slug_guess,active,2026-12-25
+freshteam,remotestar-team,Remotestar Team,,,india,research,active,2026-12-25
+freshteam,salarybox,SalaryBox,salarybox.in,saas,india,slug_guess,active,2026-12-25
+freshteam,sensehawk,SenseHawk,sensehawk.com,,global,slug_guess,active,2026-12-25
+freshteam,stepchange,StepChange,stepchange.earth,,india,slug_guess,active,2026-12-25
+freshteam,superbottoms,Super Bottoms,superbottoms.com,,global,slug_guess,active,2026-12-25
+freshteam,supergaming,SuperGaming,supergaming.com,saas,india,slug_guess,active,2026-12-25
+freshteam,thebetterindia,The Better India,thebetterindia.com,,global,slug_guess,active,2026-12-25
+freshteam,velocity,Velocity,velocity.in,,india,site_scan,active,2026-12-25
+freshteam,zetwerk,Zetwerk,zetwerk.com,d2c,india,slug_guess,active,2026-12-25
+freshteam,zolve,Zolve,,fintech,india,config,active,2026-12-25
+greenhouse,66degrees,66degrees,,,india,research,active,2026-12-25
+greenhouse,6sense,6sense,,,india,research,active,2026-12-25
+greenhouse,a3c41b8b71eff8c4,Ivanti,,,india,research,active,2026-12-25
+greenhouse,abacus,ABACUS,abacustechnology.com,other,india,slug_guess,active,2026-12-25
+greenhouse,abcellera,AbCellera,abcellera.com,,global,site_scan,active,2026-12-25
+greenhouse,acryldata,DataHub,,,global,mined,active,2026-12-25
+greenhouse,addepar1,Addepar,,,india,research,active,2026-12-25
+greenhouse,afresh,Afresh Technologies,afresh.com,,global,site_scan,active,2026-12-25
+greenhouse,agilityrobotics,Agility Robotics,agilityrobotics.com,,global,site_scan,active,2026-12-25
+greenhouse,aidashinc,AiDASH,,,india,research,active,2026-12-25
+greenhouse,aidocmedical,Aidoc,aidoc.com,,global,site_scan,active,2026-12-25
+greenhouse,air,Govini,,,india,mined,active,2026-12-25
+greenhouse,airtable,Airtable,airtable.com,,global,slug_guess,active,2026-12-25
+greenhouse,airtrunk,AirTrunk,,,india,research,active,2026-12-25
+greenhouse,algolia,Algolia,,,india,mined,active,2026-12-25
+greenhouse,alloy,Alloy,alloy.com,,india,slug_guess,active,2026-12-25
+greenhouse,alpaca,Alpaca,,,india,research,active,2026-12-25
+greenhouse,alphasense,AlphaSense,,,india,research,active,2026-12-25
+greenhouse,alphasenseindia,AlphaSense India,,,india,research,active,2026-12-25
+greenhouse,ambiqmicroinc,Ambiq,ambiq.com,,global,site_scan,active,2026-12-25
+greenhouse,amiralearning,Amira Learning,amiralearning.com,,global,site_scan,active,2026-12-25
+greenhouse,amperity,Amperity,,,global,mined,active,2026-12-25
+greenhouse,ampsortation,AMP Sortation,ampsortation.com,,global,slug_guess,active,2026-12-25
+greenhouse,anaplan,Anaplan,,,india,research,active,2026-12-25
+greenhouse,andurilindustries,Anduril,,,global,mined,active,2026-12-25
+greenhouse,antaresrx,Antares Therapeutics,antaresrx.com,,india,site_scan,active,2026-12-25
+greenhouse,anthropic,Anthropic,,,india,research,active,2026-12-25
+greenhouse,appier,Appier,,,india,research,active,2026-12-25
+greenhouse,appliedatomicsinc,Applied Atomics,applied-atomics.com,,global,site_scan,active,2026-12-25
+greenhouse,applovin,Mopub,,,india,mined,active,2026-12-25
+greenhouse,apptronik,Apptronik,apptronik.com,,global,site_scan,active,2026-12-25
+greenhouse,arcanaanalytics,Arcana Analytics,,,india,research,active,2026-12-25
+greenhouse,arcesiumllc,Arcesium,,,india,research,active,2026-12-25
+greenhouse,armorcode,ArmorCode,armorcode.com,,india,site_scan,active,2026-12-25
+greenhouse,array,Array,array.com,,global,site_scan,active,2026-12-25
+greenhouse,astranis,Astranis,astranis.com,,global,site_scan,active,2026-12-25
+greenhouse,atariinc,Atari,,,india,research,active,2026-12-25
+greenhouse,atbay,At-Bay,at-bay.com,,india,slug_guess,active,2026-12-25
+greenhouse,attotude,Attotude,attotude.com,,global,site_scan,active,2026-12-25
+greenhouse,audiomob,AudioMob,audiomob.com,,india,site_scan,active,2026-12-25
+greenhouse,augury,Augury,,,global,mined,active,2026-12-25
+greenhouse,auterion,Auterion,auterion.com,,global,site_scan,active,2026-12-25
+greenhouse,auto1group,AUTO1 Group,auto1-group.com,,global,slug_guess,active,2026-12-25
+greenhouse,avalynpharma,Avalyn,avalynpharma.com,,global,site_scan,active,2026-12-25
+greenhouse,avathon,Avathon,avathon.com,ai,india,slug_guess,active,2026-12-25
+greenhouse,avetta,Avetta,avetta.com,,global,site_scan,active,2026-12-25
+greenhouse,avidxchangeinc,AvidXchange,avidxchange.com,,global,site_scan,active,2026-12-25
+greenhouse,axicorpfinancialservicesptyltd,Axi,,,india,research,active,2026-12-25
+greenhouse,azragamesoa,Azra Games,azragames.com,,global,site_scan,active,2026-12-25
+greenhouse,babylist,Babylist,babylist.com,,global,slug_guess,active,2026-12-25
+greenhouse,banyansoftware,Banyan Software,banyansoftware.com,,global,site_scan,active,2026-12-25
+greenhouse,benjamin,Benjamin,benjaminone.com,,india,site_scan,active,2026-12-25
+greenhouse,bestpass,Fleetworthy Solutions,,,global,mined,active,2026-12-25
+greenhouse,betterment,Betterment,betterment.com,,global,slug_guess,active,2026-12-25
+greenhouse,bevicareers,Bevi,bevi.co,,global,site_scan,active,2026-12-25
+greenhouse,billcom,Invoice2go,,,india,mined,active,2026-12-25
+greenhouse,billiontoone,BillionToOne,billiontoone.com,,global,site_scan,active,2026-12-25
+greenhouse,biomodal,biomodal,biomodal.com,,global,site_scan,active,2026-12-25
+greenhouse,blockchain,Blockchain.com,blockchain.com,,india,slug_guess,active,2026-12-25
+greenhouse,bloomreach,BloomReach,,,india,research,active,2026-12-25
+greenhouse,bluevineindia,Bluevine - India,,,india,research,active,2026-12-25
+greenhouse,boldmetrics,Bold Metrics,boldmetrics.com,,global,site_scan,active,2026-12-25
+greenhouse,braze,Braze,,,global,mined,active,2026-12-25
+greenhouse,brex,Brex,,fintech,global,config,active,2026-12-25
+greenhouse,browserbaseinc,Browserbase,browserbase.com,,global,site_scan,active,2026-12-25
+greenhouse,bugcrowd,Bugcrowd,,,india,research,active,2026-12-25
+greenhouse,calm,Calm,calm.com,,india,site_scan,active,2026-12-25
+greenhouse,capco,Capco,,,india,research,active,2026-12-25
+greenhouse,capintel,Capintel Inc,capintel.com,,global,site_scan,active,2026-12-25
+greenhouse,cardata,Cardata,cardata.co,,global,site_scan,active,2026-12-25
+greenhouse,cargomatic,Cargomatic,cargomatic.com,,global,site_scan,active,2026-12-25
+greenhouse,caribou,Caribou,caribou.com,,global,site_scan,active,2026-12-25
+greenhouse,carta,Carta,carta.com,,india,site_scan,active,2026-12-25
+greenhouse,castrol,Castrol,,,india,research,active,2026-12-25
+greenhouse,catonetworks,Cato Networks,catonetworks.com,,india,site_scan,active,2026-12-25
+greenhouse,cbinsights,Cbinsights,cbinsights.com,,india,site_scan,active,2026-12-25
+greenhouse,celigo,Celigo,,,india,research,active,2026-12-25
+greenhouse,celonis,Celonis,,,india,research,active,2026-12-25
+greenhouse,chainguard,Chainguard,,,india,research,active,2026-12-25
+greenhouse,chaosindustries,Chaos Industries,chaosinc.com,,global,slug_guess,active,2026-12-25
+greenhouse,chargepoint,ChargePoint,,,india,research,active,2026-12-25
+greenhouse,checkbook,Checkbook,checkbook.io,,global,site_scan,active,2026-12-25
+greenhouse,checkr,Checkr,,,india,mined,active,2026-12-25
+greenhouse,cleoindia,Cleo (India),,,india,research,active,2026-12-25
+greenhouse,clinchoice,ClinChoice,,,india,research,active,2026-12-25
+greenhouse,cloudbeds,Cloudbeds,cloudbeds.com,,global,slug_guess,active,2026-12-25
+greenhouse,cloudsek,CloudSEK,,,india,research,active,2026-12-25
+greenhouse,coast,Coast,coastpay.com,,global,site_scan,active,2026-12-25
+greenhouse,codalinc,Codal,codal.jobs,saas,india,site_scan,active,2026-12-25
+greenhouse,cognite,Cognite,,,india,research,active,2026-12-25
+greenhouse,coherehealth,Cohere Health,,,india,research,active,2026-12-25
+greenhouse,coinbase,Coinbase,,fintech,india,config,active,2026-12-25
+greenhouse,colabsoftware,CoLab Software,,,global,mined,active,2026-12-25
+greenhouse,collectivehealth,Collective Health,collectivehealth.com,,global,slug_guess,active,2026-12-25
+greenhouse,collibra,Collibra,collibra.com,,global,slug_guess,active,2026-12-25
+greenhouse,commerceiq,CommerceIQ,,,india,research,active,2026-12-25
+greenhouse,commercetools,commercetools,,,global,mined,active,2026-12-25
+greenhouse,commvault,Commvault,,,india,research,active,2026-12-25
+greenhouse,conga,Conga,,,india,research,active,2026-12-25
+greenhouse,connecteam,Connecteam,,,global,mined,active,2026-12-25
+greenhouse,connectwise,ConnectWise,,,india,research,active,2026-12-25
+greenhouse,contentstack,Contentstack,contentstack.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,conviva,Conviva,,,india,research,active,2026-12-25
+greenhouse,cookunity,CookUnity,,,global,mined,active,2026-12-25
+greenhouse,copilotiq,CopilotIQ,copilotiq.com,,global,site_scan,active,2026-12-25
+greenhouse,corelight,Corelight,,,global,mined,active,2026-12-25
+greenhouse,coreweaveu,Monolith AI,,,global,mined,active,2026-12-25
+greenhouse,couchbaseinc,Couchbase,,,india,mined,active,2026-12-25
+greenhouse,coupang,Coupang,coupang.jobs,consumer,india,site_scan,active,2026-12-25
+greenhouse,coupanginternal,Coupang Internal,,,india,research,active,2026-12-25
+greenhouse,courierhealth,Courier Health,courierhealth.com,,global,slug_guess,active,2026-12-25
+greenhouse,cowbellcyber,Cowbell Cyber,,,global,mined,active,2026-12-25
+greenhouse,cultureamp,Culture AMP,cultureamp.com,,global,site_scan,active,2026-12-25
+greenhouse,dashlane,Dashlane,dashlane.com,,global,slug_guess,active,2026-12-25
+greenhouse,databricks,Databricks,databricks.com,other,india,slug_guess,active,2026-12-25
+greenhouse,datacamp,DataCamp,,,global,mined,active,2026-12-25
+greenhouse,datacor,Datacor,datacor.com,,global,site_scan,active,2026-12-25
+greenhouse,dataiku,Dataiku,dataiku.com,,global,site_scan,active,2026-12-25
+greenhouse,daybreakhealth,Daybreak Health,daybreakhealth.com,,india,site_scan,active,2026-12-25
+greenhouse,deepintent,DeepIntent,,,india,research,active,2026-12-25
+greenhouse,deliveroo,Deliveroo,,,india,research,active,2026-12-25
+greenhouse,descope,Descope,descope.com,,india,site_scan,active,2026-12-25
+greenhouse,devrev,DevRev,,,india,research,active,2026-12-25
+greenhouse,digicert,DigiCert,digicert.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,discord,Discord,,,india,mined,active,2026-12-25
+greenhouse,dominodatalab,Domino Data Lab,dominodatalab.com,,global,slug_guess,active,2026-12-25
+greenhouse,doordashindia,DoorDash,,,india,research,active,2026-12-25
+greenhouse,dotmatics,Dotmatics,,,global,mined,active,2026-12-25
+greenhouse,dremio,Dremio,dremio.com,,india,site_scan,active,2026-12-25
+greenhouse,drivewealth,DriveWealth,,,global,mined,active,2026-12-25
+greenhouse,druva,Druva,,saas,global,config,active,2026-12-25
+greenhouse,duolingo,Duolingo,duolingo.com,,india,site_scan,active,2026-12-25
+greenhouse,earnin,EarnIn,,,india,research,active,2026-12-25
+greenhouse,elastic,Cmd,elastic.co,,global,slug_guess,active,2026-12-25
+greenhouse,elevatebio,ElevateBio,elevate.bio,,global,slug_guess,active,2026-12-25
+greenhouse,emed,Emed,emed.com,,global,slug_guess,active,2026-12-25
+greenhouse,emergentlabsinc,Emergent,,,india,research,active,2026-12-25
+greenhouse,ennoblecare,Ennoble Care,ennoblecare.com,,global,site_scan,active,2026-12-25
+greenhouse,ensono,Ensono,ensono.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,enterpret,Enterpret,,,india,research,active,2026-12-25
+greenhouse,eonio,Eon.io,eon.io,,india,site_scan,active,2026-12-25
+greenhouse,epickids,Epic Kids Inc.,,,india,research,active,2026-12-25
+greenhouse,episodesix,Episode Six,,,india,research,active,2026-12-25
+greenhouse,episodesixlinkedin,Episode Six US,,,india,research,active,2026-12-25
+greenhouse,ethos,Ethos,ethossystems.com,,global,site_scan,active,2026-12-25
+greenhouse,ethoslife,Ethos Life,,fintech,india,config,active,2026-12-25
+greenhouse,eve,Eve,eve.legal,,india,site_scan,active,2026-12-25
+greenhouse,expel,Expel,expel.com,,global,site_scan,active,2026-12-25
+greenhouse,extend,Extend,extend.com,,global,site_scan,active,2026-12-25
+greenhouse,fairmarkit,Fairmarkit,,,global,mined,active,2026-12-25
+greenhouse,falconx,FalconX,,,india,research,active,2026-12-25
+greenhouse,fanaticsinc,Fanatics,fanaticsinc.com,,global,site_scan,active,2026-12-25
+greenhouse,feastables,Feastables,feastables.com,,global,site_scan,active,2026-12-25
+greenhouse,fermat,FERMAT,fermatcommerce.com,,global,site_scan,active,2026-12-25
+greenhouse,fervoenergy,Fervo Energy,,,global,mined,active,2026-12-25
+greenhouse,feverup,Fever,,,india,mined,active,2026-12-25
+greenhouse,fictiv,Fictiv,,,india,research,active,2026-12-25
+greenhouse,figma,Figma,,,global,mined,active,2026-12-25
+greenhouse,fireblocks,Fireblocks,fireblocks.com,,global,site_scan,active,2026-12-25
+greenhouse,firy,FIRY,firy.com,other,india,site_scan,active,2026-12-25
+greenhouse,five9,Five9,five9.com,other,india,slug_guess,active,2026-12-25
+greenhouse,fivetran,Fivetran,,,india,research,active,2026-12-25
+greenhouse,flashfood,Flashfood,,,global,mined,active,2026-12-25
+greenhouse,flex,Flex,getflex.com,,india,site_scan,active,2026-12-25
+greenhouse,flexport,Flexport,flexport.com,,global,site_scan,active,2026-12-25
+greenhouse,flix,Flix,flix.careers,consumer,india,slug_guess,active,2026-12-25
+greenhouse,florencehealthcare,Florence Healthcare,,,global,mined,active,2026-12-25
+greenhouse,flyzipline,Zipline,flyzipline.com,,global,slug_guess,active,2026-12-25
+greenhouse,folxhealth,FOLX Health,folxhealth.com,,global,site_scan,active,2026-12-25
+greenhouse,forter,Forter,forter.com,,global,slug_guess,active,2026-12-25
+greenhouse,freshprints,Fresh Prints,,,india,research,active,2026-12-25
+greenhouse,fronterahealth,Frontera Health,fronterahealth.com,,india,site_scan,active,2026-12-25
+greenhouse,future,Future,future.co,,global,site_scan,active,2026-12-25
+greenhouse,generalatlantic,General Atlantic,,vc,global,config,active,2026-12-25
+greenhouse,getbuilt,Built Technologies,getbuilt.com,,global,site_scan,active,2026-12-25
+greenhouse,gigfinesse,GigFinesse,gigfinesse.com,,global,site_scan,active,2026-12-25
+greenhouse,ginkgobioworks,Ginkgo Bioworks,ginkgobioworks.com,,global,site_scan,active,2026-12-25
+greenhouse,gitlab,GitLab,,,india,research,active,2026-12-25
+greenhouse,glance,Glance,,consumer,india,config,active,2026-12-25
+greenhouse,gleanwork,Glean,,ai,india,config,active,2026-12-25
+greenhouse,globalhealthcareexchangeinc,GHX,,,india,research,active,2026-12-25
+greenhouse,globalityinc,Globality,globality.com,,global,site_scan,active,2026-12-25
+greenhouse,globalizationpartners,G-P,,,india,research,active,2026-12-25
+greenhouse,gocardless,GoCardless,,,india,mined,active,2026-12-25
+greenhouse,gofundme,GoFundMe,gofundme.com,,global,site_scan,active,2026-12-25
+greenhouse,gokenamericallc,Goken,,,india,research,active,2026-12-25
+greenhouse,gomotive,Motive,,,india,research,active,2026-12-25
+greenhouse,gongio,Gong,,,global,mined,active,2026-12-25
+greenhouse,gostudent,GoStudent,gostudent.org,,global,slug_guess,active,2026-12-25
+greenhouse,grafanalabs,Grafana Labs,grafana.com,,india,slug_guess,active,2026-12-25
+greenhouse,gramgamescareers,Gram Games,gram.gs,,global,site_scan,active,2026-12-25
+greenhouse,graphcore,Graphcore,,,global,mined,active,2026-12-25
+greenhouse,gravitonresearchcapital,Graviton Research Capital,,,india,research,active,2026-12-25
+greenhouse,group14,Group14 Technologies,group14.technology,,global,site_scan,active,2026-12-25
+greenhouse,groupon,Groupon,,,india,mined,active,2026-12-25
+greenhouse,grovecollaborative,Grove Collaborative,grove.co,,global,site_scan,active,2026-12-25
+greenhouse,grover,Grover,grover.com,,global,site_scan,active,2026-12-25
+greenhouse,groww,Groww,,fintech,india,config,active,2026-12-25
+greenhouse,guidde,Guidde,guidde.com,,global,site_scan,active,2026-12-25
+greenhouse,guidepoint,Guidepoint,,,india,research,active,2026-12-25
+greenhouse,guild,Guild Education,guild.com,,global,slug_guess,active,2026-12-25
+greenhouse,gusto,Trellis Health,,,global,mined,active,2026-12-25
+greenhouse,gyde,Gyde,gydehealth.ai,,india,site_scan,active,2026-12-25
+greenhouse,hackerrank,HackerRank Careers,,,india,research,active,2026-12-25
+greenhouse,happymoney,Happy Money,happymoney.com,,global,slug_guess,active,2026-12-25
+greenhouse,harborglobal,Harbor,harborglobal.com,,global,slug_guess,active,2026-12-25
+greenhouse,harnessinc,Harness,,,india,mined,active,2026-12-25
+greenhouse,hazel,Hazel Health,hazel.co,,global,site_scan,active,2026-12-25
+greenhouse,healthie,Healthie,,,global,mined,active,2026-12-25
+greenhouse,hearcomin,Hear.com IN,,,india,research,active,2026-12-25
+greenhouse,heatgeek,Heat Geek,heatgeek.com,,global,slug_guess,active,2026-12-25
+greenhouse,helsing,Helsing,,,india,mined,active,2026-12-25
+greenhouse,heraldapi,Herald,heraldapi.com,,india,site_scan,active,2026-12-25
+greenhouse,hexagonbio,Hexagon Bio,hexagonbio.com,,global,site_scan,active,2026-12-25
+greenhouse,hginsights,HG Insights,hginsights.com,ai,india,site_scan,active,2026-12-25
+greenhouse,highradius,HighRadius,,,india,research,active,2026-12-25
+greenhouse,homeward,Homeward,homeward.com,,global,site_scan,active,2026-12-25
+greenhouse,hootsuite,Hootsuite,,,india,research,active,2026-12-25
+greenhouse,houserx,House Rx,houserx.com,,global,site_scan,active,2026-12-25
+greenhouse,hudl,Hudl,,,india,mined,active,2026-12-25
+greenhouse,humaninterest,Human Interest,humaninterest.com,,global,site_scan,active,2026-12-25
+greenhouse,hummingbirdregtech,Hummingbird,,,global,mined,active,2026-12-25
+greenhouse,hungryroot,Hungryroot,hungryroot.com,,india,site_scan,active,2026-12-25
+greenhouse,huntress,Huntress,huntress.com,,global,site_scan,active,2026-12-25
+greenhouse,icapitalnetwork,iCapital,,,india,research,active,2026-12-25
+greenhouse,icgmedical,ICG Medical,,,india,research,active,2026-12-25
+greenhouse,imply,Imply,imply.io,,global,site_scan,active,2026-12-25
+greenhouse,incognia,Incognia,incognia.com,,global,site_scan,active,2026-12-25
+greenhouse,inmobi,InMobi,,consumer,india,config,active,2026-12-25
+greenhouse,instalilyai,Instalily Ai,,,global,mined,active,2026-12-25
+greenhouse,instawork,Instawork,,,india,research,active,2026-12-25
+greenhouse,instead,Instead,,,india,research,active,2026-12-25
+greenhouse,instridehealth,InStride Health,,,global,mined,active,2026-12-25
+greenhouse,insurityindia,Insurity,,,india,research,active,2026-12-25
+greenhouse,island,Island,island.io,,global,slug_guess,active,2026-12-25
+greenhouse,isomorphiclabs,Isomorphic Labs,isomorphiclabs.com,,global,site_scan,active,2026-12-25
+greenhouse,ixllearning,Wyzant,,,india,mined,active,2026-12-25
+greenhouse,jensenhughes,Jensen Hughes,,,india,research,active,2026-12-25
+greenhouse,jfrog,JFrog,jfrog.com,other,india,slug_guess,active,2026-12-25
+greenhouse,judihealth,Judi Health,,,india,mined,active,2026-12-25
+greenhouse,karat,Karat,,,india,mined,active,2026-12-25
+greenhouse,kardfinancialinc,Kard,,,global,mined,active,2026-12-25
+greenhouse,karya,Karya,,,india,research,active,2026-12-25
+greenhouse,kaseya,Kaseya Careers,kaseya.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,keepersecurity,Keeper Security,,,global,mined,active,2026-12-25
+greenhouse,kernalbio,Kernal Bio,kernalbio.com,,global,site_scan,active,2026-12-25
+greenhouse,kikoff,Kikoff,kikoff.com,,india,site_scan,active,2026-12-25
+greenhouse,klaviyo,Klaviyo,,,india,mined,active,2026-12-25
+greenhouse,knowbe4,KnowBe4,,,india,research,active,2026-12-25
+greenhouse,kodiak,Kodiak Robotics,kodiak.ai,,india,site_scan,active,2026-12-25
+greenhouse,konovo,Konovo,,,india,research,active,2026-12-25
+greenhouse,labelbox,Labelbox,,,global,mined,active,2026-12-25
+greenhouse,ladder33,Ladder,ladderlife.com,,india,site_scan_validated,active,2026-12-25
+greenhouse,landor,Landor,,,india,research,active,2026-12-25
+greenhouse,later,Later,later.com,,global,slug_guess,active,2026-12-25
+greenhouse,launchdarkly,LaunchDarkly,,,global,mined,active,2026-12-25
+greenhouse,legion,Legion,,,global,mined,active,2026-12-25
+greenhouse,legitsecurity,Legit Security,legitsecurity.com,,global,slug_guess,active,2026-12-25
+greenhouse,leolabsinc,LeoLabs,,,global,mined,active,2026-12-25
+greenhouse,lightforceorthodontics,LightForce,lf.co,,global,site_scan_validated,active,2026-12-25
+greenhouse,lithic,Lithic,lithic.com,,global,site_scan,active,2026-12-25
+greenhouse,litify,Litify,litify.com,,global,site_scan,active,2026-12-25
+greenhouse,livecareer,LiveCareer,bold.com,other,india,slug_guess,active,2026-12-25
+greenhouse,lucanetgroup,Causal,,,india,mined,active,2026-12-25
+greenhouse,machindustries,Mach Industries,machindustries.com,,global,site_scan,active,2026-12-25
+greenhouse,mark43,Mark43,,,global,mined,active,2026-12-25
+greenhouse,matic,Matic,matic.com,,global,site_scan,active,2026-12-25
+greenhouse,mavenclinic,Maven Clinic,mavenclinic.com,,global,slug_guess,active,2026-12-25
+greenhouse,mbxbiosciences,MBX Biosciences,mbxbio.com,,global,site_scan,active,2026-12-25
+greenhouse,medallionakafirstlayerai,Medallion,medallion.co,,global,site_scan,active,2026-12-25
+greenhouse,meltplan,MeltPlan,,,global,mined,active,2026-12-25
+greenhouse,mercury,Mercury,,fintech,global,config,active,2026-12-25
+greenhouse,mesh,Front Finance,,,global,mined,active,2026-12-25
+greenhouse,micoworks,Mico,,,india,research,active,2026-12-25
+greenhouse,mighty,Mighty Com,mighty.com,,global,site_scan,active,2026-12-25
+greenhouse,minio,MinIO,min.io,,india,site_scan,active,2026-12-25
+greenhouse,misfitsmarket,Misfits Market,misfitsmarket.com,,global,site_scan,active,2026-12-25
+greenhouse,missionlane,Mission Lane,missionlane.com,,global,site_scan,active,2026-12-25
+greenhouse,mithril,Mithril,mithril.ai,,india,site_scan,active,2026-12-25
+greenhouse,modernhealth,Modern Health,modernhealth.com,,global,site_scan,active,2026-12-25
+greenhouse,modulrfinance,Modulr,,,india,research,active,2026-12-25
+greenhouse,mongodb,MongoDB,,,india,research,active,2026-12-25
+greenhouse,moniepoint,Moniepoint,moniepoint.com,,global,slug_guess,active,2026-12-25
+greenhouse,monks,Monks,monks.com,other,india,slug_guess,active,2026-12-25
+greenhouse,monzo,Monzo,monzo.com,,global,site_scan,active,2026-12-25
+greenhouse,mxtechnologiesinc,MX Technologies,,,global,mined,active,2026-12-25
+greenhouse,n26,n26.com/en-eu,n26.com,,global,site_scan,active,2026-12-25
+greenhouse,nanopathinc,Nanopath,nanopath.com,,global,site_scan,active,2026-12-25
+greenhouse,narvar,Narvar,narvar.com,saas,india,site_scan,active,2026-12-25
+greenhouse,nascompany,Nas Company,nas.com,,india,site_scan,active,2026-12-25
+greenhouse,nasuni,Nasuni,nasuni.com,other,india,slug_guess,active,2026-12-25
+greenhouse,nearspacelabs,Near Space Labs,nearspacelabs.com,,global,site_scan,active,2026-12-25
+greenhouse,nebius,Nebius,,,india,mined,active,2026-12-25
+greenhouse,neo4j,Neo4j,neo4j.com,,global,slug_guess,active,2026-12-25
+greenhouse,netlify,Netlify,netlify.com,,global,site_scan,active,2026-12-25
+greenhouse,netradyne,Netradyne Careers,netradyne.com,ai,india,site_scan,active,2026-12-25
+greenhouse,netskope,Netskope,netskope.com,ai,india,site_scan,active,2026-12-25
+greenhouse,neuraflash,"NeuraFlash, Part of Accenture",,,india,research,active,2026-12-25
+greenhouse,neuralink,Neuralink,neuralink.com,,india,slug_guess,active,2026-12-25
+greenhouse,newrelic,New Relic,,,global,mined,active,2026-12-25
+greenhouse,newsela,Newsela,newsela.com,,global,site_scan,active,2026-12-25
+greenhouse,newtonresearch,Newton Research,newtonresearch.ai,,global,slug_guess,active,2026-12-25
+greenhouse,ngrokinc,ngrok,ngrok.com,,india,site_scan,active,2026-12-25
+greenhouse,nice,NICE,,,india,research,active,2026-12-25
+greenhouse,ninjaone,NinjaOne,,,global,mined,active,2026-12-25
+greenhouse,nksecuritiesresearch,NK Securities Research,,,india,research,active,2026-12-25
+greenhouse,noahmedical,Noah Medical,noahmed.com,,global,site_scan,active,2026-12-25
+greenhouse,novacredit,Nova Credit,novacredit.com,,global,site_scan,active,2026-12-25
+greenhouse,nuitee,Nuitée | Enabling All Companies to Build Travel Solutions,,,india,mined,active,2026-12-25
+greenhouse,numerix,Numerix,,,india,research,active,2026-12-25
+greenhouse,nuro,Nuro,nuro.ai,,global,slug_guess,active,2026-12-25
+greenhouse,observeai,Observe.AI,,ai,global,config,active,2026-12-25
+greenhouse,obsidiansecurity,Obsidian Security,obsidiansecurity.com,,global,site_scan,active,2026-12-25
+greenhouse,occamindustries,Occam Industries,occam.industries,,india,slug_guess,active,2026-12-25
+greenhouse,octanelending,Octane,octane.co,,global,site_scan,active,2026-12-25
+greenhouse,octus,Octus,octus.com,,global,site_scan,active,2026-12-25
+greenhouse,olema,Olema Oncology,olema.com,,india,site_scan,active,2026-12-25
+greenhouse,oliverseapac,OLIVER,,,india,research,active,2026-12-25
+greenhouse,omadahealth,Omada Health,omadahealth.com,,global,site_scan,active,2026-12-25
+greenhouse,onbe,Onbe,onbe.com,,global,site_scan,active,2026-12-25
+greenhouse,onespan,OneSpan,onespan.com,other,india,slug_guess,active,2026-12-25
+greenhouse,onetrust,OneTrust,,,india,research,active,2026-12-25
+greenhouse,onxmaps,onXmaps,onxmaps.com,,global,slug_guess,active,2026-12-25
+greenhouse,openfx,OpenFX,,,india,research,active,2026-12-25
+greenhouse,optimaldynamics,Optimal Dynamics,optimaldynamics.com,,global,site_scan,active,2026-12-25
+greenhouse,orcasecurity,Orca Security,orca.security,,global,slug_guess,active,2026-12-25
+greenhouse,orioncscybersecurityltd,ORION Security,orionsec.io,,global,site_scan_validated,active,2026-12-25
+greenhouse,orioninnovation,Orion Innovation,orioninc.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,orkes,Orkes,,,global,mined,active,2026-12-25
+greenhouse,oshihealth,Oshi Health,oshihealth.com,,global,site_scan,active,2026-12-25
+greenhouse,pacaso,Pacaso,pacaso.com,,global,site_scan,active,2026-12-25
+greenhouse,pacificfusion,Pacific Fusion,pacificfusion.com,,india,site_scan,active,2026-12-25
+greenhouse,pagerduty,PagerDuty,,,india,mined,active,2026-12-25
+greenhouse,pairteam,Pair Team,pairteam.com,,global,site_scan,active,2026-12-25
+greenhouse,pallet,Pallet,,,global,mined,active,2026-12-25
+greenhouse,pantheon,Pantheon Platform,pantheon.io,,global,slug_guess,active,2026-12-25
+greenhouse,parachutehealth,Parachute Health,,,global,mined,active,2026-12-25
+greenhouse,patronusaiinc,Patronus AI,patronus.ai,,india,site_scan,active,2026-12-25
+greenhouse,payhawkio,Payhawk,payhawk.com,,india,site_scan,active,2026-12-25
+greenhouse,paypay,PayPay Corporation,paypay.ne.jp,,global,site_scan,active,2026-12-25
+greenhouse,paystand,PayStand,,,global,mined,active,2026-12-25
+greenhouse,pendo,Pendo,,,global,mined,active,2026-12-25
+greenhouse,peptilogics,Peptilogics,peptilogics.com,,global,site_scan,active,2026-12-25
+greenhouse,peregrinetechnologies,Peregrine,peregrine.io,,global,site_scan,active,2026-12-25
+greenhouse,phasev,PhaseV,,,india,mined,active,2026-12-25
+greenhouse,phdata,phData,phdata.io,saas,india,slug_guess,active,2026-12-25
+greenhouse,picoquantitativetrading,Pico,,,india,research,active,2026-12-25
+greenhouse,pieinsurance,Pie Insurance,,,global,mined,active,2026-12-25
+greenhouse,pingidentity,Ping Identity,,,global,mined,active,2026-12-25
+greenhouse,planetscale,PlanetScale,planetscale.com,,global,site_scan,active,2026-12-25
+greenhouse,platformscience,Platform Science,platformscience.com,,global,slug_guess,active,2026-12-25
+greenhouse,point72,Point72,,,india,research,active,2026-12-25
+greenhouse,pontera,Pontera,pontera.com,,india,site_scan,active,2026-12-25
+greenhouse,precisionaq,Precision AQ,,,india,research,active,2026-12-25
+greenhouse,precisionmedicinegroup,Precision Medicine Group,,,india,research,active,2026-12-25
+greenhouse,prodigal,Prodigal,,fintech,india,config,active,2026-12-25
+greenhouse,project44,project44,,,india,research,active,2026-12-25
+greenhouse,purestorage,Pure Storage,,,india,research,active,2026-12-25
+greenhouse,putnamassociatesllc,Inizio Ignite / Putnam,,,india,research,active,2026-12-25
+greenhouse,qualtrics,Qualtrics,,,india,mined,active,2026-12-25
+greenhouse,quberesearchandtechnologies,Qube Research & Technologies,,,india,research,active,2026-12-25
+greenhouse,queracomputinginc,QuEra Computing,quera.com,,global,site_scan,active,2026-12-25
+greenhouse,quince,Quince,,,india,mined,active,2026-12-25
+greenhouse,quintoandar,QuintoAndar,quintoandar.com.br,,global,slug_guess,active,2026-12-25
+greenhouse,rapidsos,RapidSOS,,,global,mined,active,2026-12-25
+greenhouse,razorpaysoftwareprivatelimited,Razorpay,,fintech,india,config,active,2026-12-25
+greenhouse,realtimeboardglobal,Miro,,,india,mined,active,2026-12-25
+greenhouse,rebuildmanufacturing,Re:Build Manufacturing,,,global,mined,active,2026-12-25
+greenhouse,recursionpharmaceuticals,Recursion,recursionpharma.com,,global,site_scan,active,2026-12-25
+greenhouse,redwoodmaterials,Redwoodmaterials,redwoodmaterials.com,,global,slug_guess,active,2026-12-25
+greenhouse,redwoodsoftware,Redwood Software,,,india,research,active,2026-12-25
+greenhouse,relaytherapeutics,Relay Therapeutics,relaytx.com,,global,slug_guess,active,2026-12-25
+greenhouse,reltio,Reltio,,,india,research,active,2026-12-25
+greenhouse,resilience,Resilience,,,global,mined,active,2026-12-25
+greenhouse,rhythmx-ai,RhythmX AI,,,india,research,active,2026-12-25
+greenhouse,risalabs,Risa,risalabs.ai,,global,site_scan,active,2026-12-25
+greenhouse,rithum,Rithum,,,global,mined,active,2026-12-25
+greenhouse,robinhood,Robinhood,,fintech,global,config,active,2026-12-25
+greenhouse,roboyo,Roboyo,,,india,research,active,2026-12-25
+greenhouse,roivantsciences,Roivant Sciences,roivant.com,,global,site_scan,active,2026-12-25
+greenhouse,roller,ROLLER,,,global,mined,active,2026-12-25
+greenhouse,roofstock,Roofstock,roofstock.com,,india,site_scan,active,2026-12-25
+greenhouse,rqdclearingllc,Rqd Clearing,rqdclearing.com,,global,site_scan,active,2026-12-25
+greenhouse,ruyaai,Ruya AI,ruya.ai,,india,slug_guess,active,2026-12-25
+greenhouse,rzero,R Zero,rzero.com,,global,site_scan,active,2026-12-25
+greenhouse,rzr,RZR Global Inc.,,,india,research,active,2026-12-25
+greenhouse,safebreach,SafeBreach,safebreach.com,,global,site_scan,active,2026-12-25
+greenhouse,sahajsoftware,Sahaj,,,india,research,active,2026-12-25
+greenhouse,salientmotion,Salient Motion,salientmotion.com,,global,site_scan,active,2026-12-25
+greenhouse,saltsecurity,Salt Security,salt.security,,global,site_scan,active,2026-12-25
+greenhouse,sambanovasystems,SambaNova Systems,,,global,mined,active,2026-12-25
+greenhouse,samsara,Samsara,samsara.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,saucelabs,Sauce Labs Inc.,,,india,research,active,2026-12-25
+greenhouse,sbenergy,SB Energy,sbenergy.com,,global,site_scan,active,2026-12-25
+greenhouse,scaleops,ScaleOps,scaleops.com,,india,site_scan,active,2026-12-25
+greenhouse,scopely,Scopely,,,india,research,active,2026-12-25
+greenhouse,scoutspace,Scout,,,global,mined,active,2026-12-25
+greenhouse,seatgeek,SeatGeek,,,india,mined,active,2026-12-25
+greenhouse,securityscorecard,SecurityScorecard,securityscorecard.com,,global,site_scan,active,2026-12-25
+greenhouse,seer,Seer,seer.bio,,global,slug_guess,active,2026-12-25
+greenhouse,sendbird,SendBird,sendbird.com,,global,slug_guess,active,2026-12-25
+greenhouse,sentinellabs,SentinelOne,,,india,mined,active,2026-12-25
+greenhouse,shifttechnology,Shift Technology,shift-technology.com,,global,site_scan,active,2026-12-25
+greenhouse,shipbobinc,"ShipBob, Inc.",,,india,research,active,2026-12-25
+greenhouse,shopmonkey,Shopmonkey,shopmonkey.io,,global,slug_guess,active,2026-12-25
+greenhouse,showpad,Showpad,showpad.com,,global,slug_guess,active,2026-12-25
+greenhouse,sigmoid,Sigmoid,,ai,india,config,active,2026-12-25
+greenhouse,silananotechnologies,Sila Nanotechnologies,silanano.com,,global,site_scan,active,2026-12-25
+greenhouse,simpplr,Simpplr,,,india,mined,active,2026-12-25
+greenhouse,sironamedical,Nines,,,india,mined,active,2026-12-25
+greenhouse,sixfold,Sixfold,sixfold.ai,,global,site_scan,active,2026-12-25
+greenhouse,skildai-careers,Skild AI,,ai,global,config,active,2026-12-25
+greenhouse,smartlyio,Smartly,,,india,research,active,2026-12-25
+greenhouse,smartsheet,Smartsheet,,,india,research,active,2026-12-25
+greenhouse,snorkelai,Snorkel AI,snorkel.ai,,india,slug_guess,active,2026-12-25
+greenhouse,sofitechsolutions,Galileo Financial Technologies,,,india,mined,active,2026-12-25
+greenhouse,sohohouseco,Soho House & Co.,,,india,research,active,2026-12-25
+greenhouse,sonicwall,SonicWall,,,india,research,active,2026-12-25
+greenhouse,sonymusicentertainment,Sony Music,,,india,research,active,2026-12-25
+greenhouse,sourcegraph91,Sourcegraph,sourcegraph.com,,global,site_scan,active,2026-12-25
+greenhouse,southstarcareers,South Star Software Private Limited,,,india,research,active,2026-12-25
+greenhouse,spacex,SpaceX,spacex.com,,global,slug_guess,active,2026-12-25
+greenhouse,sparetech,SPARETECH,,,global,mined,active,2026-12-25
+greenhouse,spauldingridge,Spaulding Ridge,,,india,research,active,2026-12-25
+greenhouse,speechify,Speechify,speechify.com,,global,site_scan,active,2026-12-25
+greenhouse,spotter,Spotter,spotter.com,,global,site_scan,active,2026-12-25
+greenhouse,squarespace,Squarespace,,,india,mined,active,2026-12-25
+greenhouse,srsacquiom,SRS Acquiom,srsacquiom.com,,global,slug_guess,active,2026-12-25
+greenhouse,stabilityai,Stability AI,stability.ai,,india,site_scan,active,2026-12-25
+greenhouse,starburst,Starburst,,,india,mined,active,2026-12-25
+greenhouse,stockx,StockX,,,india,research,active,2026-12-25
+greenhouse,straitsx,Fazz,,,global,mined,active,2026-12-25
+greenhouse,stripe,Stripe,,fintech,india,config,active,2026-12-25
+greenhouse,strivehealth,Strive Health,strivehealth.com,,global,slug_guess,active,2026-12-25
+greenhouse,studycontractors,Study.com C,,,india,research,active,2026-12-25
+greenhouse,summer,Summer,meetsummer.org,,india,site_scan,active,2026-12-25
+greenhouse,sumologic,Sumo Logic,,,india,research,active,2026-12-25
+greenhouse,sureify,Sureify,,,india,research,active,2026-12-25
+greenhouse,swingeducation,Swing Education,swingeducation.com,,global,slug_guess,active,2026-12-25
+greenhouse,syndigo,Syndigo,syndigo.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,tabapay,TabaPay,tabapay.com,,global,site_scan,active,2026-12-25
+greenhouse,taboola,Taboola,taboola.com,other,india,slug_guess,active,2026-12-25
+greenhouse,tailscale,Tailscale,,,india,mined,active,2026-12-25
+greenhouse,taketwo,"Take-Two Interactive Software, Inc.",,,india,research,active,2026-12-25
+greenhouse,talkdesk2,Talkdesk,,,india,research,active,2026-12-25
+greenhouse,talkspace,TalkSpace,talkspace.com,,global,site_scan,active,2026-12-25
+greenhouse,tavily,Tavily,,,global,mined,active,2026-12-25
+greenhouse,telnyx54,telnyx,,,global,mined,active,2026-12-25
+greenhouse,tenableinc,Tenable,tenable.com,ai,india,site_scan,active,2026-12-25
+greenhouse,tesseratherapeutics,Tessera Therapeutics,tesseratherapeutics.com,,global,site_scan,active,2026-12-25
+greenhouse,thefarmersdog,The Farmer's Dog,,,global,mined,active,2026-12-25
+greenhouse,theknotworldwide,The Knot Worldwide,,,india,research,active,2026-12-25
+greenhouse,thirdbridge,Third Bridge,,,india,research,active,2026-12-25
+greenhouse,thoropass,Thoropass,thoropass.com,,global,site_scan,active,2026-12-25
+greenhouse,tide,Tide,,,india,research,active,2026-12-25
+greenhouse,tigera,Tigera,,,global,mined,active,2026-12-25
+greenhouse,togetherai,Together AI,,,global,mined,active,2026-12-25
+greenhouse,tollbit,TollBit,tollbit.com,,india,site_scan,active,2026-12-25
+greenhouse,torq,Torq,torq.io,,global,site_scan,active,2026-12-25
+greenhouse,towerresearchcapital,Tower Research Capital,,,india,research,active,2026-12-25
+greenhouse,trackonomysystems,Trackonomy,trackonomy.ai,,global,site_scan,active,2026-12-25
+greenhouse,traderepublicbank,Trade Republic,,,india,mined,active,2026-12-25
+greenhouse,trgscreen,TRG Screen,,,india,research,active,2026-12-25
+greenhouse,trueanomalyinc,True Anomaly,trueanomaly.space,,global,site_scan,active,2026-12-25
+greenhouse,truecaller,Truecaller,,consumer,india,config,active,2026-12-25
+greenhouse,truefoundry,TrueFoundry,truefoundry.com,,india,slug_guess,active,2026-12-25
+greenhouse,truveta,Truveta,,,india,research,active,2026-12-25
+greenhouse,tulip,Tulip Interfaces,,,global,mined,active,2026-12-25
+greenhouse,turing,Turing,,,india,research,active,2026-12-25
+greenhouse,twilio,Twilio,,,india,research,active,2026-12-25
+greenhouse,twinhealth,Twin Health,,healthtech,india,config,active,2026-12-25
+greenhouse,udacity,Data Science Interview Prep,udacity.com,ai,india,site_scan,active,2026-12-25
+greenhouse,ultimagenomics,Ultima Genomics,ultimagenomics.com,,india,slug_guess,active,2026-12-25
+greenhouse,umojabiopharma,Umoja Biopharma,umoja-biopharma.com,,global,site_scan,active,2026-12-25
+greenhouse,unconventionalinc,Unconventional AI,unconv.ai,,india,site_scan,active,2026-12-25
+greenhouse,unframe,Unframe AI,unframe.ai,,global,site_scan,active,2026-12-25
+greenhouse,unisonhomeownershipinvestors,Unison Home Ownership Investors,,,global,mined,active,2026-12-25
+greenhouse,unrivaledbasketball,Unrivaled Basketball,unrivaled.basketball,,global,slug_guess,active,2026-12-25
+greenhouse,upkeep,UpKeep,,,global,mined,active,2026-12-25
+greenhouse,valtech,Valtech,,,india,research,active,2026-12-25
+greenhouse,vardaspace,Varda Space Industries,,,global,mined,active,2026-12-25
+greenhouse,vaynermedia,VaynerMedia LLC,vaynermedia.com,consumer,india,site_scan,active,2026-12-25
+greenhouse,vectranetworks,Vectra,,,india,mined,active,2026-12-25
+greenhouse,veeamsoftware,Veeam Software,,,india,research,active,2026-12-25
+greenhouse,vegahealth,Vega Health,vegahealth.com,,global,site_scan,active,2026-12-25
+greenhouse,veriff,Veriff,,,india,mined,active,2026-12-25
+greenhouse,verkada,Verkada,verkada.com,,india,slug_guess,active,2026-12-25
+greenhouse,verve,Verve,,,india,research,active,2026-12-25
+greenhouse,vestwell,Vestwell,vestwell.com,,india,slug_guess,active,2026-12-25
+greenhouse,viamrobotics,Viam,,,global,mined,active,2026-12-25
+greenhouse,virbiotechnologyinc,Vir Biotechnology,vir.bio,,global,site_scan_validated,active,2026-12-25
+greenhouse,vmlenterprisesolutions,VML,,,india,research,active,2026-12-25
+greenhouse,voxel51,Voxel51,voxel51.com,,global,slug_guess,active,2026-12-25
+greenhouse,vsco39,Facet,,,india,mined,active,2026-12-25
+greenhouse,watershed,Watershed Informatics,watershed.ai,,global,slug_guess,active,2026-12-25
+greenhouse,weee,Weee!,sayweee.com,,india,slug_guess,active,2026-12-25
+greenhouse,wellthy,Wellthy,wellthy.com,healthtech,india,site_scan,active,2026-12-25
+greenhouse,wildlifestudios,Wildlife Studios,wildlifestudios.com,,global,slug_guess,active,2026-12-25
+greenhouse,winhomeinspection,WIN Home Inspection,,,india,research,active,2026-12-25
+greenhouse,withorb,Orb,,,global,mined,active,2026-12-25
+greenhouse,wonderschool,Wonderschool,,,global,mined,active,2026-12-25
+greenhouse,woolpert,Woolpert,,,india,research,active,2026-12-25
+greenhouse,workato,Workato,workato.com,,global,slug_guess,active,2026-12-25
+greenhouse,workboard,WorkBoard,workboard.com,,india,site_scan,active,2026-12-25
+greenhouse,wpp,WPP,,,india,research,active,2026-12-25
+greenhouse,wppmedia,WPP Media,,,india,research,active,2026-12-25
+greenhouse,wundercapital,Wunder,wundercapital.com,,global,site_scan,active,2026-12-25
+greenhouse,xairatherapeutics,Xaira Therapeutics,xaira.com,,india,site_scan,active,2026-12-25
+greenhouse,xendit,Xendit,,,india,mined,active,2026-12-25
+greenhouse,xohealthinc,XO Health Inc.,,,india,research,active,2026-12-25
+greenhouse,xometry,Xometry,,,india,research,active,2026-12-25
+greenhouse,yext,Yext,,,india,research,active,2026-12-25
+greenhouse,yipitdata,YipitData,,,india,research,active,2026-12-25
+greenhouse,yotpo,Yotpo,yotpo.com,,global,slug_guess,active,2026-12-25
+greenhouse,youcom,YOU,you.com,,global,site_scan_validated,active,2026-12-25
+greenhouse,yugabyte,Yugabyte,,,india,research,active,2026-12-25
+greenhouse,zenasbio,Zenas BioPharma,zenasbio.com,,global,site_scan,active,2026-12-25
+greenhouse,zenbusiness,ZenBusiness,zenbusiness.com,,global,site_scan,active,2026-12-25
+greenhouse,zenoti,Zenoti,,,india,research,active,2026-12-25
+greenhouse,zinier,Zinier,zinier.com,ai,india,site_scan,active,2026-12-25
+greenhouse,zinnia,Zinnia,,,india,research,active,2026-12-25
+greenhouse,zinnov,Zinnov,,,india,research,active,2026-12-25
+greenhouse,zocdoc,Zocdoc,,,india,research,active,2026-12-25
+greenhouse,zola,Zola,zola.com,,india,slug_guess,active,2026-12-25
+greenhouse,zonecompanysoftwareconsultingllc,Zone & Co,,,global,mined,active,2026-12-25
+greenhouse,zoominfo,ZoomInfo Technologies LLC,zoominfo.com,saas,india,slug_guess,active,2026-12-25
+greenhouse,zoomrx,ZoomRx,,,india,research,active,2026-12-25
+greenhouse,zscaler,Zscaler,,,india,research,active,2026-12-25
+keka,10decoders,10decoders,,,india,research,active,2026-12-25
+keka,3scsolution,3scsolution,,,india,research,active,2026-12-25
+keka,abcoffee,Abcoffee,abcoffee.in,,india,site_scan,active,2026-12-25
+keka,abitainnovation,Dezy,,,india,research,active,2026-12-25
+keka,academian,Academian,,,india,research,active,2026-12-25
+keka,adscholars,Adscholars,,,india,research,active,2026-12-25
+keka,adsparkxmedia,Adsparkxmedia,,,india,research,active,2026-12-25
+keka,advantum,Advantum,,,india,research,active,2026-12-25
+keka,aidenai,AidenAI,,,india,research,active,2026-12-25
+keka,airpay,Airpay,airpay.co.in,fintech,india,slug_guess,active,2026-12-25
+keka,aivarinnovations,Aivar Innovations,,,india,mined,active,2026-12-25
+keka,aksharfoundation,Aksharfoundation,,,india,research,active,2026-12-25
+keka,algoshack,AlgoShack,,,india,research,active,2026-12-25
+keka,algoworks,Algoworks,,,india,research,active,2026-12-25
+keka,amantya,Amantya Technologies,,,india,research,active,2026-12-25
+keka,ambak,Ambak,ambak.com,,india,slug_guess,active,2026-12-25
+keka,amberstudent,Amber,,,india,research,active,2026-12-25
+keka,amura,Amura,,,india,research,active,2026-12-25
+keka,anblicks,Anblicks,,,india,research,active,2026-12-25
+keka,antara,Antara,,,india,research,active,2026-12-25
+keka,aquaconnect,Aquaconnect,aquaconnect.blue,,india,slug_guess,active,2026-12-25
+keka,arkahub,ArkaHub,arkahub.in,,india,slug_guess,active,2026-12-25
+keka,ascpl,Ascpl,,,india,research,active,2026-12-25
+keka,assetplus,AssetPlus,assetplus.in,fintech,india,site_scan,active,2026-12-25
+keka,asteria,Asteria,,,india,research,active,2026-12-25
+keka,athenainfonomics,Athenainfonomics,,,india,research,active,2026-12-25
+keka,attentiveos,Attentive.ai,attentive.ai,,india,site_scan,active,2026-12-25
+keka,avenuesai,AvenuesAI,,,india,research,active,2026-12-25
+keka,awfis,Awfis,,,india,research,active,2026-12-25
+keka,babyorgano,Babyorgano,,,india,research,active,2026-12-25
+keka,benison,Benison Technologies,,,india,research,active,2026-12-25
+keka,beyondkey,Beyond Key,,,india,research,active,2026-12-25
+keka,bilvantis,Bilvantis Technologies,,,india,research,active,2026-12-25
+keka,bimakavach,Bimakavach,,,india,research,active,2026-12-25
+keka,biofuelcircle,BioFuelCircle,biofuelcircle.com,,global,site_scan,active,2026-12-25
+keka,bitespeed,BiteSpeed,bitespeed.co,,india,slug_guess,active,2026-12-25
+keka,blitznow,Blitz,blitznow.in,,india,site_scan,active,2026-12-25
+keka,bolt,Bolt,,,india,research,active,2026-12-25
+keka,burgersingh,Burger Singh,burgersinghonline.com,d2c,india,slug_guess,active,2026-12-25
+keka,cars24,Cars24,cars24.com,other,india,slug_guess,active,2026-12-25
+keka,cautio,Cautio,cautio.in,,india,slug_guess,active,2026-12-25
+keka,cityflo,Cityflo,cityflo.com,,global,site_scan,active,2026-12-25
+keka,cleanmax,CleanMax,,,india,research,active,2026-12-25
+keka,clirnet,CLIRNET,,,india,research,active,2026-12-25
+keka,cloudesign,Cloudesign,,,india,research,active,2026-12-25
+keka,cloudkaptan,Cloudkaptan,,,india,research,active,2026-12-25
+keka,cloudthat,CloudThat,,,india,research,active,2026-12-25
+keka,coditude,Coditude,,,india,research,active,2026-12-25
+keka,comida,BIK,,,india,research,active,2026-12-25
+keka,comprinno,Comprinno,,,india,research,active,2026-12-25
+keka,conneqtiongroup,Conneqtiongroup,,,india,research,active,2026-12-25
+keka,conservetrichy,Conservetrichy,,,india,research,active,2026-12-25
+keka,constelli,Constelli,constelli.com,ai,india,site_scan,active,2026-12-25
+keka,convegenius,ConveGenius Edu Solutions Private Limited,convegenius.com,,india,site_scan,active,2026-12-25
+keka,convertcart,Convertcart,,,india,research,active,2026-12-25
+keka,convin,Convin,convin.ai,,global,slug_guess,active,2026-12-25
+keka,coronaremedies,Corona Remedies,,,india,research,active,2026-12-25
+keka,coxandkings,Cox & Kings,coxandkings.com,other,india,slug_guess,active,2026-12-25
+keka,dashtech,Dashtech,,,india,research,active,2026-12-25
+keka,databeat,DataBeat,,,india,research,active,2026-12-25
+keka,datastraw,Datastraw,,,india,research,active,2026-12-25
+keka,deccanaiauto,Deccan AI,,,india,research,active,2026-12-25
+keka,decentro,Decentro,,fintech,india,config,active,2026-12-25
+keka,denken,Denken,,,india,research,active,2026-12-25
+keka,detecttechnologies,Detect Technologies,detecttechnologies.com,ai,india,slug_guess,active,2026-12-25
+keka,discoverdollar,Discover Dollar,,,india,research,active,2026-12-25
+keka,disprz,Disprz,,,india,research,active,2026-12-25
+keka,dreamtime,Dreamtime,,,india,research,active,2026-12-25
+keka,dyadtech,Dyadtech,,,india,research,active,2026-12-25
+keka,e2msolutions,E2msolutions,,,india,research,active,2026-12-25
+keka,echelonera,Echelonera,,,india,research,active,2026-12-25
+keka,ecosmob,Ecosmob,,,india,research,active,2026-12-25
+keka,ekacare,Eka Care,,,india,research,active,2026-12-25
+keka,elision,Elision,,,india,research,active,2026-12-25
+keka,eloelo,Eloelo,,,india,research,active,2026-12-25
+keka,encardio,Encardio Rite,,,india,research,active,2026-12-25
+keka,enpro,Enpro,,,india,research,active,2026-12-25
+keka,entropik,Entropik,,,global,mined,active,2026-12-25
+keka,enveu,Enveu,,,india,research,active,2026-12-25
+keka,enzigma,Enzigma,,,india,research,active,2026-12-25
+keka,eovdigital,Eovdigital,,,india,research,active,2026-12-25
+keka,erbrains,ERBrains,,,india,research,active,2026-12-25
+keka,ethinos,Ethinos,ethinos.com,other,india,slug_guess,active,2026-12-25
+keka,etrnlenergy,E-trnl,e-trnl.energy,,india,site_scan,active,2026-12-25
+keka,flairlabs,Flair,flairlabs.ai,,india,slug_guess,active,2026-12-25
+keka,flamapp,Flamapp,flamapp.ai,,global,slug_guess,active,2026-12-25
+keka,furlenco,Furlenco,,,india,research,active,2026-12-25
+keka,fynd,Fynd,,,india,research,active,2026-12-25
+keka,gameberry,Gameberry,,,india,research,active,2026-12-25
+keka,gdtc,gdtc,,,india,research,active,2026-12-25
+keka,getambee,Ambee,getambee.com,consumer,india,slug_guess,active,2026-12-25
+keka,getvisitapp,Visit,getvisitapp.com,other,india,site_scan,active,2026-12-25
+keka,ginesysone,Ginesys,,,india,research,active,2026-12-25
+keka,gocomet,GoComet,gocomet.com,consumer,india,slug_guess,active,2026-12-25
+keka,godesi,Godesi,,,india,research,active,2026-12-25
+keka,gokwik,GoKwik,,,india,research,active,2026-12-25
+keka,gostops,Gostops,gostops.com,,global,site_scan,active,2026-12-25
+keka,goswift,Swift,goswift.in,,india,slug_guess,active,2026-12-25
+keka,grexa,Grexa,grexa.ai,,india,site_scan,active,2026-12-25
+keka,halamobility,Halamobility,halamobility.in,,india,site_scan,active,2026-12-25
+keka,healthasyst,HealthAsyst,,,india,research,active,2026-12-25
+keka,hr,Keka,,,india,research,active,2026-12-25
+keka,hsquare,Hudle,hudle.in,,india,site_scan_validated,active,2026-12-25
+keka,hubinterior,Hubinterior,,,india,research,active,2026-12-25
+keka,icreativeaktiv,Icreativeaktiv,,,india,research,active,2026-12-25
+keka,identixweb,Identixweb,,,india,research,active,2026-12-25
+keka,idreamcareer,Idreamcareer,,,india,research,active,2026-12-25
+keka,iion,Iion,,,india,research,active,2026-12-25
+keka,impactanalytics,Impact Analytics,impactanalytics.co,ai,india,site_scan,active,2026-12-25
+keka,imumz,Imumz,imumz.com,,global,slug_guess,active,2026-12-25
+keka,inamo,Inamo,inamo.in,,india,slug_guess,active,2026-12-25
+keka,inc42,Inc42,,,india,research,active,2026-12-25
+keka,infilect,infilect,infilect.com,,global,site_scan,active,2026-12-25
+keka,infinitelocus,Infinite Locus,,,india,research,active,2026-12-25
+keka,infiniteuptime,Infinite-uptime,infinite-uptime.com,,global,site_scan,active,2026-12-25
+keka,infollion,Infollion,,,india,research,active,2026-12-25
+keka,infra360,Infra360,,,india,research,active,2026-12-25
+keka,inito,Inito,,,india,research,active,2026-12-25
+keka,instantpay,InstantPay,instantpay.in,fintech,india,slug_guess,active,2026-12-25
+keka,intangles,Intangles,,,india,research,active,2026-12-25
+keka,inxiteout,Inxiteout,,,india,research,active,2026-12-25
+keka,isdm,ISDM,,,india,research,active,2026-12-25
+keka,iteachschools,iTeach Schools,,,india,research,active,2026-12-25
+keka,jiraaf,Jiraaf,jiraaf.com,fintech,india,slug_guess,active,2026-12-25
+keka,jodo,Jodo,,,india,research,active,2026-12-25
+keka,jupiter,Jupiter,,fintech,india,config,active,2026-12-25
+keka,kapturecrm,Kapture CX,,,india,research,active,2026-12-25
+keka,kef,KEF,,,india,research,active,2026-12-25
+keka,ketto,Ketto,,,india,research,active,2026-12-25
+keka,kitemaps,Kitemaps,,,india,research,active,2026-12-25
+keka,knabfinance,KNAB Finance,knabfinance.com,fintech,india,site_scan,active,2026-12-25
+keka,ksquareenergy,Ksquareenergy,,,india,research,active,2026-12-25
+keka,kukufm,Kuku,kukufm.com,,india,slug_guess,active,2026-12-25
+keka,lambdatest,TestMu,,,india,research,active,2026-12-25
+keka,lendenclub,LenDenClub,,,india,research,active,2026-12-25
+keka,leptonsoftware,Leptonsoftware,,,india,research,active,2026-12-25
+keka,letitbexai,Letitbex AI,,,india,research,active,2026-12-25
+keka,lifesight,Lifesight,,,india,research,active,2026-12-25
+keka,loop,Loop Health,,,india,research,active,2026-12-25
+keka,lumel,Lumel,,,india,research,active,2026-12-25
+keka,madaboutdigital,Mad About Digital,madaboutdigital.co.in,other,india,slug_guess,active,2026-12-25
+keka,materialdepot,Material Depot,materialdepot.in,d2c,india,slug_guess,active,2026-12-25
+keka,matters,Matters AI,matters.ai,,india,site_scan,active,2026-12-25
+keka,maxiq,Maxiq,,,india,research,active,2026-12-25
+keka,mayhem,Mayhem-studios,mayhem-studios.com,,global,site_scan,active,2026-12-25
+keka,mensa,Mensa Brands,,,india,research,active,2026-12-25
+keka,meragi,Meragi,,,india,research,active,2026-12-25
+keka,metaplore,Metaplore Solutions,metaplore.com,other,india,site_scan,active,2026-12-25
+keka,metayb,Metayb,,,india,research,active,2026-12-25
+keka,mihup,Mihup,,,india,research,active,2026-12-25
+keka,minfy,Minfy,,,india,research,active,2026-12-25
+keka,mintifi,mintifi,mintifi.com,fintech,india,site_scan,active,2026-12-25
+keka,moolya,Moolya,,,india,research,active,2026-12-25
+keka,mosaicwellness,Mosaic Wellness,mosaicwellness.in,healthtech,india,slug_guess,active,2026-12-25
+keka,moschip,MosChip Technologies Limited,moschip.com,other,india,slug_guess,active,2026-12-25
+keka,motiveminds,Motiveminds,,,india,research,active,2026-12-25
+keka,nephroplus,NephroPlus,nephroplus.com,other,india,slug_guess,active,2026-12-25
+keka,netcomlearning,Netcomlearning,,,india,research,active,2026-12-25
+keka,neutrinos,Neutrinos,,,india,research,active,2026-12-25
+keka,niyo,Niyo,goniyo.com,fintech,india,slug_guess,active,2026-12-25
+keka,npstx,NPST,,,india,research,active,2026-12-25
+keka,nuclei,Nuclei,,,india,research,active,2026-12-25
+keka,nurix,Nurix AI,nurix.ai,ai,india,site_scan,active,2026-12-25
+keka,nuuk,Nuuk,nuuk.in,,india,slug_guess,active,2026-12-25
+keka,olivecrypto,Olive Crypto,,,india,research,active,2026-12-25
+keka,oneture,Oneture,,,india,research,active,2026-12-25
+keka,onsitego,Onsitego,,,india,research,active,2026-12-25
+keka,p99soft,P99soft,,,india,research,active,2026-12-25
+keka,pandorum,Pandorum Technologies,pandorum.com,other,india,site_scan,active,2026-12-25
+keka,paperflite,Paperflite,paperflite.com,other,india,slug_guess,active,2026-12-25
+keka,pennanttech,Pennant Technologies,,,india,research,active,2026-12-25
+keka,peoplebox,Peoplebox.ai,peoplebox.ai,ai,india,slug_guess,active,2026-12-25
+keka,petfully,Supertails,supertails.com,other,india,site_scan_validated,active,2026-12-25
+keka,platinumrx,Platinumrx,platinumrx.in,,india,site_scan,active,2026-12-25
+keka,pramana,Pramana,,,india,research,active,2026-12-25
+keka,primetrace,Primetrace,,,india,research,active,2026-12-25
+keka,primus,Primus,primuslife.in,consumer,india,slug_guess,active,2026-12-25
+keka,procedure,Procedure,,,india,research,active,2026-12-25
+keka,proclinkconsulting,Proclink,,,india,research,active,2026-12-25
+keka,procol,Procol,procol.io,,india,site_scan,active,2026-12-25
+keka,prudentglobaltech,Prudentglobaltech,,,india,research,active,2026-12-25
+keka,qloron,Qloron Technologies,,,india,research,active,2026-12-25
+keka,qualminds,QualMinds,,,india,research,active,2026-12-25
+keka,relanto,relanto,,,india,research,active,2026-12-25
+keka,remidio,Remidio,,,india,research,active,2026-12-25
+keka,rialtic,Rialtic,,,india,research,active,2026-12-25
+keka,rigi,Rigi,,,india,research,active,2026-12-25
+keka,ripiktechnologyprivatelimited,Ripik.ai,,,india,research,active,2026-12-25
+keka,rnc,Miko,,,india,research,active,2026-12-25
+keka,rocketium,Rocketium,rocketium.com,saas,india,site_scan,active,2026-12-25
+keka,rubick,rubick-ai,rubick.ai,,india,site_scan,active,2026-12-25
+keka,saarthee,saarthee,,,india,research,active,2026-12-25
+keka,sageit,Sage IT,,,india,research,active,2026-12-25
+keka,saladdays,Salad Days,,,india,research,active,2026-12-25
+keka,salescodeai,Salescode,salescode.ai,,global,site_scan,active,2026-12-25
+keka,saneforce,Saneforce,,,india,research,active,2026-12-25
+keka,sanlayantechnologies,Sanlayan,sanlayan.com,,global,site_scan,active,2026-12-25
+keka,sapcon,Sapcon,,,india,research,active,2026-12-25
+keka,sarlaaviation,Sarla Aviation,sarla-aviation.com,other,india,slug_guess,active,2026-12-25
+keka,sarvatra,Sarvatra Technologies,sarvatra.tech,other,india,slug_guess,active,2026-12-25
+keka,scimplify,Scimplify,,,india,research,active,2026-12-25
+keka,scrut,Scrut Automation,scrut.io,other,india,site_scan,active,2026-12-25
+keka,secpod,SecPod,,,india,research,active,2026-12-25
+keka,sentientgeeks,SentientGeeks,,,india,research,active,2026-12-25
+keka,shopos,ShopOS,,,india,research,active,2026-12-25
+keka,sidsfarm,Sid's Farm,,,india,research,active,2026-12-25
+keka,signzy,Signzy,,fintech,global,config,active,2026-12-25
+keka,simplismarttech,Simplismart,,,india,research,active,2026-12-25
+keka,sisainfosec,SISA,,,india,research,active,2026-12-25
+keka,sisinty,Sisinty,,,india,research,active,2026-12-25
+keka,skit,Skit.ai,,,india,research,active,2026-12-25
+keka,skydo,Skydo,,,india,research,active,2026-12-25
+keka,skylarkdrones,Skylarkdrones,skylarkdrones.com,,india,slug_guess,active,2026-12-25
+keka,smartcoin,Smartcoin,smartcoin.co.in,fintech,india,site_scan,active,2026-12-25
+keka,smilefoundation,Smile Foundation,,,india,research,active,2026-12-25
+keka,smytten,Smytten,smytten.com,,global,slug_guess,active,2026-12-25
+keka,snitch,Snitch,,,india,research,active,2026-12-25
+keka,softobiz,Softobiz,,,india,research,active,2026-12-25
+keka,softprodigy,Softprodigy,,,india,research,active,2026-12-25
+keka,sohodragon,Sohodragon,,,india,research,active,2026-12-25
+keka,solarsquare,SolarSquare Energy,solarsquare.in,,india,site_scan,active,2026-12-25
+keka,solinas,Solinas,solinas.in,,india,site_scan,active,2026-12-25
+keka,solytics,Solytics Partners,,,india,research,active,2026-12-25
+keka,spaenterprise,SPA Enterprise,,,india,research,active,2026-12-25
+keka,spyneai,Spyne,,,india,research,active,2026-12-25
+keka,squadrun,SquadStack.ai,,,india,research,active,2026-12-25
+keka,sunfire,Sunfire,sunfire.de,,global,slug_guess,active,2026-12-25
+keka,superk,SuperK,superk.in,,india,site_scan,active,2026-12-25
+keka,surveysparrow,SurveySparrow,,,india,research,active,2026-12-25
+keka,swageazy,Swageazy,swageazy.com,,global,slug_guess,active,2026-12-25
+keka,systango,Systango,,,india,research,active,2026-12-25
+keka,talentformula,Talentformula,,,india,research,active,2026-12-25
+keka,tap,TAP,,,india,research,active,2026-12-25
+keka,tcglobal,Tcglobal,,,india,research,active,2026-12-25
+keka,teachmint,Teachmint,,,india,research,active,2026-12-25
+keka,techblocks,TechBlocks,,,india,research,active,2026-12-25
+keka,techdefencelabs,TechD Cybersecurity,,,india,research,active,2026-12-25
+keka,techdome,Techdome,,,india,research,active,2026-12-25
+keka,testsigma,Testsigma,,,india,research,active,2026-12-25
+keka,thenudge,The Nudge Institute,nudgetext.com,,india,slug_guess,active,2026-12-25
+keka,theproducthighway,The Product Highway,,,india,research,active,2026-12-25
+keka,thewholetruthfoods,The Whole Truth,,,india,research,active,2026-12-25
+keka,thf,THF,,,india,research,active,2026-12-25
+keka,think9,Think9,think9co.in,other,india,slug_guess,active,2026-12-25
+keka,toddle,Toddle,,saas,india,config,active,2026-12-25
+keka,toprankers,Toprankers,,,india,research,active,2026-12-25
+keka,truefan,Truefan,truefan.ai,,india,slug_guess,active,2026-12-25
+keka,truemeds,Truemeds India,truemeds.in,healthtech,india,slug_guess,active,2026-12-25
+keka,turno,Turno,,,india,research,active,2026-12-25
+keka,tvsnext,TVS Next,,,india,research,active,2026-12-25
+keka,uffizio,Uffizio,,,india,research,active,2026-12-25
+keka,ultahost,Ultahost,,,india,research,active,2026-12-25
+keka,unboxrobotics,Unbox Robotics,,,india,research,active,2026-12-25
+keka,uniathena,Uniathena,,,india,research,active,2026-12-25
+keka,unirewards,Uni Club,,,india,research,active,2026-12-25
+keka,universityliving,Universityliving,universityliving.com,,india,site_scan,active,2026-12-25
+keka,uravulabs,Uravu Labs,uravulabs.com,,global,site_scan,active,2026-12-25
+keka,urbanpiper,UrbanPiper,,,india,research,active,2026-12-25
+keka,valorem,Valorem,,,india,research,active,2026-12-25
+keka,vecmocon,Vecmocon,,,india,research,active,2026-12-25
+keka,vegapay,Vegapay,,,india,research,active,2026-12-25
+keka,venwiztechnologies,Venwiz,,,india,research,active,2026-12-25
+keka,versanetwork,Versa Networks,,,india,research,active,2026-12-25
+keka,virohan,Virohan,,,india,research,active,2026-12-25
+keka,vtnetzwelt,Vtnetzwelt,,,india,research,active,2026-12-25
+keka,vyaparapp,Vyapar,,,india,research,active,2026-12-25
+keka,webito,Webito,,,india,research,active,2026-12-25
+keka,webklipper,WebEngage,,,india,research,active,2026-12-25
+keka,winfosolutions,Winfosolutions,,,india,research,active,2026-12-25
+keka,wingify,Wingify,,,india,research,active,2026-12-25
+keka,wishlink,Wishlink,,,india,research,active,2026-12-25
+keka,yashrajbio,Yashrajbio,,,india,research,active,2026-12-25
+keka,zaggle,Zaggle,zaggle.in,,india,slug_guess,active,2026-12-25
+keka,zeliot,Zeliot,,,india,research,active,2026-12-25
+keka,zippee,Zippee,,,india,research,active,2026-12-25
+keka,zluri,Zluri,,,india,research,active,2026-12-25
+keka,zono,Zono,,,india,research,active,2026-12-25
+keka,zuddl,Zuddl,zuddl.com,saas,india,site_scan,active,2026-12-25
+kula,10xgenomics,10X Genomics,,,global,mined,active,2026-12-25
+kula,acko,Acko,,,india,mined,active,2026-12-25
+kula,alaffia,Alaffia Health,alaffiahealth.com,,global,site_scan,active,2026-12-25
+kula,aramya,Aramya,aramya.in,,india,site_scan,active,2026-12-25
+kula,brightmoney,Brightmoney,,,india,mined,active,2026-12-25
+kula,cashfree,Cashfree,,fintech,india,config,active,2026-12-25
+kula,clevertap,CleverTap,,saas,global,config,active,2026-12-25
+kula,digantara,Digantara,digantara.co.in,,india,slug_guess,active,2026-12-25
+kula,goodera,Goodera,goodera.com,climate,india,site_scan,active,2026-12-25
+kula,infeedo-ai,Infeedo,infeedo.ai,,global,site_scan,active,2026-12-25
+kula,invoca,Invoca,,,india,mined,active,2026-12-25
+kula,moengage,MoEngage,moengage.com,ai,india,site_scan,active,2026-12-25
+kula,nuance-labs,Nuance Labs,nuancelabs.ai,,india,site_scan,active,2026-12-25
+kula,pebblelife,Pebble,pebblelife.com,,india,site_scan,active,2026-12-25
+kula,plumhq,Plum,plumhq.com,fintech,india,site_scan,active,2026-12-25
+kula,rocketlane,Rocketlane,rocketlane.com,,india,site_scan,active,2026-12-25
+kula,saas-labs,SaaS Labs,,,india,mined,active,2026-12-25
+kula,slice,Slice,nesfb.com,fintech,india,site_scan,active,2026-12-25
+kula,stan,Stan,stan.store,,global,site_scan,active,2026-12-25
+kula,tigergraph,TigerGraph,tigergraph.com,,global,site_scan,active,2026-12-25
+kula,treasury-prime,Treasury Prime,treasuryprime.com,,global,site_scan,active,2026-12-25
+kula,usemultiplier,Multiplier,,,india,mined,active,2026-12-25
+kula,useready,USEReady,useready.com,other,india,site_scan,active,2026-12-25
+kula,wizcommerce,Wizcommerce,wizcommerce.com,ai,india,site_scan,active,2026-12-25
+lever,100ms,100ms,100ms.live,healthtech,india,site_scan,active,2026-12-25
+lever,360learning,360Learning,360learning.com,,global,site_scan,active,2026-12-25
+lever,90seconds,90 Seconds,,,india,research,active,2026-12-25
+lever,acceldata,Acceldata,,saas,india,config,active,2026-12-25
+lever,achievers,Achievers,,,india,research,active,2026-12-25
+lever,additionwealth,Addition Wealth,,,global,mined,active,2026-12-25
+lever,advancell,AdvanCell,advancell.com.au,,global,site_scan,active,2026-12-25
+lever,aeratechnology,Aera Technology,,,india,research,active,2026-12-25
+lever,aledade,Aledade,aledade.com,,india,slug_guess,active,2026-12-25
+lever,aleph,Aleph,,,india,research,active,2026-12-25
+lever,alifsemi,Alif Semiconductor,,,india,research,active,2026-12-25
+lever,alveotechnologies,Alveo Technologies,alveotechnologies.com,,india,slug_guess,active,2026-12-25
+lever,angellist,Angellist Venture,angellist.com,,global,site_scan,active,2026-12-25
+lever,animocabrands,Animoca Brands,animocabrands.com,,global,site_scan,active,2026-12-25
+lever,appzen,AppZen,,,india,research,active,2026-12-25
+lever,artera,Artera,artera.ai,,global,site_scan,active,2026-12-25
+lever,barraiser,BarRaiser,barraiser.com,other,india,slug_guess,active,2026-12-25
+lever,bighealth,Big Health,bighealth.com,,global,site_scan,active,2026-12-25
+lever,blablacar,BlaBlaCar,,,global,mined,active,2026-12-25
+lever,brillio-2,Brillio,,,india,research,active,2026-12-25
+lever,caliza-financial-technologies,Caliza,caliza.co,,global,site_scan,active,2026-12-25
+lever,centrifuge,Centrifuge,centrifuge.io,,global,site_scan,active,2026-12-25
+lever,certik,CertiK,certik.org,,india,site_scan,active,2026-12-25
+lever,CesiumAstro,CesiumAstro,cesiumastro.com,,global,site_scan,active,2026-12-25
+lever,charmindustrial,Charm Industrial,,,global,mined,active,2026-12-25
+lever,cobaltrobotics,Cobalt Robotics,cobaltrobotics.com,,global,slug_guess,active,2026-12-25
+lever,Coda,Coda,,,global,mined,active,2026-12-25
+lever,contentsquare,Contentsquare,contentsquare.com,,global,site_scan,active,2026-12-25
+lever,coupa,Coupa Software,,,global,mined,active,2026-12-25
+lever,cred,CRED,,fintech,india,config,active,2026-12-25
+lever,crossfit,CrossFit,,,global,mined,active,2026-12-25
+lever,cruxocm,Crux OCM,,,global,mined,active,2026-12-25
+lever,crypto,Crypto,,,india,research,active,2026-12-25
+lever,cypher-games,Cypher Games,cyphergames.co,,global,site_scan,active,2026-12-25
+lever,despegar,Despegar,,,india,mined,active,2026-12-25
+lever,dnb,Dun & Bradstreet,,,india,research,active,2026-12-25
+lever,dollskill,Dolls Kill,dollskill.com,,global,site_scan,active,2026-12-25
+lever,dozee,Dozee,,healthtech,india,config,active,2026-12-25
+lever,duetti,Duetti,duetti.co,,global,site_scan,active,2026-12-25
+lever,educative,Educative,,,global,mined,active,2026-12-25
+lever,egen,Egen,,,india,research,active,2026-12-25
+lever,ekohealth,Eko,,,india,research,active,2026-12-25
+lever,eliyan,Eliyan Corporation,eliyan.com,,india,site_scan,active,2026-12-25
+lever,emma-sleep,Emma Sleep,,,india,research,active,2026-12-25
+lever,enable,Enable,enable.com,,india,site_scan,active,2026-12-25
+lever,endpointclinical,Endpoint Clinical,,,india,research,active,2026-12-25
+lever,EnergyVault,Energy Vault,energyvault.com,,global,site_scan,active,2026-12-25
+lever,entrata,Entrata,,,india,research,active,2026-12-25
+lever,enveda,Enveda,,,india,research,active,2026-12-25
+lever,extremenetworks,Extreme Networks,extremenetworks.com,,india,slug_guess,active,2026-12-25
+lever,fampay,FamPay,,fintech,india,config,active,2026-12-25
+lever,finch,Finch,tryfinch.com,,global,site_scan,active,2026-12-25
+lever,findigs,Findigs,findigs.com,,global,site_scan,active,2026-12-25
+lever,finix,Finix,finixpayments.com,,india,site_scan,active,2026-12-25
+lever,fintual,Fintual,fintual.cl,,global,site_scan,active,2026-12-25
+lever,fireworkhq,Firework,firework.com,,india,site_scan,active,2026-12-25
+lever,floqast,FloQast,,,india,mined,active,2026-12-25
+lever,fuellabs,Fuel Labs,fuel.network,,global,site_scan,active,2026-12-25
+lever,fulcrumpro,Fulcrum,fulcrumpro.com,,global,site_scan,active,2026-12-25
+lever,getmidas,Midas,getmidas.com,,global,site_scan,active,2026-12-25
+lever,getwingapp,Getwingapp,,,india,research,active,2026-12-25
+lever,gohighlevel,HighLevel,,,india,research,active,2026-12-25
+lever,goodeggs,Good Eggs,goodeggs.com,,global,site_scan,active,2026-12-25
+lever,greenlight,Greenlight,greenlightcard.com,,global,slug_guess,active,2026-12-25
+lever,gushwork,Gushwork,,ai,global,config,active,2026-12-25
+lever,h1,H1,,,india,research,active,2026-12-25
+lever,healthcare,HealthCare,healthcare.com,healthtech,india,site_scan,active,2026-12-25
+lever,hevodata,Hevo Data,,saas,india,config,active,2026-12-25
+lever,highstreetit,Highstreetit,,,india,research,active,2026-12-25
+lever,hive,Hive,,,global,mined,active,2026-12-25
+lever,houzz,Houzz,houzz.com,,global,site_scan,active,2026-12-25
+lever,hypersonica-prod,Hypersonica,,,global,mined,active,2026-12-25
+lever,insiderone,Insider,,,india,research,active,2026-12-25
+lever,insify,insify.nl,,,india,mined,active,2026-12-25
+lever,intenseye,intenseye,intenseye.com,,india,site_scan,active,2026-12-25
+lever,investorflow,LP Login,investorflow.com,,global,site_scan,active,2026-12-25
+lever,jitxinc,JITx,jitx.com,,global,site_scan,active,2026-12-25
+lever,jobandtalent,Job&Talent,jobandtalent.com,,global,site_scan,active,2026-12-25
+lever,jumpcloud,JumpCloud,,,india,research,active,2026-12-25
+lever,kenko,Kenko,gokenko.com,,india,site_scan,active,2026-12-25
+lever,kpler,Kpler,,,global,mined,active,2026-12-25
+lever,lumafield,Lumafield,lumafield.com,,global,site_scan,active,2026-12-25
+lever,luxurypresence,Luxury Presence,luxurypresence.com,,global,slug_guess,active,2026-12-25
+lever,LyraCollective,Lyra Collective,lyracollective.com,,global,site_scan,active,2026-12-25
+lever,mainspringenergy,Mainspring Energy,mainspringenergy.com,,global,site_scan,active,2026-12-25
+lever,matillion,Matillion,,,india,research,active,2026-12-25
+lever,meesho,Meesho,,consumer,india,config,active,2026-12-25
+lever,merklescience,Merkle Science,,,india,mined,active,2026-12-25
+lever,mindtickle,Mindtickle,,saas,india,config,active,2026-12-25
+lever,moonpay,MoonPay,,,india,research,active,2026-12-25
+lever,motifsystems,Motif,motif.io,,global,site_scan,active,2026-12-25
+lever,neuron7,Neuron7,,,india,research,active,2026-12-25
+lever,nium,Nium,,,india,research,active,2026-12-25
+lever,offchainlabs,Offchain Labs,offchainlabs.com,,india,site_scan,active,2026-12-25
+lever,omnidian,Omnidian,,,india,research,active,2026-12-25
+lever,onit,Onit,,,india,research,active,2026-12-25
+lever,orcabiosystems,Orca Bio,orcabio.com,,india,site_scan,active,2026-12-25
+lever,outreach,Outreach.io,,,global,mined,active,2026-12-25
+lever,paytm,Paytm,,fintech,india,config,active,2026-12-25
+lever,pditechnologies,PDI Technologies,,,india,research,active,2026-12-25
+lever,perforce,Delphix,,,global,mined,active,2026-12-25
+lever,pinkoi,Pinkoi,,,india,research,active,2026-12-25
+lever,pocketfm,Pocket FM,,consumer,global,config,active,2026-12-25
+lever,propelsoftware,Propel Software,propelsoftware.com,,global,site_scan,active,2026-12-25
+lever,proper,Proper,proper.ai,,global,site_scan,active,2026-12-25
+lever,prosper,Prosper Marketplace,prosper.com,,global,site_scan,active,2026-12-25
+lever,Qover,Qover,qover.com,,global,site_scan,active,2026-12-25
+lever,ranger,Ranger,,,global,mined,active,2026-12-25
+lever,rezotx,Rezo Therapeutics,rezotx.com,,global,site_scan,active,2026-12-25
+lever,rws,RWS TrainAI,,,india,research,active,2026-12-25
+lever,safe,Safe Security,,,india,research,active,2026-12-25
+lever,saviynt,Saviynt,,,india,research,active,2026-12-25
+lever,Sprinto,Sprinto,,,india,research,active,2026-12-25
+lever,tandems,Tandems,tandems.ai,,india,site_scan,active,2026-12-25
+lever,teamshares,Teamshares,teamshares.com,,global,site_scan,active,2026-12-25
+lever,thunkable,Thunkable,thunkable.com,,india,site_scan,active,2026-12-25
+lever,tonkean,Tonkean,,,india,mined,active,2026-12-25
+lever,torchdental,Torch Technology,torchdental.com,,global,site_scan,active,2026-12-25
+lever,trendyol,Trendyol Group,trendyol.com,,global,slug_guess,active,2026-12-25
+lever,truv,Truv,truv.com,,global,site_scan,active,2026-12-25
+lever,tryjeeves,Tryjeeves,,,india,research,active,2026-12-25
+lever,unitq,unitQ,,,india,mined,active,2026-12-25
+lever,upscale-ai,Upscale AI,,,india,mined,active,2026-12-25
+lever,uvcyber,UltraViolet Cyber,,,india,research,active,2026-12-25
+lever,veeva,Veeva,,,india,research,active,2026-12-25
+lever,velaura,Velaura,,,india,research,active,2026-12-25
+lever,verygoodsecurity,Very Good Security,,,global,mined,active,2026-12-25
+lever,wahed.com,Wahed,,,india,research,active,2026-12-25
+lever,Wayground,Wayground,,,india,research,active,2026-12-25
+lever,weloglobal,Welo Global,,,india,research,active,2026-12-25
+lever,whiterabbit,Whiterabbit.ai,whiterabbit.ai,,india,slug_guess,active,2026-12-25
+lever,wmg,Warner Music Inc.,,,india,research,active,2026-12-25
+lever,world-view-enterprises-inc.,World View Enterprises,,,india,mined,active,2026-12-25
+lever,xepelin,Xepelin,,,global,mined,active,2026-12-25
+lever,zeta,Zeta,,fintech,india,config,active,2026-12-25
+lever,zopa,Zopa,zopa.com,,global,site_scan,active,2026-12-25
+recruitee,aftershoot,Aftershoot,,ai,india,config,active,2026-12-25
+recruitee,avantarte,Avant Arte,avantarte.com,,global,site_scan,active,2026-12-25
+recruitee,careersdeltacapita,Careersdeltacapita,,,india,research,active,2026-12-25
+recruitee,clanx,ClanX,,,india,research,active,2026-12-25
+recruitee,dbfinancial,Dbfinancial,,,india,research,active,2026-12-25
+recruitee,flextrade,FlexTrade,flextrade.com,other,india,slug_guess,active,2026-12-25
+recruitee,framestore,Framestore,,,india,research,active,2026-12-25
+recruitee,fullcreative,Fullcreative,,,india,research,active,2026-12-25
+recruitee,gustileder,Gustileder,,,india,research,active,2026-12-25
+recruitee,hudsonmanpower,Hudson Manpower,,,india,research,active,2026-12-25
+recruitee,infoprolearning,Infopro Learning,,,india,research,active,2026-12-25
+recruitee,invisix,Invisix Measuring Systems,invisix.com,,global,site_scan,active,2026-12-25
+recruitee,kcoverseaseducation,Kcoverseaseducation,,,india,research,active,2026-12-25
+recruitee,lenskartcareers,Lenskart,,consumer,india,config,active,2026-12-25
+recruitee,leydenlabs,Leyden Labs,leydenlabs.com,,global,site_scan,active,2026-12-25
+recruitee,makersitegmbh,Makersite,makersite.io,,global,site_scan,active,2026-12-25
+recruitee,metyisag,Metyisag,,,india,research,active,2026-12-25
+recruitee,novakidschool,NovaKid,novakidschool.com,,global,slug_guess,active,2026-12-25
+recruitee,onemobility,Onemobility,,,india,research,active,2026-12-25
+recruitee,signode,Signode,,,india,research,active,2026-12-25
+recruitee,tether,Tether,,,india,research,active,2026-12-25
+recruitee,tgs,TGS,,,india,research,active,2026-12-25
+recruitee,transperfect,TransPerfect,,,india,research,active,2026-12-25
+recruitee,unifonic,Unifonic,unifonic.com,,global,slug_guess,active,2026-12-25
+rippling,23andme,23andMe,23andme.com,,global,site_scan,active,2026-12-25
+rippling,aalyria-careers,Aalyria,aalyria.com,,global,site_scan,active,2026-12-25
+rippling,agentsync-careers,AgentSync,agentsync.io,,global,site_scan,active,2026-12-25
+rippling,agora,Agora,agora.io,,global,site_scan,active,2026-12-25
+rippling,apexanalytix-careers,Apexanalytix,,,india,research,active,2026-12-25
+rippling,arcadiacareers,Arcadia,,,india,research,active,2026-12-25
+rippling,ascentt-india,Ascentt India,,,india,research,active,2026-12-25
+rippling,asite,Asite,,saas,india,config,active,2026-12-25
+rippling,ayr-careers,Ayr Energy,,,india,research,active,2026-12-25
+rippling,boom-supersonic,Boom Supersonic,boomsupersonic.com,,india,site_scan,active,2026-12-25
+rippling,button,Button,usebutton.com,,global,site_scan,active,2026-12-25
+rippling,cdata-software,CData Software,,,india,mined,active,2026-12-25
+rippling,cloud-synapps-inc,Cloud Synapps,,,india,research,active,2026-12-25
+rippling,consolidated-analytics-inc,Consolidated Analytics,,,india,research,active,2026-12-25
+rippling,copado,Copado,,,india,research,active,2026-12-25
+rippling,createmusicgroup,Createmusicgroup,,,india,research,active,2026-12-25
+rippling,cruciallogics,Cruciallogics,,,india,research,active,2026-12-25
+rippling,daloopa,Daloopa,daloopa.com,fintech,india,site_scan,active,2026-12-25
+rippling,dealeron,DealerOn,,,india,research,active,2026-12-25
+rippling,delightree,Delightree,delightree.com,,global,site_scan,active,2026-12-25
+rippling,desri-careers,DESRI,,,india,research,active,2026-12-25
+rippling,expo,Expo,expo.dev,,global,site_scan,active,2026-12-25
+rippling,forbes-advisor,Forbes Advisor,,,india,research,active,2026-12-25
+rippling,forterra,Forterra,,,global,mined,active,2026-12-25
+rippling,genios-ai,Genios Ai,,,india,research,active,2026-12-25
+rippling,gridsight,GRIDSIGHT,,,global,mined,active,2026-12-25
+rippling,hellotilt,TiLT,,,global,mined,active,2026-12-25
+rippling,kodo,Kodo,,fintech,global,config,active,2026-12-25
+rippling,lcacareers,Alder,,,global,mined,active,2026-12-25
+rippling,legalontech,LegalOn,legalontech.com,,global,site_scan,active,2026-12-25
+rippling,moxiworks-careers,Moxiworks,,,india,research,active,2026-12-25
+rippling,mykaarma,Mykaarma,,,india,research,active,2026-12-25
+rippling,onescreenai,Onescreen,,,global,mined,active,2026-12-25
+rippling,outbuild-technologies-inc,Outbuild,,,global,mined,active,2026-12-25
+rippling,paper-careers,Paper,paper.co,,global,site_scan,active,2026-12-25
+rippling,parentsquare,ParentSquare,parentsquare.com,,global,site_scan,active,2026-12-25
+rippling,pronghorn-careers,Eventnoire,,,global,mined,active,2026-12-25
+rippling,radian-generation,Radian Generation,,,india,research,active,2026-12-25
+rippling,reserv,Reserv,reserv.com,,india,site_scan,active,2026-12-25
+rippling,rippling,Rippling,,,india,research,active,2026-12-25
+rippling,ritual,Ritual,ritual.com,,global,site_scan,active,2026-12-25
+rippling,rudderstack-careers,RudderStack,rudderstack.com,,global,site_scan,active,2026-12-25
+rippling,sanas,Sanas,,,india,research,active,2026-12-25
+rippling,scratch-financial,Scratch Financial,scratchpay.com,,global,site_scan,active,2026-12-25
+rippling,shippo,Shippo,goshippo.com,,global,site_scan,active,2026-12-25
+rippling,sibros-technologies,Sibros Technologies,,,india,research,active,2026-12-25
+rippling,signaladvisors,Signal Advisors,,,global,mined,active,2026-12-25
+rippling,skipify-jobs,Skipify,skipify.com,,india,site_scan,active,2026-12-25
+rippling,slangai,Slang,,,global,mined,active,2026-12-25
+rippling,supplierio,supplier.io,,,global,mined,active,2026-12-25
+rippling,thoughtspot,ThoughtSpot,,,india,mined,active,2026-12-25
+rippling,thriveglobal,Thrive Global,thriveglobal.com,,global,site_scan,active,2026-12-25
+rippling,treehouse-job-board,Treehouse,treehouse.pro,,india,site_scan,active,2026-12-25
+rippling,vouch-inc,Vouch Insurance,vouch.us,,global,site_scan,active,2026-12-25
+rippling,webull,Webull Financial,webull.com,,india,site_scan,active,2026-12-25
+rippling,workspan-inc,Workspan,,,india,research,active,2026-12-25
+rippling,zededa,Zededa,zededa.com,,global,site_scan,active,2026-12-25
+smartrecruiters,AbbVie,AbbVie,,,india,research,active,2026-12-25
+smartrecruiters,AbhiBus,AbhiBus,,,india,research,active,2026-12-25
+smartrecruiters,AccorCorpo,AccorCorpo,,,india,research,active,2026-12-25
+smartrecruiters,AccorHotel,Accor,,,india,research,active,2026-12-25
+smartrecruiters,AECOM2,AECOM,,,india,research,active,2026-12-25
+smartrecruiters,AFRY,AFRY,,,india,research,active,2026-12-25
+smartrecruiters,AireSpring1,AireSpring,,,india,research,active,2026-12-25
+smartrecruiters,AllegisGlobalSolutions,Allegis Global Solutions,,,india,research,active,2026-12-25
+smartrecruiters,Ally1,Ally.io (Acquired),,,india,mined,active,2026-12-25
+smartrecruiters,AntonPaar1,Anton Paar,,,india,research,active,2026-12-25
+smartrecruiters,ApplusIDIADA1,Applus IDIADA,,,india,research,active,2026-12-25
+smartrecruiters,AristaNetworks,Arista Networks,,,india,research,active,2026-12-25
+smartrecruiters,Assent,Assent,,,india,research,active,2026-12-25
+smartrecruiters,ASSYSTEM,ASSYSTEM,,,india,research,active,2026-12-25
+smartrecruiters,Aumovio,Aumovio,,,india,research,active,2026-12-25
+smartrecruiters,Avaloq1,Avaloq,,,india,research,active,2026-12-25
+smartrecruiters,AveryDennison,Avery Dennison,,,india,research,active,2026-12-25
+smartrecruiters,BETSOL,BETSOL,,,india,research,active,2026-12-25
+smartrecruiters,Bibitid,Bibit,,,india,research,active,2026-12-25
+smartrecruiters,BlueOptima,BlueOptima,,,india,research,active,2026-12-25
+smartrecruiters,Bosch-HomeComfort,Bosch-HomeComfort,,,india,research,active,2026-12-25
+smartrecruiters,BoschGroup,Bosch,,,india,research,active,2026-12-25
+smartrecruiters,Canva,Canva,,,global,mined,active,2026-12-25
+smartrecruiters,CarousellGroup,Carousell Group,,,india,research,active,2026-12-25
+smartrecruiters,CheckPointSoftwareTechnologies2,Check Point Software Technologies,,,india,research,active,2026-12-25
+smartrecruiters,Cielo2,Cielo,,,india,research,active,2026-12-25
+smartrecruiters,CliffordChance,Clifford Chance,,,india,research,active,2026-12-25
+smartrecruiters,Coface,Coface,,,india,research,active,2026-12-25
+smartrecruiters,Colliers1,Colliers,,,india,research,active,2026-12-25
+smartrecruiters,Continental,Continental,,,india,research,active,2026-12-25
+smartrecruiters,ContinentalGroupSectorContiTech,Continental Group Sector ContiTech,,,india,research,active,2026-12-25
+smartrecruiters,CRUX1,CRUX,,,india,research,active,2026-12-25
+smartrecruiters,CustomizedEnergySolutions,Customized Energy Solutions,,,india,research,active,2026-12-25
+smartrecruiters,DeliveryHero,Delivery Hero,,,india,research,active,2026-12-25
+smartrecruiters,DrReddysLaboratoriesLimited,Dr Reddy's Laboratories Limited,,,india,research,active,2026-12-25
+smartrecruiters,EgisGroup,Egis Group,,,india,research,active,2026-12-25
+smartrecruiters,Endava,Endava,,,india,research,active,2026-12-25
+smartrecruiters,Entain,Entain,,,india,research,active,2026-12-25
+smartrecruiters,EnviriCorporation,Enviri Corporation,,,india,research,active,2026-12-25
+smartrecruiters,Eurofins,Eurofins,,,india,research,active,2026-12-25
+smartrecruiters,EVERSANA1,EVERSANA,,,india,research,active,2026-12-25
+smartrecruiters,Expeditors,Expeditors,,,india,research,active,2026-12-25
+smartrecruiters,Experian,Experian,,,india,research,active,2026-12-25
+smartrecruiters,Freshworks,Freshworks,,saas,india,config,active,2026-12-25
+smartrecruiters,GenZSRecruitmentSolutions,GenZS Recruitment solutions,,,india,research,active,2026-12-25
+smartrecruiters,Grab,Grab,,,global,mined,active,2026-12-25
+smartrecruiters,GudangAda,GudangAda,,,india,research,active,2026-12-25
+smartrecruiters,HitachiSolutions,Hitachi Solutions,,,india,research,active,2026-12-25
+smartrecruiters,HMGroup,H&M Group,,,india,research,active,2026-12-25
+smartrecruiters,IkanoRetail,Ikano-Retail,,,india,research,active,2026-12-25
+smartrecruiters,Increasingly,Increasingly,,,india,research,active,2026-12-25
+smartrecruiters,INDEGENELIMITED,INDEGENE LIMITED,,,india,research,active,2026-12-25
+smartrecruiters,InformaGroupPlc,Informa Group Plc.,,,india,research,active,2026-12-25
+smartrecruiters,Insidea1,INSIDEA,,,india,research,active,2026-12-25
+smartrecruiters,IntegriChain1,IntegriChain,,,india,research,active,2026-12-25
+smartrecruiters,InternationalSOSGovernmentMedicalServices,International SOS Government Medical Services,,,india,research,active,2026-12-25
+smartrecruiters,Intuitive,Intuitive,,,india,research,active,2026-12-25
+smartrecruiters,IQEQ,IQ-EQ,,,india,research,active,2026-12-25
+smartrecruiters,ixigo,ixigo,,consumer,india,config,active,2026-12-25
+smartrecruiters,Konecranes,Konecranes,,,india,research,active,2026-12-25
+smartrecruiters,LendiGroup1,Lendi Group,,,india,research,active,2026-12-25
+smartrecruiters,LouisDreyfusCompany,Louis Dreyfus Company,,,india,research,active,2026-12-25
+smartrecruiters,M3USA,M3USA,,,india,research,active,2026-12-25
+smartrecruiters,MattelInc,Mattel,,,india,research,active,2026-12-25
+smartrecruiters,Medfar,Medfar,,,india,research,active,2026-12-25
+smartrecruiters,METROMAKRO,METRO,,,india,research,active,2026-12-25
+smartrecruiters,Miratech1,Miratech,,,india,research,active,2026-12-25
+smartrecruiters,MountfitchetGroup,Mountfitchet Group,,,india,research,active,2026-12-25
+smartrecruiters,MSXInternational,MSX International,,,india,research,active,2026-12-25
+smartrecruiters,Nagarro1,Nagarro,,,india,research,active,2026-12-25
+smartrecruiters,NECSWS,NEC Software Solutions,,,india,research,active,2026-12-25
+smartrecruiters,NemetschekSE2,Nemetschek SE2,,,india,research,active,2026-12-25
+smartrecruiters,NielsenIQ,NielsenIQ,,,india,research,active,2026-12-25
+smartrecruiters,Oetiker,Oetiker,,,india,research,active,2026-12-25
+smartrecruiters,OteemoInc,"Oteemo, Inc",,,india,research,active,2026-12-25
+smartrecruiters,PetroBotTechnologiesPvtLtd,PetroBot Technologies Pvt Ltd,,,india,research,active,2026-12-25
+smartrecruiters,PHONEPELIMITED,PhonePe,,fintech,india,config,active,2026-12-25
+smartrecruiters,Physikit,Physikit,physikit.com,,india,site_scan,active,2026-12-25
+smartrecruiters,PlaytoLabs,Playto Labs,,,india,research,active,2026-12-25
+smartrecruiters,ProntoMarketing,Pronto Marketing,,,india,research,active,2026-12-25
+smartrecruiters,QADInc,QAD,,,india,research,active,2026-12-25
+smartrecruiters,QIMA,QIMA,,,india,research,active,2026-12-25
+smartrecruiters,Ramboll3,Ramboll,,,india,research,active,2026-12-25
+smartrecruiters,RedBull,Red Bull,,,india,research,active,2026-12-25
+smartrecruiters,RenesasElectronics,Renesas Electronics,,,india,research,active,2026-12-25
+smartrecruiters,REXEL1,REXEL,,,india,research,active,2026-12-25
+smartrecruiters,RHG,Radisson Hotel Group,,,india,research,active,2026-12-25
+smartrecruiters,RodeoFX,Rodeo FX,,,india,research,active,2026-12-25
+smartrecruiters,Rotork1,Rotork,,,india,research,active,2026-12-25
+smartrecruiters,SAPITBusinessSysteme,SAP IT Business Systeme,,,india,research,active,2026-12-25
+smartrecruiters,SenseTalentLabsInc,Sense Talent Labs,,,global,mined,active,2026-12-25
+smartrecruiters,SGS,SGS,,,india,research,active,2026-12-25
+smartrecruiters,ShopUp,ShopUp,,,india,research,active,2026-12-25
+smartrecruiters,Sia,Sia Partners,,,india,research,active,2026-12-25
+smartrecruiters,SikaAG,Sika,,,india,research,active,2026-12-25
+smartrecruiters,SIXT,SIXT,,,india,research,active,2026-12-25
+smartrecruiters,SmithsGroup2,Smiths Group,,,india,research,active,2026-12-25
+smartrecruiters,SopraSteria1,Sopra Steria,,,india,research,active,2026-12-25
+smartrecruiters,Sutherland,Sutherland,,,india,research,active,2026-12-25
+smartrecruiters,Swiggy,Swiggy,,consumer,india,config,active,2026-12-25
+smartrecruiters,SWIGGY,Swiggy,,consumer,india,mined,active,2026-12-25
+smartrecruiters,SyngentaGroup,Syngenta,,,india,research,active,2026-12-25
+smartrecruiters,TAPI,TAPI,,,india,research,active,2026-12-25
+smartrecruiters,TheNielsenCompany,Nielsen,,,india,research,active,2026-12-25
+smartrecruiters,Tieto2,Tieto,,,india,research,active,2026-12-25
+smartrecruiters,Tinvio,Tinvio,,,india,research,active,2026-12-25
+smartrecruiters,TSSConsultancyPvtLtd,TSS Consultancy Pvt. Ltd.,,,india,research,active,2026-12-25
+smartrecruiters,TurnerTownsend,Turner & Townsend,,,india,research,active,2026-12-25
+smartrecruiters,TurnitinLLC,"Turnitin, LLC",,,india,research,active,2026-12-25
+smartrecruiters,UmdaschGroup,Umdasch Group,,,india,research,active,2026-12-25
+smartrecruiters,UnifyDots,Unify Dots,,,india,research,active,2026-12-25
+smartrecruiters,Vegrow,Vegrow,,consumer,global,config,active,2026-12-25
+smartrecruiters,Veremark,Veremark,,,india,research,active,2026-12-25
+smartrecruiters,Version1,Version 1,,,india,research,active,2026-12-25
+smartrecruiters,Vroutes,VROUTES,,,india,research,active,2026-12-25
+smartrecruiters,Wabtec,Wabtec,,,india,research,active,2026-12-25
+smartrecruiters,WesternDigital,Western Digital,,,india,research,active,2026-12-25
+smartrecruiters,Wise,Wise,,,india,research,active,2026-12-25
+smartrecruiters,Wizikey,Wizikey,,,india,research,active,2026-12-25
+smartrecruiters,WNSGlobalServices144,WNS Global Services,,,india,research,active,2026-12-25
+smartrecruiters,Wrist,Wrist,,,india,research,active,2026-12-25
+teamtailor,73strings,73 Strings,,fintech,india,config,active,2026-12-25
+teamtailor,bobobox,Bobobox,bobobox.co.id,,india,site_scan,active,2026-12-25
+teamtailor,clarisights,Clarisights,,saas,global,config,active,2026-12-25
+teamtailor,converge,Converge,,,global,mined,active,2026-12-25
+teamtailor,graviteetopcoltd,Ambassador Labs,,,global,mined,active,2026-12-25
+teamtailor,hadean,Hadean,,,global,mined,active,2026-12-25
+teamtailor,hedvig,Hedvig,hedvig.com,,global,site_scan,active,2026-12-25
+teamtailor,lightyear,Lightyear,golightyear.com,,india,site_scan,active,2026-12-25
+teamtailor,monese,Monese,monese.com,,global,site_scan,active,2026-12-25
+teamtailor,playplay,PlayPlay,,,global,mined,active,2026-12-25
+teamtailor,reelenergy-1727862339,Reel,reel.energy,,global,site_scan,active,2026-12-25
+teamtailor,teamviewer,TeamViewer,teamviewer.com,other,india,site_scan,active,2026-12-25
+teamtailor,tradingview,TradingView,,,global,mined,active,2026-12-25
+workable,2070health,2070Health,,,india,research,active,2026-12-25
+workable,aerones,Aerones,,,india,research,active,2026-12-25
+workable,agile-robots,Agile Robots AG,agile-robots.com,,global,site_scan,active,2026-12-25
+workable,anthro,Anthro,anthroenergy.com,,global,site_scan,active,2026-12-25
+workable,apna,apna,,,india,research,active,2026-12-25
+workable,assistiq,AssistIQ,assistiq.ai,,global,site_scan,active,2026-12-25
+workable,bestex-research,BestEx Research,,,india,research,active,2026-12-25
+workable,careers-at-sleek,Sleek,sleek.com,,global,site_scan,active,2026-12-25
+workable,carmoola-1,Carmoola,carmoola.co.uk,,global,site_scan,active,2026-12-25
+workable,classwallet,ClassWallet,,,global,mined,active,2026-12-25
+workable,digitals,Digitals AI Inc,,,india,research,active,2026-12-25
+workable,esr-group,ESR Group,esr.com,,global,site_scan,active,2026-12-25
+workable,euromonitor,Euromonitor,,,india,research,active,2026-12-25
+workable,evolv-technology,Evolv Technology,,,global,mined,active,2026-12-25
+workable,exponent-energy,Exponent Energy,,climate,global,config,active,2026-12-25
+workable,faro,Faro Health,,,global,mined,active,2026-12-25
+workable,fundingsocieties,Funding Societies,fundingsocieties.com,,global,site_scan,active,2026-12-25
+workable,funnel-leasing,Funnel Leasing,,,global,mined,active,2026-12-25
+workable,fuseenergy,Fuse Energy,fuseenergy.com,,india,site_scan,active,2026-12-25
+workable,goji-investments-1,Goji Investments,goji.investments,,global,site_scan,active,2026-12-25
+workable,huggingface,Hugging Face,huggingface.co,,global,site_scan,active,2026-12-25
+workable,innovaccer-analytics,Innovaccer,,healthtech,india,config,active,2026-12-25
+workable,interpath-advisory,Interpath Advisory,,,india,research,active,2026-12-25
+workable,irth-solutions,Irth Solutions,irthsolutions.com,,global,site_scan,active,2026-12-25
+workable,j,apna,,,india,research,active,2026-12-25
+workable,kaufmanrossin,Kaufman Rossin,,,india,research,active,2026-12-25
+workable,kuda,kuda.com,kuda.com,,global,site_scan,active,2026-12-25
+workable,lakeside-software,Lakeside Software,,,global,mined,active,2026-12-25
+workable,lakshyadigitalglobal,Lakshya Digital,,,india,research,active,2026-12-25
+workable,learnosity,Learnosity,,,global,mined,active,2026-12-25
+workable,lokal-app,Lokal,,consumer,india,config,active,2026-12-25
+workable,maxwellenergy,Maxwell Energy System Pvt Ltd,,,india,research,active,2026-12-25
+workable,mediaradar,MediaRadar,,,india,research,active,2026-12-25
+workable,medvirtual,Berry Virtual / MedVirtual / AI Virtual,,,india,research,active,2026-12-25
+workable,minderacraft,Mindera,,,india,research,active,2026-12-25
+workable,mitti-labs,Mitti Labs,,,india,research,active,2026-12-25
+workable,modifi,MODIFI GmbH,,,india,research,active,2026-12-25
+workable,momos,Momos,momos.com,,global,site_scan,active,2026-12-25
+workable,nalamoney,Nala,nala.com,,global,site_scan,active,2026-12-25
+workable,niva-health-2,NIVA Health,,,india,research,active,2026-12-25
+workable,novoholdings,Novo Holdings,,,india,research,active,2026-12-25
+workable,ofload,Ofload,ofload.com.au,,global,site_scan,active,2026-12-25
+workable,origin-10x,Origin,origin.tech,,india,site_scan,active,2026-12-25
+workable,payabli,Payabli,payabli.com,,global,site_scan,active,2026-12-25
+workable,portainer,Portainer.io,portainer.io,,global,site_scan,active,2026-12-25
+workable,prox-works,Proximity Works,,,india,research,active,2026-12-25
+workable,rezilient,Rezilient Health,,,global,mined,active,2026-12-25
+workable,soda-data-nv,Soda,soda.io,,global,site_scan,active,2026-12-25
+workable,softheon,NextHealth Technologies,softheon.com,,global,site_scan,active,2026-12-25
+workable,swimply,Swimply,swimply.com,,global,site_scan,active,2026-12-25
+workable,tetrascience,TetraScience,,,global,mined,active,2026-12-25
+workable,weekday-1,Weekday,weekday.works,ai,india,site_scan,active,2026-12-25
+workable,xponentiate,xponentiate,,,india,research,active,2026-12-25
+workable,youtrip,YouTrip,you.co,,india,site_scan,active,2026-12-25
+zoho,agileengine,AgileEngine,,,india,research,active,2026-12-25
+zoho,agivant,Agivant,,,india,research,active,2026-12-25
+zoho,agnikul,Agnikul,,deeptech,global,config,active,2026-12-25
+zoho,airtribe,Airtribe,airtribe.live,,global,slug_guess,active,2026-12-25
+zoho,algoleap,Algoleap,,,india,research,active,2026-12-25
+zoho,anchanto,Anchanto,anchanto.com,saas,india,site_scan,active,2026-12-25
+zoho,aqgromalin,Aqgromalin,aqgromalin.com,,india,slug_guess,active,2026-12-25
+zoho,arintra,Arintra,arintra.com,,india,slug_guess,active,2026-12-25
+zoho,armoryshield,Armory,,,india,research,active,2026-12-25
+zoho,artingdigital,Arting Digital,,,india,research,active,2026-12-25
+zoho,asperaindustries,Aspera Industries,asperaindustries.com,,india,site_scan,active,2026-12-25
+zoho,aurassure,Aurassure,aurassure.com,,global,slug_guess,active,2026-12-25
+zoho,autoprint,Autoprint,,,india,research,active,2026-12-25
+zoho,auxoai,AuxoAI,,,india,research,active,2026-12-25
+zoho,axiamatic,Axiamatic,,,global,mined,active,2026-12-25
+zoho,axirium,Axirium,axirium.aero,,global,site_scan,active,2026-12-25
+zoho,beablehealth,Beablehealth,,,india,research,active,2026-12-25
+zoho,bharatx,BharatX,bharatx.tech,fintech,global,slug_guess,active,2026-12-25
+zoho,blackwhite,Black and White Business Solutions,blackwhite.in,other,india,site_scan,active,2026-12-25
+zoho,boardinfinity,Board Infinity,boardinfinity.com,edtech,india,slug_guess,active,2026-12-25
+zoho,botconsulting,Bot Consulting,,,india,research,active,2026-12-25
+zoho,bricknbolt,Brick&Bolt,bricknbolt.com,d2c,india,slug_guess,active,2026-12-25
+zoho,cancapital,CAN Capital,,,india,mined,active,2026-12-25
+zoho,career,Binary Web Solutions,,,india,research,active,2026-12-25
+zoho,celebaltech,Celebal Technologies,celebaltech.com,,global,slug_guess,active,2026-12-25
+zoho,cellpropulsion,Cellpropulsion,cellpropulsion.com,,global,slug_guess,active,2026-12-25
+zoho,celworld,Celworld,,,india,research,active,2026-12-25
+zoho,certificial,Certificial,certificial.com,,global,site_scan,active,2026-12-25
+zoho,chiratae,Chiratae Ventures,,vc,india,config,active,2026-12-25
+zoho,cityfurnish,Cityfurnish,cityfurnish.com,d2c,global,slug_guess,active,2026-12-25
+zoho,clearfeed,ClearFeed,clearfeed.ai,,india,slug_guess,active,2026-12-25
+zoho,clinikally,Clinikally,clinikally.com,healthtech,global,slug_guess,active,2026-12-25
+zoho,cra,CRA,,,india,research,active,2026-12-25
+zoho,crayondata,Crayon Data,crayondata.ai,saas,india,slug_guess,active,2026-12-25
+zoho,creditvidya,Credit Vidya,creditvidya.com,fintech,india,slug_guess,active,2026-12-25
+zoho,datateams,DataTeams AI,datateams.ai,ai,india,site_scan,active,2026-12-25
+zoho,depusa,Depusa,,,india,research,active,2026-12-25
+zoho,dhruvaspace,Dhruva Space,dhruvaspace.com,other,india,slug_guess,active,2026-12-25
+zoho,digimarkagency,DigiMark Agency,digimarkagency.com,other,india,site_scan,active,2026-12-25
+zoho,drinkprime,DrinkPrime,,,india,mined,active,2026-12-25
+zoho,e6data,E6Data,e6data.com,,global,site_scan,active,2026-12-25
+zoho,ecolibriumenergy,Ecolibriumenergy,ecolibriumenergy.ca,climate,india,slug_guess,active,2026-12-25
+zoho,edmingle,Edmingle,edmingle.com,,global,slug_guess,active,2026-12-25
+zoho,edureka,Edureka,edureka.co,edtech,india,slug_guess,active,2026-12-25
+zoho,ekincare,eKincare,ekincare.com,healthtech,india,slug_guess,active,2026-12-25
+zoho,eplane,The ePlane Company,,,india,research,active,2026-12-25
+zoho,esparkinfo,eSparkBiz,,,india,research,active,2026-12-25
+zoho,esyasoft,Esyasoft,,,india,research,active,2026-12-25
+zoho,evnek,Evnek,,,india,research,active,2026-12-25
+zoho,f5refreshment,F5refreshment,f5refreshment.com,,global,slug_guess,active,2026-12-25
+zoho,fci-ccm,Fci Ccm,,,india,research,active,2026-12-25
+zoho,fieldassist,Fieldassist,fieldassist.com,saas,india,slug_guess,active,2026-12-25
+zoho,finreglab,Finreglab,finreglab.org,,india,site_scan,active,2026-12-25
+zoho,flybi,Flybi Technologies,flybi.in,other,india,site_scan,active,2026-12-25
+zoho,freed,Freed,freed.care,,global,slug_guess,active,2026-12-25
+zoho,fulcrumdigital,Fulcrum Digital,,,india,research,active,2026-12-25
+zoho,fyerx,FyerX,,,india,research,active,2026-12-25
+zoho,gatewaydistriparks,Gateway Distriparks,gateway-distriparks.com,other,india,slug_guess,active,2026-12-25
+zoho,geeksforgeeks,GeeksforGeeks,,,india,research,active,2026-12-25
+zoho,genzeon,Genzeon,,,india,research,active,2026-12-25
+zoho,gigindia,GigIndia,gigindia.in,consumer,india,slug_guess,active,2026-12-25
+zoho,go-yubi,Yubi,,,india,research,active,2026-12-25
+zoho,greenjams,Greenjams,greenjams.org,,global,slug_guess,active,2026-12-25
+zoho,growthx,GrowthX,growthx.club,,global,slug_guess,active,2026-12-25
+zoho,haberwater,Haber,haberwater.com,ai,india,slug_guess,active,2026-12-25
+zoho,heritagefoods,Heritage Foods,heritagefoods.in,consumer,india,slug_guess,active,2026-12-25
+zoho,hyprix,HyPrix Aviation,,,india,research,active,2026-12-25
+zoho,icicihfc,ICICI Home Finance Company,icicihfc.com,fintech,india,slug_guess,active,2026-12-25
+zoho,ignatiuz,Ignatiuz,,,india,research,active,2026-12-25
+zoho,incoresemi,InCore Semiconductors,,,india,mined,active,2026-12-25
+zoho,increff,Increff,,,india,research,active,2026-12-25
+zoho,incubyte-incubyte,Incubyte Incubyte,,,india,research,active,2026-12-25
+zoho,indiagold,IndiaGold,indiagold.co,,india,slug_guess,active,2026-12-25
+zoho,indussystem,Indussystem,,,india,research,active,2026-12-25
+zoho,infocusp,Infocusp Innovations,,,india,research,active,2026-12-25
+zoho,infovision,Infovision,infovision.com,other,india,slug_guess,active,2026-12-25
+zoho,innoverdigital,Innover Digital Inc.,,,india,research,active,2026-12-25
+zoho,inphase,InPhase Technologies Private,inphase.in,other,india,slug_guess,active,2026-12-25
+zoho,instasafe,InstaSafe,instasafe.com,saas,india,site_scan,active,2026-12-25
+zoho,itcportal,ITC Limited,itcportal.com,other,india,slug_guess,active,2026-12-25
+zoho,jetbro,Jetbro,,,india,research,active,2026-12-25
+zoho,joinswitchon,SwitchOn,switchon.io,,global,site_scan,active,2026-12-25
+zoho,kalkitech,Kalkitech,kalkitech.com,other,india,slug_guess,active,2026-12-25
+zoho,kaviglobal,Kavi Software,,,india,research,active,2026-12-25
+zoho,kissflow,Kissflow,kissflow.com,other,india,slug_guess,active,2026-12-25
+zoho,kratikal,Kratikal,kratikal.com,saas,india,site_scan,active,2026-12-25
+zoho,kumaran,Kumaran Systems,,,india,research,active,2026-12-25
+zoho,leegality,Leegality,,saas,global,config,active,2026-12-25
+zoho,lifeandliberty,Lifeandliberty,,,india,research,active,2026-12-25
+zoho,logicladder,LogicLadder,thesustainabilitycloud.com,,global,slug_guess,active,2026-12-25
+zoho,matchlog,MatchLog,matchlog.delivery,,global,site_scan,active,2026-12-25
+zoho,maximl,Maximl,maximl.com,saas,india,site_scan,active,2026-12-25
+zoho,merillife,Meril Life Sciences (India),merillife.com,other,india,site_scan,active,2026-12-25
+zoho,metadome,Cloud-based 3D &amp; XR experiences,metadome.ai,,india,slug_guess,active,2026-12-25
+zoho,mindgrovetech,Mindgrove Technologies,mindgrovetech.in,,india,site_scan,active,2026-12-25
+zoho,mitigata,Mitigata,mitigata.com,,india,slug_guess,active,2026-12-25
+zoho,moreyeahs,MoreYeahs IT Technologies,moreyeahs.com,other,india,slug_guess,active,2026-12-25
+zoho,myhealthtick,Health Tick,myhealthtick.com,,global,slug_guess,active,2026-12-25
+zoho,myoperator,MyOperator,voicetree.co.in,other,india,slug_guess,active,2026-12-25
+zoho,ncircletech,nCircle Tech,,,india,research,active,2026-12-25
+zoho,niitfoundation,NIIT Foundation,,,india,research,active,2026-12-25
+zoho,ninedegree,Ninedegree,,,india,research,active,2026-12-25
+zoho,noccarc,Noccarc,noccarc.com,,global,slug_guess,active,2026-12-25
+zoho,novabenefits,Nova Benefits,getnovaapp.com,,global,site_scan,active,2026-12-25
+zoho,obenelectric,Obenelectric,obenelectric.com,,india,slug_guess,active,2026-12-25
+zoho,oilmax,Oilmax,oilmax.in,,india,site_scan,active,2026-12-25
+zoho,onsurity,Onsurity,onsurity.com,fintech,india,slug_guess,active,2026-12-25
+zoho,orbitshift,OrbitShift.AI,orbitshift.ai,,india,site_scan,active,2026-12-25
+zoho,otsi-global,Otsi Global,,,india,research,active,2026-12-25
+zoho,padcarelabs,Padcare Labs,,,india,research,active,2026-12-25
+zoho,pando,Pando,,,india,mined,active,2026-12-25
+zoho,pensionbox,PensionBox,pensionbox.in,,india,slug_guess,active,2026-12-25
+zoho,playbackrewards,Playback Rewards Inc,playbackrewards.com,,global,slug_guess,active,2026-12-25
+zoho,playsimple,PlaySimple,playsimple.in,consumer,india,slug_guess,active,2026-12-25
+zoho,pragmaedge,Pragma Edge,,,india,research,active,2026-12-25
+zoho,pragmaticleaders,Pragmatic Leaders (Ankai Inc),pragmaticleaders.io,ai,global,slug_guess,active,2026-12-25
+zoho,proofofskill,Proof Of Skill,proofofskill.org,,india,slug_guess,active,2026-12-25
+zoho,quicko,Quicko,quicko.com,,global,site_scan,active,2026-12-25
+zoho,qure,Qure.ai,qure.ai,other,india,slug_guess,active,2026-12-25
+zoho,revenuehero,Revenuehero,revenuehero.io,,global,site_scan,active,2026-12-25
+zoho,riskcovry,Riskcovry,riskcovry.com,,global,slug_guess,active,2026-12-25
+zoho,rocketpay,RocketPay,rocketpay.co.in,,india,slug_guess,active,2026-12-25
+zoho,saahas,Saahas Zero Waste,saahaszerowaste.com,other,india,site_scan,active,2026-12-25
+zoho,satincorp,SA Technologies,,,india,research,active,2026-12-25
+zoho,scaleupally,Scaleupally,,,india,research,active,2026-12-25
+zoho,seclore,Seclore,seclore.com,other,india,slug_guess,active,2026-12-25
+zoho,securityquotient,Security Quotient,securityquotient.io,other,india,slug_guess,active,2026-12-25
+zoho,shurutech,ShuruTech,,,india,research,active,2026-12-25
+zoho,simranboparai,Simran Boparai Archtelier,simranboparai.com,other,india,slug_guess,active,2026-12-25
+zoho,skyroot,Skyroot Aerospace,,,india,research,active,2026-12-25
+zoho,snapmint,Snapmint,snapmint.com,other,india,slug_guess,active,2026-12-25
+zoho,spatial,Spatial,spatial.io,,global,site_scan,active,2026-12-25
+zoho,sportskeeda,Sportskeeda,sportskeeda.com,other,india,site_scan,active,2026-12-25
+zoho,srmtech,SRM Technologies,,,india,research,active,2026-12-25
+zoho,stage,Stage,stage.in,,india,site_scan,active,2026-12-25
+zoho,staples,Staples India,,,india,research,active,2026-12-25
+zoho,svastek,Svastek,svastek.com,,global,site_scan,active,2026-12-25
+zoho,symbrojmedia,Symbrojmedia,,,india,research,active,2026-12-25
+zoho,techcarrot,techcarrot,,,india,research,active,2026-12-25
+zoho,telradsol,Teleradiology Solutions,,,global,mined,active,2026-12-25
+zoho,the4thwheel,The4thwheel,,,india,research,active,2026-12-25
+zoho,theworks,Theworks,,,india,research,active,2026-12-25
+zoho,tricog,Tricog,tricog.com,ai,india,site_scan,active,2026-12-25
+zoho,ultraviolette,Ultraviolette,,,india,research,active,2026-12-25
+zoho,unmannd,Unmannd Autonomy,unmannd.com,other,india,site_scan,active,2026-12-25
+zoho,vedantu,Vedantu,vedantu.com,edtech,india,slug_guess,active,2026-12-25
+zoho,vertoz,Vertoz Limited,vertoz.com,other,india,slug_guess,active,2026-12-25
+zoho,vigaet,Vigaet,,,india,research,active,2026-12-25
+zoho,wadhwaniai,Wadhwani AI,,,india,research,active,2026-12-25
+zoho,wealthy,Wealthy,wealthy.in,,india,slug_guess,active,2026-12-25
+zoho,wissen,Wissen Technology,,,india,research,active,2026-12-25
+zoho,woodenstreet,Woodenstreet,woodenstreet.com,,global,site_scan,active,2026-12-25
+zoho,wwfindia,WWF India,,,india,research,active,2026-12-25
+zoho,xindus,Xindus,xindus.net,,global,slug_guess,active,2026-12-25
+zoho,xtglobal,XTGlobal Infotech,,,india,research,active,2026-12-25
+zoho,yellow,Yellow.ai,yellow.ai,,india,slug_guess,active,2026-12-25
+zoho,zonenetwork,Zone,zonenetwork.com,,india,site_scan,active,2026-12-25
+zoho,zybisys,ZYBISYS CONSULTING SERVICES LLP,,,india,research,active,2026-12-25
