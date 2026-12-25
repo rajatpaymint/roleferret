@@ -32,9 +32,13 @@ export const NON_INDIA_REGIONS: string[] = [
   'brazil', 'philippines', 'indonesia', 'japan', 'est', 'pst', 'cet',
 ];
 
+/** A location naming one of these countries but not India is not India, even if it names a city that
+ * exists in both (Hyderabad, Pakistan; Kochi, Japan; Punjab, Pakistan). */
+export const NOT_INDIA_COUNTRIES: string[] = ['pakistan', 'japan', 'bangladesh', 'sri lanka', 'nepal'];
+
 export const UNKNOWN_LOCATIONS = new Set(['n/a', 'na', 'tbd', '-', 'not specified', 'unknown']);
 
 /** Location text, lowercased with separators as spaces; kept separate from title normalisation so "u.s." survives. */
 export function lnorm(text: string): string {
-  return (text || '').toLowerCase().replace(/[,/()|;·•[\]]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return (text || '').replace(/\u2019/g, "'").toLowerCase().replace(/[,/()|;·•[\]]+/g, ' ').replace(/\s+/g, ' ').trim();
 }

@@ -8,17 +8,22 @@ const WS_RE = /\s+/g;
  * "director product payments fintech"). In-word hyphens, dots, plus signs and apostrophes stay
  * ("co-founder", "node.js", "c++", "founder's office"). */
 export function tnorm(text: string): string {
-  return (text || '').toLowerCase().replace(SPACED_DASH_RE, ' ').replace(SEP_RE, ' ').replace(WS_RE, ' ').trim();
+  return (text || '').replace(/\u2019/g, "'").toLowerCase().replace(SPACED_DASH_RE, ' ').replace(SEP_RE, ' ').replace(WS_RE, ' ').trim();
 }
 
 function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Terms shorter than this get no optional plural "s" ("mis" must not match "miss"). */
+export const PLURAL_MIN_LEN = 4;
+
 /** Word-bounded (not a letter or digit on either side), case-insensitive on lowercase text, with an
- * optional plural s: the same rule pipeline/features.py uses for vocabulary terms. */
+ * optional plural s for terms of PLURAL_MIN_LEN+ characters: the same rule pipeline/features.py uses
+ * for vocabulary terms. */
 export function termRe(normTerm: string): RegExp {
-  return new RegExp('(?<![a-z0-9])' + escapeRe(normTerm) + 's?(?![a-z0-9])');
+  const plural = normTerm.length >= PLURAL_MIN_LEN ? 's?' : '';
+  return new RegExp('(?<![a-z0-9])' + escapeRe(normTerm) + plural + '(?![a-z0-9])');
 }
 
 interface Term {
@@ -45,8 +50,11 @@ export class Matcher {
     }
     // One alternation over all terms (longest first) answers "any hit?" in a single native regex pass;
     // same semantics as testing each term, since the engine tries every alternative at every position.
-    const alts = this.terms.map((t) => escapeRe(t.norm)).sort((a, b) => b.length - a.length);
-    this.anyRe = alts.length ? new RegExp('(?<![a-z0-9])(?:' + alts.join('|') + ')s?(?![a-z0-9])') : null;
+    const alt = (ts: Term[]) => ts.map((t) => escapeRe(t.norm)).sort((a, b) => b.length - a.length).join('|');
+    const long = this.terms.filter((t) => t.norm.length >= PLURAL_MIN_LEN);
+    const short = this.terms.filter((t) => t.norm.length < PLURAL_MIN_LEN);
+    const body = [long.length ? `(?:${alt(long)})s?` : '', short.length ? `(?:${alt(short)})` : ''].filter(Boolean).join('|');
+    this.anyRe = body ? new RegExp('(?<![a-z0-9])(?:' + body + ')(?![a-z0-9])') : null;
   }
 
   get size(): number {

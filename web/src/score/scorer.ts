@@ -8,7 +8,7 @@ import familiesJson from '../../../shared/families.json';
 import vocabJson from '../../../shared/vocab.json';
 import type { JobRecord } from '../data/types';
 import { LEVELS, type Level, type Profile } from '../profile/types';
-import { CITY_ALIASES, INDIA_TERMS, lnorm, NON_INDIA_REGIONS, REMOTE_TERMS, UNKNOWN_LOCATIONS } from './geo';
+import { CITY_ALIASES, INDIA_TERMS, lnorm, NON_INDIA_REGIONS, NOT_INDIA_COUNTRIES, REMOTE_TERMS, UNKNOWN_LOCATIONS } from './geo';
 import { companyKey, Matcher, termRe, tnorm } from './text';
 
 export interface Family {
@@ -129,6 +129,8 @@ export interface CompiledProfile {
 const INDIA = new Matcher(INDIA_TERMS, lnorm);
 const REMOTE = new Matcher(REMOTE_TERMS, lnorm);
 const NON_INDIA = new Matcher(NON_INDIA_REGIONS, lnorm);
+const NOT_INDIA = new Matcher(NOT_INDIA_COUNTRIES, lnorm);
+const INDIA_WORD = new Matcher(['india'], lnorm);
 
 function ids(terms: readonly string[], index: Map<string, number>): number[] {
   const out: number[] = [];
@@ -220,7 +222,7 @@ export function prepare(rec: JobRecord): Prepared {
     loc,
     // The ATS remote flag is unreliable, so trust the location text when there is one.
     remote: REMOTE.any(loc) || (rec.r === 1 && !loc),
-    india: INDIA.any(loc) || (!loc && rec.g === 'in'),
+    india: loc ? INDIA.any(loc) && (INDIA_WORD.any(loc) || !NOT_INDIA.any(loc)) : rec.g === 'in',
     nonIndia: NON_INDIA.any(loc),
     first: (rec.l || '').split(/[,·]/)[0].trim() || 'India',
   };
