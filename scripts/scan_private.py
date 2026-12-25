@@ -7,8 +7,12 @@ Patterns come from two places:
 
 Usage:
   scan_private.py --staged   scan staged content (pre-commit hook)
-  scan_private.py --all      scan every tracked file
-Matched values are never printed, only the file, line and pattern number.
+  scan_private.py --all      scan the committed (HEAD) content of every tracked file
+Matched values are never printed, only the file, line and pattern number; a file whose name matches the
+denylist is reported as "(file name withheld)".
+
+Binary files fail the scan unless their extension is in BINARY_ALLOW (images and fonts); those are still
+searched for the denylist literals as latin-1 bytes. UTF-16 text with a BOM is decoded as UTF-16.
 """
 from __future__ import annotations
 
@@ -31,6 +35,8 @@ SECRET_PATTERNS = [
     r"hooks\.slack\.com/services/",
 ]
 SKIP = {"scripts/scan_private.py"}  # holds the regexes themselves
+BINARY_ALLOW = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg", ".woff", ".woff2", ".ttf", ".otf"}
+WITHHELD = "(file name withheld)"
 
 
 def load_patterns() -> List[Tuple[str, "re.Pattern"]]:
@@ -49,42 +55,68 @@ def _git(*args: str) -> bytes:
 
 def files(staged: bool) -> List[str]:
     if staged:
-        out = _git("diff", "--cached", "--name-only", "--diff-filter=ACMR")
+        out = _git("diff", "--cached", "--name-only", "--diff-filter=ACMRT")
     else:
         out = _git("ls-files")
     return [f for f in out.decode().splitlines() if f and f not in SKIP]
 
 
-def content(path: str, staged: bool) -> Optional[str]:
-    try:
-        data = _git("show", ":" + path) if staged else (ROOT / path).read_bytes()
-    except (subprocess.CalledProcessError, OSError):
-        return None
+def raw_content(path: str, staged: bool) -> Optional[bytes]:
+    """Staged: the index version. --all: the HEAD version (the index version for a file not yet in HEAD)."""
+    refs = [":" + path] if staged else ["HEAD:" + path, ":" + path]
+    for ref in refs:
+        try:
+            return _git("show", ref)
+        except subprocess.CalledProcessError:
+            continue
+    return None
+
+
+def decode(data: bytes) -> Optional[str]:
+    """Text of a file, or None if it is binary. UTF-16 needs a BOM; UTF-8 (BOM optional) otherwise."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            return data.decode("utf-16")
+        except UnicodeDecodeError:
+            return None
     if b"\0" in data[:8192]:
-        return None  # binary
-    return data.decode("utf-8", errors="replace")
+        return None
+    return data.decode("utf-8-sig", errors="replace")
 
 
 def scan(staged: bool) -> int:
     pats = load_patterns()
     hits = 0
     for path in files(staged):
-        text = content(path, staged)
+        name_hits = [i for i, (kind, rx) in enumerate(pats, 1) if kind == "denylist" and rx.search(path)]
+        shown = WITHHELD if name_hits else path
+        for i in name_hits:
+            print(f"{WITHHELD}: matched pattern #{i} (denylist)")
+            hits += 1
+        data = raw_content(path, staged)
+        if data is None:
+            continue  # gone, or not a blob (e.g. a submodule)
+        text = decode(data)
         if text is None:
+            if Path(path).suffix.lower() not in BINARY_ALLOW:
+                print(f"{shown}: binary file not allowed (allowed: {' '.join(sorted(BINARY_ALLOW))})")
+                hits += 1
+                continue
+            blob = data.decode("latin-1")
+            for i, (kind, rx) in enumerate(pats, 1):
+                if kind == "denylist" and rx.search(blob):
+                    print(f"{shown}: binary content matched pattern #{i} ({kind})")
+                    hits += 1
             continue
         for n, line in enumerate(text.splitlines(), 1):
             for i, (kind, rx) in enumerate(pats, 1):
                 if rx.search(line):
-                    print(f"{path}:{n}: matched pattern #{i} ({kind})")
+                    print(f"{shown}:{n}: matched pattern #{i} ({kind})")
                     hits += 1
-        for i, (kind, rx) in enumerate(pats, 1):
-            if kind == "denylist" and rx.search(path):
-                print(f"{path}: file name matched pattern #{i} ({kind})")
-                hits += 1
     if hits:
         print(f"scan_private: {hits} hit(s). Remove them before committing.", file=sys.stderr)
         return 1
-    print(f"scan_private: clean ({'staged' if staged else 'all tracked'} files, "
+    print(f"scan_private: clean ({'staged' if staged else 'all tracked (HEAD)'} files, "
           f"{'with' if DENYLIST.exists() else 'without'} local denylist)")
     return 0
 
