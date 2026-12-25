@@ -17,7 +17,7 @@ from __future__ import annotations
 import json
 import queue
 import sqlite3
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
@@ -195,33 +195,51 @@ def board_health(conn: sqlite3.Connection) -> Dict[Tuple[str, str], dict]:
             for r in conn.execute("SELECT ats, token, fail_count, last_ok, last_jobs, last_error FROM board_health")}
 
 
+GETRO_SHRINK_RATIO = 0.5  # more than this share of a board's cached URLs missing = a bad sitemap day
+GETRO_STALE_DAYS = 7      # on bad sitemap days, cached URLs missing for this long are still dropped
+
+
 def sync_getro_jobs(conn: sqlite3.Connection, board: str, new_jobs: List[Dict[str, Any]],
                     live_urls: Optional[Set[str]], today: Optional[str] = None) -> List[Dict[str, Any]]:
     """Cache this run's freshly parsed Getro jobs (dicts with a "url") for `board`, drop cached jobs whose
     URL left the board's sitemap, and return the cached jobs still live that are not among new_jobs.
 
+    A dropped URL also loses its seen_urls row (same transaction), so the reader fetches it again if it
+    comes back; otherwise it would stay "seen relevant" with no cached job and be lost for good.
+
+    Bad sitemap day: when live_urls is empty, or more than GETRO_SHRINK_RATIO of the board's cached URLs
+    are missing from it, nothing is dropped except cached URLs not live for GETRO_STALE_DAYS (so a
+    genuine mass removal still clears eventually). Missing URLs are not returned either way.
+
     live_urls None (the reader did not report its sitemap) keeps the cache untouched and returns [].
     """
     now = _today(today)
-    conn.executemany(
-        """INSERT INTO getro_jobs(url, board, job, last_seen) VALUES (?, ?, ?, ?)
-           ON CONFLICT(url) DO UPDATE SET board = excluded.board, job = excluded.job,
-               last_seen = excluded.last_seen""",
-        [(j["url"], board, json.dumps(j), now) for j in new_jobs if j.get("url")])
-    if live_urls is None:
-        conn.commit()
-        return []
-    fresh = {j.get("url") for j in new_jobs}
-    out: List[Dict[str, Any]] = []
-    gone: List[Tuple[str]] = []
-    for url, job in conn.execute("SELECT url, job FROM getro_jobs WHERE board = ?", (board,)).fetchall():
-        if url not in live_urls:
-            gone.append((url,))
-        elif url not in fresh:
-            out.append(json.loads(job))
-    if gone:
-        conn.executemany("DELETE FROM getro_jobs WHERE url = ?", gone)
-    if out:
-        conn.executemany("UPDATE getro_jobs SET last_seen = ? WHERE url = ?", [(now, j["url"]) for j in out])
-    conn.commit()
+    with conn:  # one transaction: cache upserts, deletions and their seen_urls rows
+        conn.executemany(
+            """INSERT INTO getro_jobs(url, board, job, last_seen) VALUES (?, ?, ?, ?)
+               ON CONFLICT(url) DO UPDATE SET board = excluded.board, job = excluded.job,
+                   last_seen = excluded.last_seen""",
+            [(j["url"], board, json.dumps(j), now) for j in new_jobs if j.get("url")])
+        if live_urls is None:
+            return []
+        fresh = {j.get("url") for j in new_jobs}
+        rows = conn.execute("SELECT url, job, last_seen FROM getro_jobs WHERE board = ?", (board,)).fetchall()
+        out: List[Dict[str, Any]] = []
+        missing: List[Tuple[str, str]] = []
+        for url, job, last_seen in rows:
+            if url not in live_urls:
+                missing.append((url, last_seen))
+            elif url not in fresh:
+                out.append(json.loads(job))
+        bad_day = bool(rows) and (not live_urls or len(missing) > GETRO_SHRINK_RATIO * len(rows))
+        if bad_day:
+            cutoff = (date.fromisoformat(now) - timedelta(days=GETRO_STALE_DAYS)).isoformat()
+            gone = [(url,) for url, last_seen in missing if (last_seen or "") < cutoff]
+        else:
+            gone = [(url,) for url, _ in missing]
+        if gone:
+            conn.executemany("DELETE FROM getro_jobs WHERE url = ?", gone)
+            conn.executemany("DELETE FROM seen_urls WHERE url = ?", gone)
+        if out:
+            conn.executemany("UPDATE getro_jobs SET last_seen = ? WHERE url = ?", [(now, j["url"]) for j in out])
     return out

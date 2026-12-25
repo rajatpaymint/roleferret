@@ -5,6 +5,7 @@ from the author's private portal. Worker threads only call reader functions (HTT
 SQLite write (board health, Getro seen URLs and job cache, first-seen dates) happens on the main thread.
 
 CLI: python -m pipeline.fetch [--limit N] [--ats X] [--getro-cap N] --out state/jobs.jsonl
+(exits 5 after writing its output when the run was an outage)
 """
 from __future__ import annotations
 
@@ -29,7 +30,7 @@ import httpx
 from pipeline import registry_io, state
 from pipeline.models import RawJob
 from pipeline.ratelimit import HostLimiter, LimitedClient
-from pipeline.regions import classify
+from pipeline.regions import INDIA, REMOTE, classify
 from pipeline.relevance import norm
 from pipeline.sources.registry import FETCHERS
 
@@ -38,6 +39,7 @@ MAX_WORKERS = 16
 BUDGET_SECONDS = 6600
 OUTAGE_MIN_ATTEMPTED = 5
 OUTAGE_TRANSPORT_SHARE = 0.8
+OUTAGE_EXIT = 5  # CLI exit code when the run was an outage (output is still written)
 RETRY_AFTER_CAP = 30.0
 RETRY_DELAYS = (5, 15)
 DEAD_RETRY_DAYS = 30
@@ -302,28 +304,50 @@ def _merge_location(existing: str, new: str) -> str:
     return " · ".join(parts)
 
 
-def dedupe(jobs: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], int]:
-    """Collapse the same role at the same company (role key = company_key + normalised title), keeping the
-    first, merging up to 3 locations as "A · B · C" and OR-ing the remote flag. Also drops exact repeat ids. Returns (jobs, merged)."""
-    out: List[Dict[str, Any]] = []
-    by_key: Dict[Tuple[str, str], Dict[str, Any]] = {}
+def dedupe(jobs: List[Dict[str, Any]],
+           groups: Optional[Dict[str, List[str]]] = None) -> Tuple[List[Dict[str, Any]], int]:
+    """Collapse the same role at the same company (role key = company_key + normalised title) into one
+    record: the member with the smallest id (deterministic, so "new today" does not flip between runs),
+    with up to 3 locations merged as "A · B · C" (kept record's first), the remote flag OR-ed, and region
+    "india" if any member is India, else "remote". Also drops exact repeat ids. The output keeps the
+    position of each group's first member. When `groups` is given it is filled with kept id -> all member
+    ids. Returns (jobs, merged)."""
+    order: List[List[Dict[str, Any]]] = []
+    by_key: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
     ids = set()
     merged = 0
     for j in jobs:
         key = (registry_io.company_key(j["company"]), norm(j["title"]))
-        first = by_key.get(key) if key[1] else None
-        if first is None and j["id"] in ids:
+        group = by_key.get(key) if key[1] else None
+        if group is not None:
+            group.append(j)
             merged += 1
             continue
-        if first is not None:
-            first["location"] = _merge_location(first["location"], j["location"])
-            first["remote"] = bool(first["remote"] or j["remote"])
+        if j["id"] in ids:
             merged += 1
             continue
-        if key[1]:
-            by_key[key] = j
         ids.add(j["id"])
-        out.append(j)
+        group = [j]
+        if key[1]:
+            by_key[key] = group
+        order.append(group)
+    out: List[Dict[str, Any]] = []
+    for group in order:
+        if len(group) == 1:
+            out.append(group[0])
+            if groups is not None:
+                groups[group[0]["id"]] = [group[0]["id"]]
+            continue
+        keep = min(group, key=lambda m: m["id"])
+        rec = dict(keep)
+        for m in group:
+            if m is not keep:
+                rec["location"] = _merge_location(rec["location"], m["location"])
+        rec["remote"] = any(bool(m["remote"]) for m in group)
+        rec["region"] = INDIA if any(m.get("region") == INDIA for m in group) else REMOTE
+        out.append(rec)
+        if groups is not None:
+            groups[rec["id"]] = list(dict.fromkeys(m["id"] for m in group))
     return out, merged
 
 
@@ -361,6 +385,7 @@ def run(boards: Sequence[Dict], vc_boards: Sequence[Dict], state_conn, budget_s:
         ctx["getro_cap"] = int(getro_cap)
     ctx["getro_caps"] = _vc_caps(vc_boards, getro_cap)
     ctx["getro_live"] = {}
+    ctx["getro_defer_seen"] = True  # parsed pages are marked seen below, once cached
     ctx["deadline"] = t0 + budget_s
     ctx["clock"] = clock
     own_client = client is None
@@ -430,16 +455,21 @@ def run(boards: Sequence[Dict], vc_boards: Sequence[Dict], state_conn, budget_s:
                     except Exception:
                         summary.setdefault("job_errors", 0)
                         summary["job_errors"] += 1
+                n_board_jobs = len(raw_jobs)
                 if board["ats"] == "getro":
-                    built += state.sync_getro_jobs(state_conn, board["token"], built,
+                    cached = state.sync_getro_jobs(state_conn, board["token"], built,
                                                    ctx["getro_live"].get(board["token"]), today_s)
+                    for j in built:  # converted and now cached: only these pages count as seen relevant
+                        ctx["seen_new"].put((j["url"], 1))
+                    built += cached
+                    n_board_jobs = len(built)  # emitted = new + cached, whatever the region
                     kept = [j for j in built if j["region"]]
                     summary["dropped_region"] += len(built) - len(kept)
                     built = kept
                 agg["jobs"] += len(built)
                 idx = order.get(name, 0)
                 collected.extend((idx, pos, j) for pos, j in enumerate(built))
-                state.record_board(state_conn, board["ats"], board["token"], True, len(raw_jobs), None, today_s)
+                state.record_board(state_conn, board["ats"], board["token"], True, n_board_jobs, None, today_s)
         outage = attempted >= OUTAGE_MIN_ATTEMPTED and transport_failed > OUTAGE_TRANSPORT_SHARE * attempted
         for board, is_transport, msg in failures:
             if is_transport and outage:
@@ -454,10 +484,12 @@ def run(boards: Sequence[Dict], vc_boards: Sequence[Dict], state_conn, budget_s:
             client.close()
 
     collected.sort(key=lambda x: (x[0], x[1]))
-    jobs, merged = dedupe([j for _, _, j in collected])
-    first_seen = state.mark_seen(state_conn, [j["id"] for j in jobs], today_s)
-    for j in jobs:
-        j["first_seen"] = first_seen.get(j["id"], today_s)
+    groups: Dict[str, List[str]] = {}
+    jobs, merged = dedupe([j for _, _, j in collected], groups)
+    first_seen = state.mark_seen(state_conn, [m for j in jobs for m in groups.get(j["id"], [j["id"]])], today_s)
+    for j in jobs:  # earliest first_seen across the merged members
+        j["first_seen"] = min((first_seen.get(m, today_s) for m in groups.get(j["id"], [j["id"]])),
+                              default=today_s)
     by_region: Dict[str, int] = {}
     for j in jobs:
         by_region[j["region"]] = by_region.get(j["region"], 0) + 1
@@ -506,6 +538,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print(f"  {name}: {msg}")
     print(f"boards ok {summary['ok']}, errors {summary['errors']}, skipped {summary['skipped']}; "
           f"jobs {summary['jobs']} {summary['by_region']}; elapsed {summary['elapsed_s']}s -> {args.out}")
+    if summary.get("outage"):
+        print("outage: most boards failed with transport errors; partial output written", file=sys.stderr)
+        return OUTAGE_EXIT
     return 0
 
 

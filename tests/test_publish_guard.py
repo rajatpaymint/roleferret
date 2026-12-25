@@ -57,3 +57,14 @@ def test_cli_exit_code_3(tmp_path):
     assert publish.main(["--in", str(src), "--out-dir", str(out), "--prev-manifest", str(pm)]) == 3
     assert not out.exists()
     assert publish.main(["--in", str(src), "--out-dir", str(out), "--prev-manifest", str(tmp_path / "missing")]) == 0
+
+
+def test_cli_unreadable_prev_manifest_exits_4(tmp_path, monkeypatch):
+    src = tmp_path / "jobs.jsonl"
+    src.write_text("".join(json.dumps(j) + "\n" for j in jobs(3)))
+    out = tmp_path / "data"
+    monkeypatch.setattr(publish.httpx, "get", lambda *a, **k: publish.httpx.Response(503, text="down"))
+    assert publish.main(["--in", str(src), "--out-dir", str(out), "--prev-manifest", "https://x.example/m.json"]) == 4
+    assert not out.exists()
+    monkeypatch.setattr(publish.httpx, "get", lambda *a, **k: publish.httpx.Response(404, text="none"))
+    assert publish.main(["--in", str(src), "--out-dir", str(out), "--prev-manifest", "https://x.example/m.json"]) == 0

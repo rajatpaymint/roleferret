@@ -5,6 +5,8 @@ data/manifest.json: {generated_at, version, vocab_hash, shards: {india|remote: {
 
 Drop guard: when the previous manifest is known and today's total is under half of its total, nothing is
 written and GuardTripped is raised (the CLI exits 3 so the workflow redeploys yesterday's data).
+Only a 404 or a missing local file counts as "no previous manifest" (first run, no guard); any other
+failure to read it makes the CLI exit 4 without writing anything.
 
 CLI: python -m pipeline.publish --in state/jobs.jsonl [--out-dir data] [--prev-manifest URL_or_path]
 """
@@ -26,6 +28,7 @@ from pipeline import features, registry_io
 SHARDS = (("india", "in"), ("remote", "rm"))
 GUARD_RATIO = 0.5
 GUARD_EXIT = 3
+PREV_UNREADABLE_EXIT = 4
 
 
 class GuardTripped(RuntimeError):
@@ -92,20 +95,34 @@ def read_jsonl(path: str) -> List[Dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+class PrevManifestError(RuntimeError):
+    """The previous manifest exists (or may exist) but could not be read; the drop guard cannot run."""
+
+
 def load_prev_manifest(src: Optional[str]) -> Optional[Dict]:
-    """The previous manifest from a URL or a path; None when absent (first run, 404, unreadable)."""
+    """The previous manifest from a URL or a path; None only for a first run (no source, HTTP 404, or a
+    missing local file). Any other failure (network error, other non-200 status, bad JSON, unreadable
+    file) raises PrevManifestError: switching the drop guard off then would defeat it."""
     if not src:
         return None
     try:
         if src.startswith(("http://", "https://")):
             r = httpx.get(src, timeout=30, follow_redirects=True)
-            if r.status_code != 200:
+            if r.status_code == 404:
                 return None
-            return r.json()
-        p = Path(src)
-        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
-    except (httpx.HTTPError, ValueError, OSError):
-        return None
+            if r.status_code != 200:
+                raise PrevManifestError(f"previous manifest {src}: HTTP {r.status_code}")
+            data = r.json()
+        else:
+            p = Path(src)
+            if not p.exists():
+                return None
+            data = json.loads(p.read_text(encoding="utf-8"))
+    except (httpx.HTTPError, ValueError, OSError) as e:
+        raise PrevManifestError(f"previous manifest {src}: {type(e).__name__}: {e}") from e
+    if not isinstance(data, dict):
+        raise PrevManifestError(f"previous manifest {src}: not a JSON object")
+    return data
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
@@ -115,7 +132,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--prev-manifest", default=None, help="URL or path of the previous manifest.json")
     args = ap.parse_args(argv)
 
-    prev = load_prev_manifest(args.prev_manifest)
+    try:
+        prev = load_prev_manifest(args.prev_manifest)
+    except PrevManifestError as e:
+        print(f"{e}; nothing written", file=sys.stderr)
+        return PREV_UNREADABLE_EXIT
     try:
         manifest = publish(read_jsonl(args.inp), args.out_dir, prev)
     except GuardTripped as e:

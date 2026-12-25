@@ -388,6 +388,11 @@ def fetch(token: str, company: str, client: httpx.Client) -> List[RawJob]:
     deadline = ctx.get("deadline")
     clock = ctx.get("clock") or time.monotonic
 
+    # fetch.run sets getro_defer_seen: a parsed job page is then marked seen-relevant by fetch.run only
+    # once its job is converted and cached, so a page lost later (to_job error, ForbiddenHost aborting the
+    # board midway) is fetched again next run. Closed and gone pages are final and recorded here.
+    defer_jobs = bool(ctx.get("getro_defer_seen"))
+
     def record(url: str, relevant: int) -> None:
         if sink is not None:
             sink.put((url, relevant))
@@ -432,10 +437,12 @@ def fetch(token: str, company: str, client: httpx.Client) -> List[RawJob]:
             log.warning("getro: %s: %s", url, e)
             continue
         fetched += 1
-        record(url, 1)
         if job is None:
             closed += 1
+            record(url, 1)
             continue
+        if not defer_jobs:
+            record(url, 1)
         india = is_india(job.location)
         if aff_sink is not None:
             aff_sink.put((host, parse_job_url(url)[0], int(india)))
