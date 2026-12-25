@@ -16,6 +16,7 @@ Run-level state comes from the LimitedClient context (workers never touch SQLite
   getro_cap  default for boards without their own cap (default 400)
   deadline   clock() value after which no more pages are fetched; clock defaults to time.monotonic
   getro_stats  dict filled with per-board counters (urls, relevant, fetched, ...)
+  getro_live   dict filled with board url -> set of job URLs currently in the sitemap
 
 Fetch order within the cap: India-likely first (slug hint, then the org's India share so far),
 then newest lastmod, then highest job id.
@@ -372,6 +373,9 @@ def fetch(token: str, company: str, client: httpx.Client) -> List[RawJob]:
     origin, host = _origin(token)
     check_robots(client, origin, host)
     urls = job_urls(client, origin, host)
+    live = ctx.get("getro_live")
+    if isinstance(live, dict):  # fetch.run re-emits cached jobs whose URL is still in the sitemap
+        live[token] = {u for u, _ in urls}
 
     seen = ctx.get("seen_urls") or {}
     if not isinstance(seen, dict):  # a plain set: every URL in it counts as seen relevant

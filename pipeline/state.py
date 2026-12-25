@@ -5,6 +5,8 @@ Tables:
   org_affinity  per (board_host, org_slug): pages fetched (total) and how many were in India
   job_seen      first/last date each published job id was seen ("new today")
   board_health  per (ats, token): consecutive failures, last success, last job count, last error
+  getro_jobs    Getro job pages already parsed (the reader fetches each page once, so fetch re-emits
+                cached jobs while their URL is still in the board's sitemap)
 
 Readers never touch SQLite: the main thread builds a run context with load_context (same shape the
 Getro reader expects: seen_urls dict, seen_new queue, org_affinity dict, affinity_new queue) and
@@ -12,11 +14,12 @@ writes the queued results back with flush_context after the run.
 """
 from __future__ import annotations
 
+import json
 import queue
 import sqlite3
 from datetime import date
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Tuple
+from typing import Any, Dict, Iterable, List, Optional, Set, Tuple
 
 DEFAULT_PATH = "state/pipeline.db"
 
@@ -47,6 +50,13 @@ CREATE TABLE IF NOT EXISTS board_health (
     last_error TEXT,
     PRIMARY KEY (ats, token)
 );
+CREATE TABLE IF NOT EXISTS getro_jobs (
+    url TEXT PRIMARY KEY,
+    board TEXT NOT NULL,
+    job TEXT NOT NULL,
+    last_seen TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS getro_jobs_board ON getro_jobs(board);
 """
 
 
@@ -183,3 +193,35 @@ def board_health(conn: sqlite3.Connection) -> Dict[Tuple[str, str], dict]:
     """(ats, token) -> {fail_count, last_ok, last_jobs, last_error}."""
     return {(r[0], r[1]): {"fail_count": r[2], "last_ok": r[3], "last_jobs": r[4], "last_error": r[5]}
             for r in conn.execute("SELECT ats, token, fail_count, last_ok, last_jobs, last_error FROM board_health")}
+
+
+def sync_getro_jobs(conn: sqlite3.Connection, board: str, new_jobs: List[Dict[str, Any]],
+                    live_urls: Optional[Set[str]], today: Optional[str] = None) -> List[Dict[str, Any]]:
+    """Cache this run's freshly parsed Getro jobs (dicts with a "url") for `board`, drop cached jobs whose
+    URL left the board's sitemap, and return the cached jobs still live that are not among new_jobs.
+
+    live_urls None (the reader did not report its sitemap) keeps the cache untouched and returns [].
+    """
+    now = _today(today)
+    conn.executemany(
+        """INSERT INTO getro_jobs(url, board, job, last_seen) VALUES (?, ?, ?, ?)
+           ON CONFLICT(url) DO UPDATE SET board = excluded.board, job = excluded.job,
+               last_seen = excluded.last_seen""",
+        [(j["url"], board, json.dumps(j), now) for j in new_jobs if j.get("url")])
+    if live_urls is None:
+        conn.commit()
+        return []
+    fresh = {j.get("url") for j in new_jobs}
+    out: List[Dict[str, Any]] = []
+    gone: List[Tuple[str]] = []
+    for url, job in conn.execute("SELECT url, job FROM getro_jobs WHERE board = ?", (board,)).fetchall():
+        if url not in live_urls:
+            gone.append((url,))
+        elif url not in fresh:
+            out.append(json.loads(job))
+    if gone:
+        conn.executemany("DELETE FROM getro_jobs WHERE url = ?", gone)
+    if out:
+        conn.executemany("UPDATE getro_jobs SET last_seen = ? WHERE url = ?", [(now, j["url"]) for j in out])
+    conn.commit()
+    return out
