@@ -36,7 +36,8 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 from pipeline.models import RawJob
-from pipeline.relevance import INDIA_TERMS, any_hit, title_relevant
+from pipeline import relevance
+from pipeline.relevance import INDIA_TERMS, title_relevant
 from pipeline.sources.util import html_to_text, is_remote
 
 ATS = "getro"
@@ -270,8 +271,7 @@ def parse_lastmod(s: str) -> datetime:
 
 
 def is_india(location: str, india_terms: Iterable[str] = INDIA_TERMS) -> bool:
-    loc = (location or "").lower()
-    return bool(loc) and any_hit(loc, tuple(india_terms))
+    return relevance.is_india(location, tuple(india_terms))
 
 
 # ---------- network ----------

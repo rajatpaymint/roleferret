@@ -18,6 +18,7 @@ VOCAB_PATH = Path(__file__).resolve().parent.parent / "shared" / "vocab.json"
 SNIPPET_LEN = 160
 MAX_SCAN = 20000
 REGION_CODES = {"india": "in", "remote": "rm"}
+PLURAL_MIN_LEN = 4  # shorter terms get no optional plural "s"
 
 
 def load_vocab(path: Optional[Path] = None) -> List[str]:
@@ -40,18 +41,25 @@ def strip_html(s: Optional[str]) -> str:
 @functools.lru_cache(maxsize=4)
 def _matchers(vocab: Tuple[str, ...]) -> Tuple[Tuple[int, str, Pattern], ...]:
     """(term id, lowercase term, word-bounded pattern) per term. Bounds are "not a letter or digit" so
-    terms with punctuation (c++, node.js, p&l) match too; an optional plural s is allowed."""
+    terms with punctuation (c++, node.js, p&l) match too; an optional plural s is allowed, except for terms
+    of PLURAL_MIN_LEN - 1 characters or fewer (so "mis" does not match "miss")."""
     out = []
     for i, term in enumerate(vocab):
-        t = (term or "").strip().lower()
+        t = _fold(term).strip()
         if t:
-            out.append((i, t, re.compile(r"(?<![a-z0-9])" + re.escape(t) + r"s?(?![a-z0-9])")))
+            plural = "s?" if len(t) >= PLURAL_MIN_LEN else ""
+            out.append((i, t, re.compile(r"(?<![a-z0-9])" + re.escape(t) + plural + r"(?![a-z0-9])")))
     return tuple(out)
+
+
+def _fold(s: Optional[str]) -> str:
+    """Lowercase, with the curly apostrophe turned into a straight one ("founder’s" == "founder's")."""
+    return (s or "").replace("\u2019", "'").lower()
 
 
 def term_ids(text: str, vocab: Sequence[str]) -> List[int]:
     """Sorted ids of the vocabulary terms found in text (case-insensitive, word-bounded)."""
-    low = (text or "").lower()
+    low = _fold(text)
     return [i for i, t, rx in _matchers(tuple(vocab)) if t in low and rx.search(low)]
 
 
