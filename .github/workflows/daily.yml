@@ -1,0 +1,236 @@
+name: Daily fetch and deploy
+
+# Fetch every active board, publish data/*.json, build the site and deploy it to GitHub Pages.
+# If the fetch fails, or publish refuses (exit 3: under half of yesterday's jobs; exit 4: yesterday's
+# manifest unreadable), yesterday's data is downloaded from the live site and redeployed unchanged, and an
+# issue is opened. With no live site to fall back on, nothing is deployed (fail safe).
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      FORCE_GUARD:
+        description: "Simulate a tripped drop guard (keep yesterday's data, open an issue)"
+        type: boolean
+        default: false
+      limit:
+        description: "Fetch only a sample of N boards (testing; empty = all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  issues: write
+
+# Shares state/pipeline.db (actions/cache) with weekly discovery: never run both at once.
+concurrency:
+  group: pipeline-state
+  cancel-in-progress: false
+
+env:
+  SITE_URL: ${{ vars.SITE_URL || 'https://rajatpaymint.github.io/roleferret/' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    outputs:
+      data_status: ${{ steps.data.outputs.status }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pipeline dependencies
+        run: pip install "httpx>=0.27" "pyyaml>=6"
+
+      - name: Restore pipeline state
+        uses: actions/cache/restore@v4
+        with:
+          path: state/
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Fetch boards
+        id: fetch
+        env:
+          LIMIT: ${{ inputs.limit }}
+        run: |
+          set +e
+          args=()
+          if [ -n "$LIMIT" ]; then args+=(--limit "$LIMIT"); fi
+          timeout --signal=INT --kill-after=5m 120m python -m pipeline.fetch "${args[@]}" --out state/jobs.jsonl
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "fetch exit code: $rc"
+          exit 0
+
+      - name: Save pipeline state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state/
+          key: state-${{ github.run_id }}
+
+      - name: Publish
+        id: publish
+        env:
+          FETCH_RC: ${{ steps.fetch.outputs.rc }}
+          FORCE_GUARD: ${{ inputs.FORCE_GUARD }}
+        run: |
+          set +e
+          base="${SITE_URL%/}"
+          if [ "$FORCE_GUARD" = "true" ]; then
+            rc=3; reason="FORCE_GUARD simulation (guard path forced by hand)"
+          elif [ "$FETCH_RC" != "0" ] && [ "$FETCH_RC" != "5" ]; then
+            rc=10; reason="fetch failed (exit code ${FETCH_RC:-none}; 124 means the 120-minute timeout)"
+          elif [ ! -s state/jobs.jsonl ]; then
+            rc=10; reason="fetch produced no jobs (exit code $FETCH_RC)"
+          else
+            # Exit 5 (outage) still publishes: the drop guard decides.
+            python -m pipeline.publish --in state/jobs.jsonl --prev-manifest "$base/data/manifest.json"
+            rc=$?
+            case "$rc" in
+              0) reason="" ;;
+              3) reason="drop guard tripped: today's job total is under half of yesterday's" ;;
+              4) reason="yesterday's manifest at $base/data/manifest.json could not be read, so the guard could not run" ;;
+              *) reason="publish failed (exit code $rc)" ;;
+            esac
+          fi
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          echo "reason=$reason" >> "$GITHUB_OUTPUT"
+          echo "publish exit code: $rc ${reason:+($reason)}"
+          exit 0
+
+      - name: Keep yesterday's data
+        id: data
+        env:
+          PUBLISH_RC: ${{ steps.publish.outputs.rc }}
+          REASON: ${{ steps.publish.outputs.reason }}
+          FETCH_RC: ${{ steps.fetch.outputs.rc }}
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ "$PUBLISH_RC" = "0" ]; then
+            echo "status=published" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          base="${SITE_URL%/}"
+          rm -rf prev && mkdir -p prev
+          kept=0
+          if python - "$base" prev <<'PY'
+          import json, sys, urllib.request
+          base, out = sys.argv[1], sys.argv[2]
+          def get(name):
+              with urllib.request.urlopen(f"{base}/data/{name}", timeout=60) as r:
+                  return r.read()
+          raw = get("manifest.json")
+          manifest = json.loads(raw)
+          files = {"manifest.json": raw}
+          for shard in (manifest.get("shards") or {}).values():
+              data = get(shard["file"])
+              json.loads(data)
+              files[shard["file"]] = data
+          for name, data in files.items():
+              open(f"{out}/{name}", "wb").write(data)
+          print("downloaded yesterday's data:", ", ".join(sorted(files)), "-", manifest.get("totals"))
+          PY
+          then
+            rm -rf data && mv prev data && kept=1
+          fi
+          if [ "$kept" = "1" ]; then
+            title="Daily fetch guard tripped"
+            outcome="Yesterday's data was redeployed unchanged."
+            echo "status=kept" >> "$GITHUB_OUTPUT"
+          else
+            title="Daily fetch guard tripped, no previous data to keep"
+            outcome="Yesterday's data could not be downloaded from $base/data/ (no live site yet?), so nothing was deployed and the site, if any, is unchanged."
+            echo "status=failed" >> "$GITHUB_OUTPUT"
+          fi
+          body="$(printf '%s\n\n- Reason: %s\n- Fetch exit code: %s, publish exit code: %s\n- Run: %s\n' \
+            "$outcome" "$REASON" "${FETCH_RC:-none}" "$PUBLISH_RC" "$RUN_URL")"
+          existing="$(gh issue list --state open --search "in:title \"Daily fetch guard tripped\"" --json number --jq '.[0].number' 2>/dev/null)"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$title. $body" || echo "::warning::could not comment on issue #$existing"
+          else
+            gh issue create --title "$title" --body "$body" || echo "::warning::could not open an issue"
+          fi
+          if [ "$kept" != "1" ]; then
+            echo "::error::$title: $REASON"
+            exit 1
+          fi
+          echo "::warning::$title: $REASON. Redeploying yesterday's data."
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Build site
+        working-directory: web
+        run: |
+          mkdir -p public/data
+          rm -f public/data/*.json
+          cp ../data/*.json public/data/
+          npm ci
+          npm run build  # vite.config.ts sets base "./", so the site works under /roleferret/
+          ls -la dist dist/data
+
+      - name: Upload site preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: web/dist
+          retention-days: 14
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+      - name: Summary
+        env:
+          STATUS: ${{ steps.data.outputs.status }}
+          FETCH_RC: ${{ steps.fetch.outputs.rc }}
+          PUBLISH_RC: ${{ steps.publish.outputs.rc }}
+        run: |
+          {
+            echo "### Daily run"
+            echo "- fetch exit code: $FETCH_RC, publish exit code: $PUBLISH_RC, data: $STATUS"
+            echo '```'
+            python -c "import json; m=json.load(open('data/manifest.json')); print(json.dumps({k: m[k] for k in ('generated_at', 'version', 'shards', 'totals')}, indent=1))"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # Pages may be unavailable (a private repo on a free plan, or Pages not enabled yet): the deploy is
+    # allowed to fail without failing the run. The built site is always in the "site" artifact.
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Report
+        env:
+          OUTCOME: ${{ steps.deployment.outcome }}
+          URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          if [ "$OUTCOME" = "success" ]; then
+            echo "Deployed to $URL" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::warning::Pages deploy unavailable (Pages not enabled, or not available for this repo's plan). Download the 'site' artifact to preview."
+            echo "Pages deploy skipped/failed; the built site is in the 'site' artifact." >> "$GITHUB_STEP_SUMMARY"
+          fi
