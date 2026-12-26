@@ -14,3 +14,8 @@ export function monogram(name: string): string {
 export function scoreClass(s: number): string {
   return s >= 80 ? 's-great' : s >= 70 ? 's-good' : s >= 60 ? 's-fair' : 's-low';
 }
+
+/** The URL itself when it is an http(s) link, otherwise null (never render javascript: or data: links). */
+export function safeUrl(u: string | null | undefined): string | null {
+  return typeof u === 'string' && /^https?:\/\//i.test(u.trim()) ? u.trim() : null;
+}

@@ -1,2 +1,4 @@
 # The root .gitignore ignores every data/ directory (pipeline output); the app source folder is not data.
 !/src/data/
+# Same for state/ (the root ignores pipeline state); the app's local-state module lives here.
+!/src/state/

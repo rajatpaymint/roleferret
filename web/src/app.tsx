@@ -4,6 +4,7 @@ import { lazyPage } from './lazy';
 import { useLocation, type Route } from './router';
 
 const Wizard = lazyPage(() => import('./pages/Wizard'));
+const Inbox = lazyPage(() => import('./pages/Inbox'));
 
 function Backdrop() {
   return (
@@ -47,7 +48,7 @@ function Landing() {
 const PAGES: Record<Route, preact.FunctionComponent> = {
   '/': Landing,
   '/setup': Wizard,
-  '/inbox': () => <Placeholder title="Inbox" />,
+  '/inbox': Inbox,
   '/shortlist': () => <Placeholder title="Shortlist" />,
   '/tracker': () => <Placeholder title="Tracker" />,
   '/settings': () => <Placeholder title="Settings" />,
