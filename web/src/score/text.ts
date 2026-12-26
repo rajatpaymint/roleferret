@@ -1,4 +1,4 @@
-/** Text normalisation and term matching shared by the scorer (ported from the portal's scorer.py). */
+/** Text normalisation and term matching shared by the scorer. */
 
 const SPACED_DASH_RE = /\s+[-–—]+\s+|[–—]/g;
 const SEP_RE = /[,/&()|:;_[\]]+/g;
@@ -82,7 +82,7 @@ export class Matcher {
 }
 
 /** Legal-form and filler words dropped from company names, so "Acme Technologies Pvt. Ltd." ==
- * "ACME" == "Acme Inc". Same list as the portal's company_key. */
+ * "ACME" == "Acme Inc". Same list as the pipeline's company_key. */
 const COMPANY_NOISE = new Set(
   ('pvt private ltd limited inc incorporated corp corporation llp llc gmbh plc co company technologies ' +
     'technology labs solutions software india the').split(' '),

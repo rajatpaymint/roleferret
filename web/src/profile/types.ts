@@ -20,7 +20,7 @@ export interface Profile {
   sectors: string[];
   neverTitles: string[];
   neverCompanies: string[];
-  /** Optional portal rule: individual-contributor engineering titles (engineer, developer, sde, scientist
+  /** Optional rule: individual-contributor engineering titles (engineer, developer, sde, scientist
    * without a leadership word) are hidden, except founding ones, which score as ICs. Default off. */
   leadershipOnly?: boolean;
   createdAt: string;

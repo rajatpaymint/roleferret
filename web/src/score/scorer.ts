@@ -1,6 +1,6 @@
 /**
- * Profile-driven job scorer (spec §3.2), a port of the portal's scorer.py `score_job` and
- * `apply_source_rules` to the compact record. Weights: track 30, domain 20, asks 20, seniority 10,
+ * Profile-driven job scorer (spec §3.2), derived from an earlier Python scorer (`score_job` and
+ * `apply_source_rules`), applied to the compact record. Weights: track 30, domain 20, asks 20, seniority 10,
  * location 20, plus a +3 VC-board boost. Returns null for jobs that match no selected family or that
  * the profile excludes.
  */
@@ -41,8 +41,8 @@ export interface ScoreResult {
   reason: string;
 }
 
-/** Tunables. The weights are the portal's; the description shares are a little more generous than
- * the portal's 0.4 cap because the vocabulary is curated (no free-text boilerplate matching). */
+/** Tunables. The weights follow the original Python scorer; the description shares are a little more generous than
+ * its 0.4 cap because the vocabulary is curated (no free-text boilerplate matching). */
 export const WEIGHTS = { track: 30, domain: 20, asks: 20, seniority: 10, location: 20 };
 const DESC_ONLY_TRACK = 0.3; // track factor when only the description (feature ids) matched
 const DESC_ONLY_MIN = 3; // domain-term hits needed for a description-only family match
@@ -55,7 +55,7 @@ const VC_BOARD_BOOST = 3;
 const VC_BOOST_FAMILIES = new Set(['vc_investing', 'founders_office']);
 const TITLE_STRIP = ['office of the cto', 'office of the cfo', 'office of the cpo'].map((p) => termRe(tnorm(p)));
 
-// Individual-contributor rule (profile.leadershipOnly), from the portal's ic_engineering config.
+// Individual-contributor rule (profile.leadershipOnly) (ic_engineering).
 const IC_TITLES = new Matcher(['engineer', 'developer', 'sde', 'scientist']);
 const IC_LEADERSHIP = new Matcher(['head', 'director', 'vp', 'vice president', 'chief', 'principal', 'staff', 'manager']);
 const IC_FOUNDING = new Matcher(['founding']);

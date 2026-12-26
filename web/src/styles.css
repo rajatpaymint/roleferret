@@ -1,4 +1,4 @@
-/* RoleFerret design system, ported from the private portal's look:
+/* RoleFerret design system:
    glass panels, gradient accents, brand cube, ambient backdrop, orb, monogram tiles, conic score gauge.
    Hard rules: cards and buttons never move or tilt on hover (no hover transforms), and nothing inside a
    card uses translateZ / perspective / preserve-3d (that broke click hit-testing in the old UI). The 3D

@@ -1,4 +1,4 @@
-/** Stable hue (0..359) for a company's monogram tile, same hash as the portal. */
+/** Stable hue (0..359) for a company's monogram tile (stable hash). */
 export function hue(name: string): number {
   const s = (name || '').trim().toLowerCase();
   let h = 0;

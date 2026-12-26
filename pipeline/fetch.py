@@ -1,7 +1,7 @@
 """Daily fetch: every active registry board -> normalised, region-filtered, de-duplicated job dicts.
 
 The concurrency core (host interleaving, retries with Retry-After, outage guard, time budget) is ported
-from the author's private portal. Worker threads only call reader functions (HTTP + parsing); every
+from an earlier single-user prototype. Worker threads only call reader functions (HTTP + parsing); every
 SQLite write (board health, Getro seen URLs and job cache, first-seen dates) happens on the main thread.
 
 CLI: python -m pipeline.fetch [--limit N] [--ats X] [--getro-cap N] --out state/jobs.jsonl
