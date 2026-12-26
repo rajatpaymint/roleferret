@@ -48,7 +48,7 @@ def test_careers_url_board_must_validate():
     res = sg.suggest(fields, object(), [], "2026-12-26", scan_fn=none, guess_fn=lambda *a, **k: None,
                      jobs_fn=lambda *a: _jobs("acme.com"))
     assert res["status"] == "found" and res["board"]["token"] == "acmeco"
-    assert res["method"] == "site_scan_validated"
+    assert res["method"] == "suggest_careers_url"
 
 
 def test_existing_and_invalid():

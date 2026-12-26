@@ -7,8 +7,9 @@ body:
     attributes:
       value: |
         A bot checks the company's public website for a job board we can read (Greenhouse, Lever, Ashby,
-        Keka, Zoho Recruit and others), confirms the board belongs to the company, and opens a pull request
-        for the maintainer. It respects robots.txt and never works around bot protection.
+        Keka, Zoho Recruit and others), confirms the board belongs to the company, and comments with the result;
+        a maintainer reviews it before anything is added. It respects robots.txt and never works around bot
+        protection.
   - type: input
     id: name
     attributes:

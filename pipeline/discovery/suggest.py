@@ -7,14 +7,18 @@ The issue body comes from .github/ISSUE_TEMPLATE/suggest-company.yml (sections "
 the company's own website (robots.txt on every hop, no challenge bypass), then the slug guesser on the safe
 ATS list (never workable, teamtailor or smartrecruiters), and a board found any other way is accepted only
 when its jobs pass guess.validate. A careers URL from the form is never crawled: when it points at an ATS
-board, that board is validated the same way. A found board is appended to registry/boards.csv; the
-workflow opens a pull request with it. The comment file explains what was tried.
+board, that board is validated the same way (method suggest_careers_url). Boards in
+registry/skip_boards.csv are refused, and a website whose host resolves to a non-global address is not
+scanned. A found board is appended to registry/boards.csv; once a maintainer labels the issue
+approved-suggestion, the workflow opens a pull request with it. The comment file explains what was tried.
 """
 from __future__ import annotations
 
 import argparse
+import ipaddress
 import json
 import re
+import socket
 import sys
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
@@ -62,11 +66,27 @@ def branch_slug(domain: str) -> str:
     return re.sub(r"[^a-z0-9-]+", "-", domain.lower()).strip("-")[:60] or "company"
 
 
+def host_is_global(host: str) -> bool:
+    """True when every address the host resolves to is a global (public) IP. Unresolvable is False."""
+    try:
+        infos = socket.getaddrinfo(host, 443, proto=socket.IPPROTO_TCP)
+    except (socket.gaierror, UnicodeError, OSError):
+        return False
+    addrs = {i[4][0] for i in infos}
+    try:
+        return bool(addrs) and all(ipaddress.ip_address(a.split("%")[0]).is_global for a in addrs)
+    except ValueError:
+        return False
+
+
 def suggest(fields: Dict[str, str], client: Any, boards: List[Dict], today: str,
             scan_fn: Optional[Callable] = None, guess_fn: Optional[Callable] = None,
-            jobs_fn: Optional[Callable] = None, india_terms: Optional[List[str]] = None) -> Dict[str, Any]:
-    """Result dict: status (found | exists | none | skipped | error | invalid), tried (list of lines), and for
-    found: board (the boards.csv row, already appended to `boards`)."""
+            jobs_fn: Optional[Callable] = None, india_terms: Optional[List[str]] = None,
+            skip: Optional[Dict] = None, host_check: Optional[Callable[[str], bool]] = None) -> Dict[str, Any]:
+    """Result dict: status (found | exists | refused | none | skipped | error | invalid), tried (list of
+    lines), and for found: board (the boards.csv row, already appended to `boards`). skip is
+    registry/skip_boards.csv ({(ats, token.lower()): reason}); host_check(domain) must be True before the
+    website is scanned (main() passes host_is_global)."""
     tried: List[str] = []
     domain = normalise_domain(fields.get("website") or "")
     if not domain:
@@ -76,10 +96,14 @@ def suggest(fields: Dict[str, str], client: Any, boards: List[Dict], today: str,
     if st in ("junk", "nav"):
         name = fallback_name(domain)
     res: Dict[str, Any] = {"domain": domain, "name": name, "tried": tried}
-    known = drun.known_boards(boards)
+    known = drun.known_boards(boards, skip)
     if domain in known["domains"]:
         res["status"] = "exists"
         tried.append("A board for %s is already in the registry." % domain)
+        return res
+    if host_check is not None and not host_check(domain):
+        res["status"] = "invalid"
+        tried.append("%s does not resolve to a public address, so it was not scanned." % domain)
         return res
 
     india_terms = list(india_terms) if india_terms is not None else list(INDIA_TERMS)
@@ -111,7 +135,9 @@ def suggest(fields: Dict[str, str], client: Any, boards: List[Dict], today: str,
     o = drun.process_company(row, client, robots, india_terms, scan_logged, guess_logged, jobs_fn)
 
     careers = (fields.get("careers_url") or "").strip()
-    if o.status != "found" and careers:
+    if o.status == "skipped" and careers:
+        tried.append("Careers URL %s: not checked, because the website asked crawlers to stay away." % careers)
+    elif o.status != "found" and careers:
         det = sitescan._usable(atsdetect.detect(careers))
         if det is None:
             tried.append("Careers URL %s: not a job board we can read." % careers)
@@ -124,6 +150,7 @@ def suggest(fields: Dict[str, str], client: Any, boards: List[Dict], today: str,
             tried.append("Careers URL board %s/%s: %s" % (
                 det[0], det[1], "validated" if o2.status == "found" else "did not validate"))
             if o2.status == "found":
+                o2.method = "suggest_careers_url"
                 o = o2
     res["status"] = o.status
     if o.error:
@@ -131,6 +158,11 @@ def suggest(fields: Dict[str, str], client: Any, boards: List[Dict], today: str,
     if o.status != "found":
         return res
     key = (o.ats, (o.slug or "").lower())
+    if key in known["skip"]:
+        res["status"] = "refused"
+        tried.append("The board %s/%s is on the registry's skip list (%s), so it is not added."
+                     % (o.ats, o.slug, known["skip"][key] or "no reason given"))
+        return res
     if key in known["keys"]:
         res["status"] = "exists"
         tried.append("The board %s/%s is already in the registry." % (o.ats, o.slug))
@@ -147,10 +179,12 @@ def comment(res: Dict[str, Any]) -> str:
     if st == "found":
         b = res["board"]
         lines.append("Found a board that validates: **%s/%s** (%s, %s jobs right now, region %s). "
-                     "A pull request adds it to the registry for the maintainer to review."
+                     "A maintainer will review it before it is added to the registry."
                      % (b["ats"], b["token"], res.get("method"), res.get("jobs_seen", "?"), b["region"]))
     elif st == "exists":
         lines.append("This company is already covered by the registry. Thanks!")
+    elif st == "refused":
+        lines.append("The board we found is one the registry deliberately leaves out, so nothing was added.")
     elif st == "invalid":
         lines.append("We couldn't check this suggestion.")
     elif st == "skipped":
@@ -163,8 +197,11 @@ def comment(res: Dict[str, Any]) -> str:
                      "belongs to it, so nothing was added.")
     if res.get("tried"):
         lines += ["", "What was tried:"] + ["- %s" % t for t in res["tried"]]
-    lines += ["", "_Supported job boards: %s, plus SmartRecruiters, Workable and Teamtailor when the company's "
-              "own site links to them._" % ", ".join(guess_mod.SAFE_ORDER)]
+    lines += ["", "_How the check works: a scan of the company's own website for a link to a job board "
+              "RoleFerret can read (respecting robots.txt), then a guess of the board name on %s, then the "
+              "careers URL from the form when it points at a readable job board. Every board must show it "
+              "belongs to the company, and a maintainer reviews it before it is added._"
+              % ", ".join(guess_mod.SAFE_ORDER)]
     return "\n".join(lines) + "\n"
 
 
@@ -182,7 +219,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     boards = registry_io.load_boards(reg)
     with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
         res = suggest(fields, LimitedClient(client, HostLimiter(default_interval=1.0)), boards,
-                      date.today().isoformat())
+                      date.today().isoformat(), skip=registry_io.load_skip_boards(reg),
+                      host_check=host_is_global)
     if res.get("status") == "found":
         registry_io.save_boards(boards, reg)
         res["branch"] = "suggest/" + branch_slug(res["domain"])

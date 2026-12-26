@@ -1,12 +1,14 @@
 name: Suggest a company
 
 # Runs on issues opened from .github/ISSUE_TEMPLATE/suggest-company.yml. Checks the company with the same
-# rules as weekly discovery; when a board validates, it is added to registry/boards.csv on a branch and a
-# pull request is opened for the maintainer. The issue always gets a comment saying what was tried.
+# rules as weekly discovery and comments with the result; nothing is committed on "opened". When a
+# maintainer adds the label "approved-suggestion", the check runs again and, if a board validates, it is
+# added to registry/boards.csv (registry/VERSION bumped) on a branch and a pull request is opened (or a
+# compare link is left). The issue text is untrusted: it only ever reaches a shell through env vars.
 
 on:
   issues:
-    types: [opened]
+    types: [opened, labeled]
 
 permissions:
   contents: write
@@ -15,13 +17,17 @@ permissions:
 
 jobs:
   check:
-    if: contains(github.event.issue.labels.*.name, 'suggest-company') || startsWith(github.event.issue.title, 'Suggest a company')
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'suggest-company') ||
+       startsWith(github.event.issue.title, 'Suggest a company')) &&
+      (github.event.action == 'opened' ||
+       (github.event.action == 'labeled' && github.event.label.name == 'approved-suggestion'))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -37,11 +43,24 @@ jobs:
             --out "$RUNNER_TEMP/result.json" --comment "$RUNNER_TEMP/comment.md"
 
       - name: Open a pull request
+        if: github.event.action == 'labeled'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
+          SENDER: ${{ github.event.sender.login }}
+          REPO: ${{ github.repository }}
           REPO_URL: ${{ github.server_url }}/${{ github.repository }}
         run: |
+          # Only people with triage access or more can label issues; check anyway that the label came from
+          # a maintainer (write, maintain or admin).
+          perm="$(gh api "repos/$REPO/collaborators/$SENDER/permission" --jq .permission 2>/dev/null || echo none)"
+          case "$perm" in
+            admin|maintain|write) ;;
+            *) echo "::error::approved-suggestion was added by $SENDER (permission: $perm), not a maintainer"
+               printf '\nThe approved-suggestion label must be added by a maintainer; nothing was changed.\n' \
+                 >> "$RUNNER_TEMP/comment.md"
+               exit 0 ;;
+          esac
           status="$(jq -r .status "$RUNNER_TEMP/result.json")"
           if [ "$status" != "found" ]; then
             echo "No board to add (status: $status)."
@@ -53,7 +72,15 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$branch"
-          git add registry/boards.csv
+          v="$(cat registry/VERSION 2>/dev/null || echo 0)"
+          echo $((v + 1)) > registry/VERSION
+          git add registry/boards.csv registry/VERSION
+          # CI has no .private-denylist: only the generic secret patterns run here.
+          if ! python scripts/scan_private.py --staged; then
+            echo "::error::the private-data scan flagged the staged registry change"
+            printf '\nThe automatic safety scan flagged the change, so no branch was pushed.\n' >> "$RUNNER_TEMP/comment.md"
+            exit 1
+          fi
           git commit -m "registry: add $board (suggested in #$ISSUE)"
           git push -u origin "$branch"
           body="$(printf 'Adds the %s board for %s, suggested in #%s.\n\nCloses #%s\n' "$board" "$company" "$ISSUE" "$ISSUE")"
@@ -70,7 +97,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
+          ACTION: ${{ github.event.action }}
         run: |
+          if [ "$ACTION" = "opened" ] && [ -s "$RUNNER_TEMP/comment.md" ]; then
+            printf '\nA maintainer will review this suggestion. Nothing is added to the registry until they approve it.\n' \
+              >> "$RUNNER_TEMP/comment.md"
+          fi
           if [ -s "$RUNNER_TEMP/comment.md" ]; then
             gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
           else
