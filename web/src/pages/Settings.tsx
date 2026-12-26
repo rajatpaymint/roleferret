@@ -2,7 +2,8 @@ import { useState } from 'preact/hooks';
 import { clearDataCache } from '../data/load';
 import { familyLabel } from '../profile/library';
 import { sanitizeProfile, saveProfile, useProfile } from '../profile/storage';
-import { clearJobs, getJobs, initStore, replaceJobs } from '../state/store';
+import { StoreNotice } from '../components/StoreNotice';
+import { clearJobs, getJobs, initStore, replaceJobs, unhide, useJobs } from '../state/store';
 
 const AI_USAGE_KEY = 'rf.aiUsage';
 
@@ -24,7 +25,11 @@ type Note = { ok: boolean; text: string } | null;
 
 export default function Settings() {
   const profile = useProfile();
+  const { jobs, ready } = useJobs();
   const [note, setNote] = useState<Note>(null);
+  const hidden = Object.entries(jobs)
+    .filter(([, s]) => s.status === 'hidden')
+    .sort((a, b) => (b[1].history.at(-1)?.at || '').localeCompare(a[1].history.at(-1)?.at || ''));
 
   const exportAll = async () => {
     await initStore();
@@ -55,11 +60,14 @@ export default function Settings() {
     try {
       const data = JSON.parse(await file.text());
       if (!data || data.app !== 'roleferret') throw new Error('This is not a RoleFerret backup file.');
+      if (data.format !== 1) throw new Error(`This backup uses format ${JSON.stringify(data.format ?? null)}, which this version can't read (it reads format 1).`);
+      // A backup without a (usable) profile keeps the current one.
       const p = sanitizeProfile(data.profile);
       const count = data.jobState && typeof data.jobState === 'object' ? Object.keys(data.jobState).length : 0;
-      if (!confirm(`Replace your profile and saved jobs with this backup (${count} jobs)? This can't be undone.`)) return;
-      saveProfile(p);
+      const what = p ? `your profile and saved jobs` : `your saved jobs (your profile stays as it is)`;
+      if (!confirm(`Replace ${what} with this backup (${count} jobs)? This can't be undone.`)) return;
       const kept = await replaceJobs(data.jobState);
+      if (p) saveProfile(p);
       if (data.aiUsage && typeof data.aiUsage === 'object') {
         try {
           localStorage.setItem(AI_USAGE_KEY, JSON.stringify(data.aiUsage));
@@ -94,6 +102,7 @@ export default function Settings() {
           <p class="sub">Everything here lives only in this browser.</p>
         </div>
       </div>
+      <StoreNotice />
       {note && (
         <div class={'notice ' + (note.ok ? 'ok' : 'err')} role="status">
           {note.text}
@@ -131,6 +140,26 @@ export default function Settings() {
             </label>
             <button type="button" class="danger" onClick={resetAll}>Reset everything</button>
           </div>
+        </div>
+
+        <div class="panel">
+          <h3 class="first">Hidden jobs</h3>
+          {!ready ? (
+            <p class="sub">Loading…</p>
+          ) : !hidden.length ? (
+            <p class="sub">Jobs you hide from your inbox or shortlist show up here.</p>
+          ) : (
+            <ul class="hidden-list">
+              {hidden.map(([id, s]) => (
+                <li key={id} class="row">
+                  <span class="grow">{s.snapshot ? [s.snapshot.t, s.snapshot.c].filter(Boolean).join(' · ') : s.label || `Job ${id}`}</span>
+                  <button type="button" class="ghost" onClick={() => unhide(id)}>
+                    Unhide
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         <div class="panel">

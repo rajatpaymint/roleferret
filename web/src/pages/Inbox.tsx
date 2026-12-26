@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { Filters, NO_FILTERS, type FilterState } from '../components/Filters';
 import { JobCard } from '../components/JobCard';
+import { StoreNotice } from '../components/StoreNotice';
 import { loadManifest, loadRecords, shardsFor, updatedLabel, vocabOutdated, type Loaded } from '../data/load';
 import type { JobRecord } from '../data/types';
 import { familyLabel } from '../profile/library';
@@ -143,6 +144,8 @@ export default function Inbox() {
         </div>
         <a class="btn" href="#/setup">Edit interests</a>
       </div>
+
+      <StoreNotice />
 
       <Filters value={filters} families={profile.families} onChange={changeFilters} />
 

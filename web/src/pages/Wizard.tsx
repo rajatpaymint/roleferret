@@ -185,9 +185,11 @@ export default function Wizard() {
                     id={'terms-' + id}
                     rows={3}
                     value={termText[id]}
+                    placeholder={(DEFAULT_TERMS.get(id) || []).join(', ')}
                     onInput={(e) => setTerms(id, (e.target as HTMLTextAreaElement).value)}
+                    onBlur={() => !splitList(termText[id] || '').length && setTerms(id, (DEFAULT_TERMS.get(id) || []).join(', '))}
                   />
-                  <span class="meta">Comma separated. A job matches this role when its title contains one of these.</span>
+                  <span class="meta">Comma separated. A job matches this role when its title contains one of these. Leave it empty for the defaults.</span>
                 </div>
               ))}
           </>
@@ -248,6 +250,10 @@ export default function Wizard() {
               <label class="check">
                 <input type="checkbox" checked={p.remoteIndia} onChange={(e) => update({ remoteIndia: (e.target as HTMLInputElement).checked })} />
                 Remote (India)
+              </label>
+              <label class="check">
+                <input type="checkbox" checked={!!p.remoteOnly} onChange={(e) => update({ remoteOnly: (e.target as HTMLInputElement).checked })} />
+                Remote only
               </label>
               <label class="check">
                 <input type="checkbox" checked={p.globalRemote} onChange={(e) => update({ globalRemote: (e.target as HTMLInputElement).checked })} />

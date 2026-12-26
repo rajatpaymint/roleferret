@@ -314,3 +314,8 @@ footer.foot a:hover { color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+.hidden-list { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow-y: auto; }
+.hidden-list li { gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+.hidden-list li:first-child { border-top: 0; }
+.hidden-list .grow { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }

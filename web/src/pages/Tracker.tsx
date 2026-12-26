@@ -1,3 +1,4 @@
+import { StoreNotice } from '../components/StoreNotice';
 import { safeUrl } from '../util';
 import { setStatus, STATUSES, updateJob, useJobs, type JobState, type Status } from '../state/store';
 
@@ -51,7 +52,7 @@ function Mini({ id, s }: { id: string; s: JobState }) {
         {due && <b class="err"> · follow-up due</b>}
       </div>
       <select aria-label="Status" value={s.status} onChange={(e) => setStatus(id, (e.target as HTMLSelectElement).value as Status)}>
-        {STATUSES.filter((x) => x !== 'new').map((x) => (
+        {STATUSES.filter((x) => x !== 'new' && x !== 'hidden').map((x) => (
           <option key={x} value={x}>
             {LABEL[x]}
           </option>
@@ -85,6 +86,7 @@ export default function Tracker() {
         </div>
         <a class="btn" href="#/shortlist">Shortlist ({shortlisted})</a>
       </div>
+      <StoreNotice />
       {!ready ? (
         <div class="empty">Loading…</div>
       ) : (
