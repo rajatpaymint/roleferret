@@ -3,18 +3,10 @@ import { clearDataCache } from '../data/load';
 import { familyLabel } from '../profile/library';
 import { sanitizeProfile, saveProfile, useProfile } from '../profile/storage';
 import { StoreNotice } from '../components/StoreNotice';
+import { AiSettings } from '../components/AiSettings';
+import { clearAi } from '../ai/config';
+import { loadUsage, sanitizeUsage, USAGE_KEY as AI_USAGE_KEY } from '../ai/usage';
 import { clearJobs, getJobs, initStore, replaceJobs, unhide, useJobs } from '../state/store';
-
-const AI_USAGE_KEY = 'rf.aiUsage';
-
-function readAiUsage(): unknown {
-  try {
-    const raw = localStorage.getItem(AI_USAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
-}
 
 function localDate(): string {
   const d = new Date();
@@ -40,7 +32,7 @@ export default function Settings() {
       exportedAt: new Date().toISOString(),
       profile,
       jobState: getJobs(),
-      aiUsage: readAiUsage(),
+      aiUsage: loadUsage(),
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -70,7 +62,7 @@ export default function Settings() {
       if (p) saveProfile(p);
       if (data.aiUsage && typeof data.aiUsage === 'object') {
         try {
-          localStorage.setItem(AI_USAGE_KEY, JSON.stringify(data.aiUsage));
+          localStorage.setItem(AI_USAGE_KEY, JSON.stringify(sanitizeUsage(data.aiUsage)));
         } catch {
           /* storage blocked */
         }
@@ -82,7 +74,7 @@ export default function Settings() {
   };
 
   const resetAll = async () => {
-    if (!confirm('Delete your profile, shortlist, tracker and cached jobs from this browser? Export first if you want a copy.')) return;
+    if (!confirm('Delete your profile, shortlist, tracker, cached jobs and AI key and settings from this browser? Export first if you want a copy.')) return;
     saveProfile(null);
     await clearJobs();
     await clearDataCache();
@@ -91,6 +83,7 @@ export default function Settings() {
     } catch {
       /* storage blocked */
     }
+    clearAi();
     setNote({ ok: true, text: 'Everything is cleared from this browser.' });
   };
 
@@ -162,11 +155,8 @@ export default function Settings() {
           )}
         </div>
 
-        <div class="panel">
-          <h3 class="first">AI (bring your own key)</h3>
-          <p class="sub">Coming soon: use your own Anthropic or OpenAI key to set up from a resume and draft tailored applications. Calls go straight from your browser to the provider.</p>
-        </div>
       </div>
+      <AiSettings />
     </section>
   );
 }
