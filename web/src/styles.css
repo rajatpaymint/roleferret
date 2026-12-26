@@ -340,3 +340,33 @@ textarea.profile-doc { min-height: 260px; margin-top: 12px; }
 .chip.drafted { background: color-mix(in srgb, var(--great) 14%, transparent); border-color: transparent; color: var(--great); }
 .ai-note { font-size: 12.5px; margin-top: 8px; color: var(--accent); font-weight: 600; }
 .smart-hint { margin: -10px 0 14px; text-align: right; }
+
+/* role-preferences call to action (header + landing) */
+.pref-cta { font-size: 13.5px; padding: 8px 15px; }
+.pref-cta .short { display: none; }
+.pref-cta.on { outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
+.pulse { animation: prefPulse 2.4s ease-in-out infinite; }
+@keyframes prefPulse {
+  0%, 100% { box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 10px 20px -8px var(--accent), 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+  50% { box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 10px 20px -8px var(--accent), 0 0 0 8px color-mix(in srgb, var(--accent) 0%, transparent), inset 0 1px 0 rgba(255,255,255,.35); }
+}
+.pref-card {
+  margin-top: 20px; padding: 18px 20px; border-radius: 20px; max-width: 640px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), color-mix(in srgb, var(--accent-2) 12%, var(--surface)));
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: var(--sh-1), var(--rim);
+}
+.pref-head { display: flex; gap: 14px; align-items: center; }
+.pref-head b { font-size: 17px; letter-spacing: -.01em; }
+.pref-icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; font-size: 22px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 18px -8px var(--accent), inset 0 1px 0 rgba(255,255,255,.35); }
+.pref-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0 60px; }
+.pref-chips span { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; }
+.pref-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn.xl { font-size: 15px; padding: 11px 20px; border-radius: 13px; }
+.btn.ghostish { background: transparent; }
+@media (max-width: 700px) {
+  .pref-cta .full { display: none; }
+  .pref-cta .short { display: inline; }
+  .pref-chips { margin-left: 0; }
+  .pref-actions .btn { flex: 1 1 100%; justify-content: center; }
+}

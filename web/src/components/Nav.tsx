@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import type { Route } from '../router';
 import { applyTheme, loadTheme, nextTheme, type Theme } from '../theme';
+import { useProfile } from '../profile/storage';
 
 const TABS: [Route, string][] = [
   ['/inbox', 'Inbox'],
@@ -13,6 +14,7 @@ const THEME_ICON: Record<Theme, string> = { system: '◐', dark: '☾', light: '
 
 export function Nav({ route }: { route: Route }) {
   const [theme, setTheme] = useState<Theme>(loadTheme);
+  const profile = useProfile();
   const cycle = () => {
     const t = nextTheme(theme);
     applyTheme(t);
@@ -34,7 +36,15 @@ export function Nav({ route }: { route: Route }) {
           <button class="ghost icon" onClick={cycle} title={`Theme: ${theme} (click to change)`} aria-label={`Theme: ${theme}`}>
             {THEME_ICON[theme]}
           </button>
-          <a class="btn primary" href="#/setup">Set up</a>
+          <a
+            class={'btn primary pref-cta' + (profile ? '' : ' pulse') + (route === '/setup' ? ' on' : '')}
+            href="#/setup"
+            title={profile ? 'Change the roles, levels, cities and sectors you want' : 'Tell RoleFerret what roles you want'}
+          >
+            <span aria-hidden="true">🎯</span>
+            <span class="full">{profile ? 'Edit role preferences' : 'Set role preferences'}</span>
+            <span class="short">{profile ? 'Preferences' : 'Set preferences'}</span>
+          </a>
         </div>
       </div>
     </nav>
