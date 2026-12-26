@@ -1,0 +1,34 @@
+name: Suggest a company
+description: Ask RoleFerret to track a startup's job board.
+title: "Suggest a company: "
+labels: ["suggest-company"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A bot checks the company's public website for a job board we can read (Greenhouse, Lever, Ashby,
+        Keka, Zoho Recruit and others), confirms the board belongs to the company, and opens a pull request
+        for the maintainer. It respects robots.txt and never works around bot protection.
+  - type: input
+    id: name
+    attributes:
+      label: Company name
+      placeholder: Acme Labs
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: The company's own website.
+      placeholder: https://acme.com
+    validations:
+      required: true
+  - type: input
+    id: careers
+    attributes:
+      label: Careers page URL (optional)
+      description: A link to the company's job board, if you know it.
+      placeholder: https://jobs.lever.co/acme
+    validations:
+      required: false

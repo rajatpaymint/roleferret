@@ -1,0 +1,78 @@
+name: Suggest a company
+
+# Runs on issues opened from .github/ISSUE_TEMPLATE/suggest-company.yml. Checks the company with the same
+# rules as weekly discovery; when a board validates, it is added to registry/boards.csv on a branch and a
+# pull request is opened for the maintainer. The issue always gets a comment saying what was tried.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  check:
+    if: contains(github.event.issue.labels.*.name, 'suggest-company') || startsWith(github.event.issue.title, 'Suggest a company')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pipeline dependencies
+        run: pip install "httpx>=0.27" "pyyaml>=6"
+
+      - name: Check the company
+        env:
+          BODY: ${{ github.event.issue.body }} # untrusted: only ever read from the environment
+        run: |
+          printf '%s' "$BODY" > "$RUNNER_TEMP/body.md"
+          python -m pipeline.discovery.suggest --body-file "$RUNNER_TEMP/body.md" \
+            --out "$RUNNER_TEMP/result.json" --comment "$RUNNER_TEMP/comment.md"
+
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          status="$(jq -r .status "$RUNNER_TEMP/result.json")"
+          if [ "$status" != "found" ]; then
+            echo "No board to add (status: $status)."
+            exit 0
+          fi
+          branch="$(jq -r .branch "$RUNNER_TEMP/result.json")-$ISSUE"
+          board="$(jq -r '.board.ats + "/" + .board.token' "$RUNNER_TEMP/result.json")"
+          company="$(jq -r '.name' "$RUNNER_TEMP/result.json")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add registry/boards.csv
+          git commit -m "registry: add $board (suggested in #$ISSUE)"
+          git push -u origin "$branch"
+          body="$(printf 'Adds the %s board for %s, suggested in #%s.\n\nCloses #%s\n' "$board" "$company" "$ISSUE" "$ISSUE")"
+          if pr="$(gh pr create --base main --head "$branch" --title "Add $company ($board)" --body "$body")"; then
+            printf '\nPull request: %s\n' "$pr" >> "$RUNNER_TEMP/comment.md"
+          else
+            # Actions may not be allowed to open pull requests in this repo: leave a link instead.
+            printf '\nThe change is on branch `%s`; the maintainer can open a pull request: %s/compare/main...%s\n' \
+              "$branch" "$REPO_URL" "$branch" >> "$RUNNER_TEMP/comment.md"
+          fi
+
+      - name: Comment on the issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          if [ -s "$RUNNER_TEMP/comment.md" ]; then
+            gh issue comment "$ISSUE" --body-file "$RUNNER_TEMP/comment.md"
+          else
+            gh issue comment "$ISSUE" --body "The automatic check failed before it could finish; the maintainer will take a look."
+          fi
