@@ -46,7 +46,8 @@ export default function Settings() {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    setNote({ ok: true, text: `Exported ${Object.keys(backup.jobState).length} saved jobs and your profile.` });
+    const n = Object.keys(backup.jobState).length;
+    setNote({ ok: true, text: `Exported ${n} saved ${n === 1 ? 'job' : 'jobs'} and your profile.` });
   };
 
   const importFile = async (file: File | undefined) => {
@@ -66,7 +67,7 @@ export default function Settings() {
           /* storage blocked */
         }
       }
-      setNote({ ok: true, text: `Imported ${kept} saved jobs${p ? ' and your profile' : ''}.` });
+      setNote({ ok: true, text: `Imported ${kept} saved ${kept === 1 ? 'job' : 'jobs'}${p ? ' and your profile' : ''}.` });
     } catch (e) {
       setNote({ ok: false, text: `Import failed: ${e instanceof Error ? e.message : String(e)}` });
     }
