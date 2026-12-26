@@ -1,6 +1,8 @@
-import type { ComponentChildren } from 'preact';
+import { Footer } from './components/Footer';
 import { Nav } from './components/Nav';
 import { lazyPage } from './lazy';
+import About from './pages/About';
+import Landing from './pages/Landing';
 import { useLocation, type Route } from './router';
 
 const Wizard = lazyPage(() => import('./pages/Wizard'));
@@ -17,37 +19,6 @@ function Backdrop() {
   );
 }
 
-function Placeholder({ title, children }: { title: string; children?: ComponentChildren }) {
-  return (
-    <section>
-      <h2>{title}</h2>
-      <div class="panel" style={{ marginTop: '18px' }}>
-        {children || <p class="sub">Coming soon.</p>}
-      </div>
-    </section>
-  );
-}
-
-function Landing() {
-  return (
-    <section>
-      <div class="hero">
-        <div class="txt">
-          <h1>
-            Every startup job in India, plus global remote, <span class="grad">ranked for you.</span>
-          </h1>
-          <p class="sub">Free and open source. No account; your settings stay in your browser.</p>
-          <div class="hero-stats">
-            <a class="btn primary" href="#/setup">Start</a>
-            <a class="btn" href="#/about">How it works</a>
-          </div>
-        </div>
-        <div class="orb lg" aria-hidden="true"><div class="ring" /></div>
-      </div>
-    </section>
-  );
-}
-
 const PAGES: Record<Route, preact.FunctionComponent> = {
   '/': Landing,
   '/setup': Wizard,
@@ -55,7 +26,7 @@ const PAGES: Record<Route, preact.FunctionComponent> = {
   '/shortlist': Shortlist,
   '/tracker': Tracker,
   '/settings': Settings,
-  '/about': () => <Placeholder title="About" />,
+  '/about': About,
 };
 
 export function App() {
@@ -68,6 +39,7 @@ export function App() {
       <main>
         <Page />
       </main>
+      <Footer />
     </>
   );
 }

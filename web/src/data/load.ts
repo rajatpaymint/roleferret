@@ -4,10 +4,12 @@
  */
 import { clear, createStore, del, get, set, type UseStore } from 'idb-keyval';
 import type { Profile } from '../profile/types';
+import { DATA_BASE as BASE, loadManifest } from './manifest';
 import type { JobRecord, Manifest } from './types';
 
+export { loadManifest, updatedLabel } from './manifest';
+
 type Shard = 'india' | 'remote';
-const BASE = 'data/';
 
 let idb: UseStore | null = null;
 function cacheStore(): UseStore | null {
@@ -16,21 +18,6 @@ function cacheStore(): UseStore | null {
   } catch {
     return null; // IndexedDB unavailable (private mode in some browsers)
   }
-}
-
-let manifestP: Promise<Manifest> | null = null;
-
-export function loadManifest(): Promise<Manifest> {
-  manifestP ??= fetch(BASE + 'manifest.json', { cache: 'no-cache' })
-    .then((r) => {
-      if (!r.ok) throw new Error(`manifest: HTTP ${r.status}`);
-      return r.json() as Promise<Manifest>;
-    })
-    .catch((e) => {
-      manifestP = null; // allow a retry
-      throw e;
-    });
-  return manifestP;
 }
 
 /** Shards for a profile: India unless the visitor only wants global remote; remote when any remote toggle is on. */
@@ -109,19 +96,6 @@ export async function loadRecords(shards: Shard[]): Promise<Loaded> {
     combined.set(key, records);
   }
   return { manifest, records, today: manifest.generated_at.slice(0, 10) };
-}
-
-/** "Updated 8:02 AM today" / "Updated 8:02 AM, 24 Dec" in the visitor's time zone. */
-export function updatedLabel(iso: string): string {
-  const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  const time = d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-  const now = new Date();
-  const yest = new Date(now);
-  yest.setDate(now.getDate() - 1);
-  if (d.toDateString() === now.toDateString()) return `Updated ${time} today`;
-  if (d.toDateString() === yest.toDateString()) return `Updated ${time} yesterday`;
-  return `Updated ${time}, ${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
 }
 
 /** Drop every cached shard (Settings → Reset). */
