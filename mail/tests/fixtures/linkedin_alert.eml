@@ -1,0 +1,59 @@
+From: LinkedIn Job Alerts <jobalerts-noreply@linkedin.com>
+To: reader@example.com
+Subject: product manager: Acme Robotics and more
+Date: Mon, 21 Dec 2026 08:15:00 +0530
+Message-ID: <synthetic-3144013478163378078@example.org>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============4846527605891780827=="
+
+--===============4846527605891780827==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Open in a browser to see your jobs.
+
+--===============4846527605891780827==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><head><style>p{margin:0}</style></head><body><table>
+<tr><td><a href=3D"https://www.linkedin.com/comm/feed/">LinkedIn</a></td></tr>
+<tr><td><p>Your job alert for product manager in India</p></td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000001/?tracki=
+ngId=3DSYNTHETIC&refId=3Dabc"><img src=3D"https://static.example.org/logo.png=
+" alt=3D""></a></td>
+<td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000001/?trackingId=
+=3DSYNTHETIC&refId=3Dabc" style=3D"color:#0a66c2"><p style=3D"font-weight:600=
+">Senior Product Manager</p></a>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/1000000001/?trackingId=3DS=
+YNTHETIC&refId=3Dabc"><p>Acme Robotics =C2=B7 Bengaluru, Karnataka, India (Hy=
+brid)</p></a></td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000002/?tracki=
+ngId=3DSYNTHETIC&refId=3Dabc"><img src=3D"https://static.example.org/logo.png=
+" alt=3D""></a></td>
+<td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000002/?trackingId=
+=3DSYNTHETIC&refId=3Dabc" style=3D"color:#0a66c2"><p style=3D"font-weight:600=
+">Product Manager, Payments</p></a>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/1000000002/?trackingId=3DS=
+YNTHETIC&refId=3Dabc"><p>Globex Fintech =C2=B7 India (Remote)</p></a></td></t=
+r>
+<tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000003/?tracki=
+ngId=3DSYNTHETIC&refId=3Dabc"><img src=3D"https://static.example.org/logo.png=
+" alt=3D""></a></td>
+<td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000003/?trackingId=
+=3DSYNTHETIC&refId=3Dabc" style=3D"color:#0a66c2"><p style=3D"font-weight:600=
+">Product Lead</p></a>
+<a href=3D"https://www.linkedin.com/comm/jobs/view/1000000003/?trackingId=3DS=
+YNTHETIC&refId=3Dabc"><p>Initech Labs =C2=B7 London, England, United Kingdom =
+(On-site)</p></a></td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/jobs/view/1000000004/">This =
+job is no longer accepting applications</a></td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/jobs/search/?keywords=3Dprod=
+uct">See all jobs</a></td></tr>
+<tr><td><a href=3D"https://www.linkedin.com/comm/psettings/email-unsubscribe"=
+>Unsubscribe</a></td></tr>
+</table></body></html>
+
+--===============4846527605891780827==--

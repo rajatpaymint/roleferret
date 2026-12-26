@@ -25,6 +25,13 @@ jobs:
       - name: Tests
         run: python -m pytest -q
 
+      - name: Install the mail helper
+        run: pip install ./mail
+
+      - name: Mail helper tests
+        # IMAP is mocked; no network or keychain access.
+        run: python -m pytest -q mail/tests
+
       - name: Personal-data and secret scan
         # CI has no .private-denylist, so only the built-in generic secret patterns run here.
         run: python scripts/scan_private.py --all
