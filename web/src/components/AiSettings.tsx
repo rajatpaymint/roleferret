@@ -152,29 +152,31 @@ function AiKeyPanel() {
           </select>
         </label>
 
-        <form
-          class="field"
-          onSubmit={(e) => {
-            e.preventDefault();
-            saveKey();
-          }}
-        >
+        {/* Not a <form>: a submitted form with a password field makes password managers offer to save the key. */}
+        <div class="field">
           <span>API key {hasKey && !mock && <span class="meta">· saved ({keyHint()})</span>}</span>
           <div class="row">
             <input
               type="password"
-              autocomplete="off"
+              autocomplete="new-password"
               spellcheck={false}
+              data-1p-ignore
+              data-lpignore="true"
+              onKeyDown={(e) => {
+                if (e.key !== 'Enter') return;
+                e.preventDefault();
+                if (keyInput.trim()) saveKey();
+              }}
               placeholder={hasKey && !mock ? 'Replace the saved key' : settings.provider === 'anthropic' ? 'sk-ant-…' : 'sk-…'}
               aria-label="API key"
               value={keyInput}
               onInput={(e) => setKeyInput(str(e))}
             />
-            <button type="submit" disabled={!keyInput.trim()}>
+            <button type="button" disabled={!keyInput.trim()} onClick={saveKey}>
               Save key
             </button>
           </div>
-        </form>
+        </div>
       </div>
 
       <label class="check gap-top">

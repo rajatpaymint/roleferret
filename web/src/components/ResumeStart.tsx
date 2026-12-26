@@ -1,7 +1,7 @@
 /** Wizard step 1: "Start from my resume". Reads the file locally, shows what will be sent and the cost
  * estimate, then asks the AI for a profile that pre-fills the wizard. */
 import { useState } from 'preact/hooks';
-import { modelsFor, NO_KEY_HINT, setProfileDoc, useAi } from '../ai/config';
+import { getProfileDoc, modelsFor, NO_KEY_HINT, setProfileDoc, useAi } from '../ai/config';
 import { costOf, formatCost } from '../ai/usage';
 import type { ResumeProfile } from '../ai/resume';
 
@@ -35,7 +35,15 @@ export function ResumeStart({ onProfile }: { onProfile: (p: ResumeProfile) => vo
     try {
       const { profileFromResume } = await import('../ai/resume');
       const p = await profileFromResume(text);
-      if (p.profileDoc) setProfileDoc(p.profileDoc);
+      // Don't silently replace a profile document the visitor already has (and may have edited).
+      const existing = getProfileDoc().trim();
+      const keepDoc =
+        !!p.profileDoc &&
+        !!existing &&
+        existing !== p.profileDoc.trim() &&
+        !confirm('Replace your saved profile document with the one read from this resume? Your current one will be lost.');
+      const savedDoc = !!p.profileDoc && !keepDoc;
+      if (savedDoc) setProfileDoc(p.profileDoc);
       onProfile(p);
       const bits = [
         p.families.length && `${p.families.length} role${p.families.length === 1 ? '' : 's'}`,
@@ -45,7 +53,7 @@ export function ResumeStart({ onProfile }: { onProfile: (p: ResumeProfile) => vo
       ].filter(Boolean);
       setSt({
         s: 'done',
-        text: `Pre-filled ${bits.join(', ') || 'nothing from the steps'}${p.profileDoc ? ' and saved your profile document (edit it in Settings)' : ''}. Check each step before you finish.`,
+        text: `Pre-filled ${bits.join(', ') || 'nothing from the steps'}${savedDoc ? ' and saved your profile document (edit it in Settings)' : keepDoc ? ' (your profile document was kept as it was)' : ''}. Check each step before you finish.`,
       });
     } catch (e) {
       const { errorText } = await import('../ai/providers');

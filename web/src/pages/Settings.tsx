@@ -5,7 +5,8 @@ import { sanitizeProfile, saveProfile, useProfile } from '../profile/storage';
 import { StoreNotice } from '../components/StoreNotice';
 import { AiSettings } from '../components/AiSettings';
 import { clearAi, getProfileDoc, PROFILE_DOC_MAX, setProfileDoc } from '../ai/config';
-import { loadUsage, sanitizeUsage, USAGE_KEY as AI_USAGE_KEY } from '../ai/usage';
+import { loadUsage, mergeUsage, USAGE_KEY as AI_USAGE_KEY } from '../ai/usage';
+import { clearSmart } from '../state/smart';
 import { clearJobs, getJobs, initStore, replaceJobs, unhide, useJobs } from '../state/store';
 
 function localDate(): string {
@@ -25,7 +26,7 @@ export default function Settings() {
 
   const exportAll = async () => {
     await initStore();
-    // Never includes an AI key.
+    // Never includes an AI key. Smart-check notes are left out (they're redone from the profile document).
     const backup = {
       app: 'roleferret',
       format: 1,
@@ -62,13 +63,8 @@ export default function Settings() {
       const kept = await replaceJobs(data.jobState);
       if (p) saveProfile(p);
       if (typeof data.profileDoc === 'string' && data.profileDoc.trim()) setProfileDoc(data.profileDoc.slice(0, PROFILE_DOC_MAX));
-      if (data.aiUsage && typeof data.aiUsage === 'object') {
-        try {
-          localStorage.setItem(AI_USAGE_KEY, JSON.stringify(sanitizeUsage(data.aiUsage)));
-        } catch {
-          /* storage blocked */
-        }
-      }
+      // Never lowers this month's usage (that would loosen the cap).
+      if (data.aiUsage && typeof data.aiUsage === 'object') mergeUsage(data.aiUsage);
       setNote({ ok: true, text: `Imported ${kept} saved ${kept === 1 ? 'job' : 'jobs'}${p ? ' and your profile' : ''}.` });
     } catch (e) {
       setNote({ ok: false, text: `Import failed: ${e instanceof Error ? e.message : String(e)}` });
@@ -79,6 +75,7 @@ export default function Settings() {
     if (!confirm('Delete your profile, shortlist, tracker, cached jobs and AI key and settings from this browser? Export first if you want a copy.')) return;
     saveProfile(null);
     await clearJobs();
+    await clearSmart();
     await clearDataCache();
     try {
       localStorage.removeItem(AI_USAGE_KEY);

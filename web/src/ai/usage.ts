@@ -82,6 +82,26 @@ export function recordUsage(model: string, inTokens: number, outTokens: number):
   notifyAi();
 }
 
+/** Import a backup's usage without lowering this month's tally: each figure is the larger of the two. A
+ * backup from another month leaves the tally as it is. */
+export function mergeUsage(imported: unknown): void {
+  const cur = loadUsage();
+  const imp = sanitizeUsage(imported);
+  const next: Usage = {
+    month: cur.month,
+    inTokens: Math.max(cur.inTokens, imp.inTokens),
+    outTokens: Math.max(cur.outTokens, imp.outTokens),
+    cost: Math.max(cur.cost, imp.cost),
+    calls: Math.max(cur.calls, imp.calls),
+  };
+  try {
+    localStorage.setItem(USAGE_KEY, JSON.stringify(next));
+  } catch {
+    /* storage blocked */
+  }
+  notifyAi();
+}
+
 export function resetUsage(): void {
   try {
     localStorage.removeItem(USAGE_KEY);

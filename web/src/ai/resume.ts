@@ -112,6 +112,7 @@ export async function profileFromResume(text: string): Promise<ResumeProfile> {
     messages: [{ role: 'user', content: `Resume text:\n\n${text.slice(0, RESUME_MAX_CHARS)}` }],
     model: 'check',
     maxTokens: 6000,
+    effort: 'low',
   });
   let parsed: unknown;
   try {

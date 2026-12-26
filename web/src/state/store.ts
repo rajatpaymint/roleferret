@@ -10,6 +10,7 @@ import { createStore, del, get, set, update, type UseStore } from 'idb-keyval';
 import { useEffect, useState } from 'preact/hooks';
 import { sanitizeDraft, sanitizeSmart, type Draft, type Smart } from '../ai/types';
 import type { JobRecord } from '../data/types';
+import { migrateSmart } from './smart';
 
 export const STATUSES = ['new', 'shortlisted', 'applied', 'interviewing', 'offer', 'rejected', 'hidden'] as const;
 export type Status = (typeof STATUSES)[number];
@@ -32,8 +33,7 @@ export interface JobState {
   label?: string;
   /** AI-drafted resume and cover letter (after the truth check) */
   draft?: Draft;
-  /** AI smart-check note and score adjustment */
-  smart?: Smart;
+  // Smart-check results live in state/smart.ts, not here.
 }
 
 export type JobMap = Record<string, JobState>;
@@ -154,8 +154,10 @@ export function initStore(): Promise<void> {
       for (let attempt = 0; attempt < 2 && !loaded; attempt++) {
         if (attempt) await wait(400); // retry once
         try {
-          jobs = sanitizeJobs(await get(KEY, s));
+          const raw = await get(KEY, s);
+          jobs = sanitizeJobs(raw);
           loaded = true;
+          await moveLegacySmart(raw);
         } catch {
           /* retry, then give up */
         }
@@ -218,7 +220,7 @@ export function setStatus(id: string, status: Status, ctx: StatusContext = {}): 
     if (!prev || !TRACKED.includes(prev.status)) delete next.snapshot;
   }
   const copy = { ...jobs };
-  if (status === 'new' && !next.notes && !next.followUp && !next.draft && !next.smart) delete copy[id];
+  if (status === 'new' && !next.notes && !next.followUp && !next.draft) delete copy[id];
   else copy[id] = next;
   jobs = copy;
   persistJob(id);
@@ -261,14 +263,29 @@ export function setDraft(id: string, draft: Draft): void {
   emit();
 }
 
-/** Save smart-check results; jobs not saved yet are kept as "new" entries. */
-export function setSmart(entries: [string, Smart][]): void {
-  if (!entries.length) return;
-  const copy = { ...jobs };
-  for (const [id, smart] of entries) copy[id] = { ...(copy[id] || { status: 'new', history: [] }), smart };
-  jobs = copy;
-  persistJob(...entries.map(([id]) => id));
-  emit();
+/** True for an entry that carries nothing worth keeping in job state (an old smart-check-only entry). */
+const isEmptyNew = (st: JobState) => st.status === 'new' && !st.notes && !st.followUp && !st.draft;
+
+/**
+ * Older versions kept smart-check results in job state, adding "new" entries just to hold them. Move those
+ * results to the smart store, then drop the field and the smart-only entries from the saved map. Failures
+ * leave the old data in place (sanitizeJobs already ignores it in memory).
+ */
+async function moveLegacySmart(raw: unknown): Promise<void> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
+  const legacy: [string, Smart][] = [];
+  for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
+    const smart = v && typeof v === 'object' ? sanitizeSmart((v as { smart?: unknown }).smart) : null;
+    if (smart && !BAD_KEYS.has(id)) legacy.push([id, smart]);
+  }
+  if (!legacy.length) return;
+  try {
+    await migrateSmart(legacy);
+    // sanitizeJobs drops the field and the entries that only held it.
+    queue((st) => update<JobMap>(KEY, (cur) => sanitizeJobs(cur), st));
+  } catch {
+    /* try again next load */
+  }
 }
 
 // ---- validation (stored state and imported backups) ----
@@ -325,8 +342,6 @@ function cleanState(v: unknown, id: string): JobState | null {
   if (snap) out.snapshot = snap;
   const draft = sanitizeDraft(o.draft);
   if (draft) out.draft = draft;
-  const smart = sanitizeSmart(o.smart);
-  if (smart) out.smart = smart;
   return out;
 }
 
@@ -337,7 +352,7 @@ export function sanitizeJobs(raw: unknown): JobMap {
   for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
     if (!id || BAD_KEYS.has(id)) continue;
     const s = cleanState(v, id);
-    if (s) clean[id] = s;
+    if (s && !isEmptyNew(s)) clean[id] = s;
   }
   return clean;
 }

@@ -77,6 +77,7 @@ export async function smartCheck(
       messages: [{ role: 'user', content: user(batch.map((j) => j.rec), profileDoc) }],
       model: 'check',
       maxTokens: 4000,
+      effort: 'low',
     });
     const parsed = parseSmartReply(r.text, batch.length);
     const results: [string, Smart][] = [...parsed].map(([i, s]) => [batch[i].id, s]);

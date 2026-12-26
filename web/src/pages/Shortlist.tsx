@@ -6,6 +6,7 @@ import { JobCard } from '../components/JobCard';
 import { StoreNotice } from '../components/StoreNotice';
 import type { JobRecord } from '../data/types';
 import { familyLabel } from '../profile/library';
+import { useSmart } from '../state/smart';
 import { restoreJob, setStatus, useJobs, type JobState } from '../state/store';
 
 let Modal: FunctionComponent<DraftModalProps> | null = null;
@@ -23,6 +24,7 @@ function placeholder(id: string, s: JobState): JobRecord {
 
 export default function Shortlist() {
   const { jobs, ready } = useJobs();
+  const smartById = useSmart();
   const [undo, setUndo] = useState<Undo | null>(null);
   const { hasKey, hasProfileDoc } = useAi();
   const [drafting, setDrafting] = useState<string | null>(null);
@@ -108,7 +110,7 @@ export default function Shortlist() {
           score={s.score}
           familyLabel={s.family ? familyLabel(s.family) : undefined}
           reason={s.reason}
-          aiNote={s.smart?.note}
+          aiNote={smartById[id]?.note}
           chips={
             <>
               {!s.snapshot && <span class="chip">No longer listed</span>}

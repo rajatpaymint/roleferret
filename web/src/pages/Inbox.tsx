@@ -9,7 +9,8 @@ import { familyLabel } from '../profile/library';
 import { saveProfile, useProfile } from '../profile/storage';
 import { scoreInWorker, warmScorer } from '../score/client';
 import type { ScoreResult } from '../score/scorer';
-import { restoreJob, setSmart, setStatus, useJobs, type JobState, type Status } from '../state/store';
+import { pruneSmart, setSmart, useSmart } from '../state/smart';
+import { restoreJob, setStatus, useJobs, type JobState, type Status } from '../state/store';
 
 const PAGE = 50;
 const MANIFEST_MAX_AGE = 60 * 60 * 1000;
@@ -35,6 +36,7 @@ interface Undo {
 export default function Inbox() {
   const profile = useProfile();
   const { jobs, ready } = useJobs();
+  const smartById = useSmart();
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState('');
   const [scoreError, setScoreError] = useState('');
@@ -95,18 +97,23 @@ export default function Inbox() {
     return m;
   }, [data]);
 
+  // Smart-check results for jobs that have left today's data are dropped.
+  useEffect(() => {
+    if (data && byId.size) pruneSmart(new Set(byId.keys()));
+  }, [byId]);
+
   /** Results with smart-check adjustments applied (clamped), re-sorted when any score changed. */
   const adjusted = useMemo(() => {
     if (!results) return null;
     let changed = false;
     const out = results.map((s) => {
-      const a = jobs[s.i]?.smart?.adjust;
+      const a = smartById[s.i]?.adjust;
       if (!a) return s;
       changed = true;
       return { ...s, score: clamp(s.score + a) };
     });
     return changed ? out.sort((a, b) => b.score - a.score) : out;
-  }, [results, jobs]);
+  }, [results, smartById]);
 
   const visible = useMemo(() => {
     if (!adjusted || !data) return [];
@@ -331,7 +338,7 @@ export default function Inbox() {
               score={s.score}
               familyLabel={familyLabel(s.family)}
               reason={s.reason}
-              aiNote={jobs[s.i]?.smart?.note}
+              aiNote={smartById[s.i]?.note}
               isNew={rec.d === data!.today}
             >
               <button type="button" class="primary" onClick={() => act(s, rec, 'shortlisted', 'Shortlisted')}>

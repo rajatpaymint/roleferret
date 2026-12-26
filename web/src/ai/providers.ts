@@ -21,6 +21,9 @@ export interface CompleteRequest {
   /** 'draft' or 'check' picks the configured model; any other string is a model id */
   model: 'draft' | 'check' | string;
   maxTokens: number;
+  /** Opt in to low reasoning effort (OpenAI `reasoning_effort`, Anthropic `output_config.effort`) where the
+   * model supports it. If the provider rejects the parameter, the call is retried once without it. */
+  effort?: 'low';
 }
 
 export interface CompleteResult {
@@ -75,21 +78,51 @@ async function errorFor(res: Response, provider: Provider, key: string): Promise
   return new AiError('provider', `${who} returned an error (HTTP ${res.status}).${detail ? ' ' + detail : ''}`);
 }
 
-function body(provider: Provider, req: CompleteRequest, model: string): unknown {
-  if (provider === 'anthropic') return { model, max_tokens: req.maxTokens, system: req.system, messages: req.messages };
+/** Whether to send a low reasoning-effort setting to this model: OpenAI reasoning models, and Claude models
+ * other than the older families that lack it. A 400 about the parameter falls back to a call without it. */
+export function supportsEffort(provider: Provider, model: string): boolean {
+  const m = model.toLowerCase();
+  if (provider === 'openai') return /^(gpt-5|o\d)/.test(m);
+  return m.startsWith('claude-') && !/^claude-(instant|2|3)|^claude-((sonnet|haiku)-4(-[0-5])?|opus-4(-[01])?)(-\d{8})?$/.test(m);
+}
+
+function body(provider: Provider, req: CompleteRequest, model: string, effort: boolean): unknown {
+  if (provider === 'anthropic')
+    return {
+      model,
+      max_tokens: req.maxTokens,
+      system: req.system,
+      messages: req.messages,
+      ...(effort ? { output_config: { effort: 'low' } } : {}),
+    };
   return {
     model,
     max_completion_tokens: req.maxTokens,
     messages: [{ role: 'system', content: req.system }, ...req.messages],
+    ...(effort ? { reasoning_effort: 'low' } : {}),
   };
 }
 
-function parse(provider: Provider, data: any): { text: string; inTokens: number; outTokens: number } {
+/** True when a 400 reply blames the effort parameter. Reads a clone, so the response stays readable. */
+async function rejectsEffort(res: Response): Promise<boolean> {
+  if (res.status !== 400) return false;
+  try {
+    return /reasoning_effort|output_config|effort/i.test(await res.clone().text());
+  } catch {
+    return false;
+  }
+}
+
+function parse(provider: Provider, data: any): { text: string; inTokens: number; outTokens: number; refused?: boolean } {
   if (provider === 'anthropic') {
     const blocks: any[] = Array.isArray(data?.content) ? data.content : [];
     const text = blocks.filter((b) => b?.type === 'text' && typeof b.text === 'string').map((b) => b.text).join('');
-    if (data?.stop_reason === 'refusal') throw new AiError('provider', 'Anthropic declined this request.');
-    return { text, inTokens: Number(data?.usage?.input_tokens) || 0, outTokens: Number(data?.usage?.output_tokens) || 0 };
+    return {
+      text,
+      inTokens: Number(data?.usage?.input_tokens) || 0,
+      outTokens: Number(data?.usage?.output_tokens) || 0,
+      refused: data?.stop_reason === 'refusal',
+    };
   }
   const text = data?.choices?.[0]?.message?.content;
   return {
@@ -125,12 +158,16 @@ export async function complete(req: CompleteRequest): Promise<CompleteResult> {
           'anthropic-dangerous-direct-browser-access': 'true',
         }
       : { 'content-type': 'application/json', authorization: `Bearer ${key}` };
-  let res: Response;
-  try {
-    res = await fetch(ENDPOINT[provider], { method: 'POST', headers, body: JSON.stringify(body(provider, req, model)) });
-  } catch {
-    throw new AiError('network', `Couldn't reach ${NAME[provider]}. Check your connection (or an ad blocker) and try again.`);
-  }
+  const send = async (effort: boolean): Promise<Response> => {
+    try {
+      return await fetch(ENDPOINT[provider], { method: 'POST', headers, body: JSON.stringify(body(provider, req, model, effort)) });
+    } catch {
+      throw new AiError('network', `Couldn't reach ${NAME[provider]}. Check your connection (or an ad blocker) and try again.`);
+    }
+  };
+  const effort = req.effort === 'low' && supportsEffort(provider, model);
+  let res = await send(effort);
+  if (effort && (await rejectsEffort(res))) res = await send(false);
   if (!res.ok) throw await errorFor(res, provider, key);
   let data: unknown;
   try {
@@ -140,6 +177,7 @@ export async function complete(req: CompleteRequest): Promise<CompleteResult> {
   }
   const out = parse(provider, data);
   recordUsage(model, out.inTokens, out.outTokens);
+  if (out.refused) throw new AiError('provider', `${NAME[provider]} declined this request.`);
   if (!out.text.trim()) throw new AiError('format', `${NAME[provider]} sent an empty reply. Try again, or raise the limit by choosing another model.`);
   return { text: out.text, usage: { inTokens: out.inTokens, outTokens: out.outTokens }, model };
 }

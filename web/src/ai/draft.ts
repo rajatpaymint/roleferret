@@ -105,6 +105,7 @@ export async function makeDraft(rec: JobRecord, jd: string, profileDoc: string, 
     ],
     model: 'check',
     maxTokens: 4000,
+    effort: 'low',
   });
   let unsupported: string[];
   try {
