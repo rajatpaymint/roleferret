@@ -7,7 +7,7 @@ import { loadManifest, loadRecords, shardsFor, updatedLabel, vocabOutdated, type
 import type { JobRecord } from '../data/types';
 import { familyLabel } from '../profile/library';
 import { saveProfile, useProfile } from '../profile/storage';
-import { scoreInWorker } from '../score/client';
+import { scoreInWorker, warmScorer } from '../score/client';
 import type { ScoreResult } from '../score/scorer';
 import { restoreJob, setSmart, setStatus, useJobs, type JobState, type Status } from '../state/store';
 
@@ -53,6 +53,7 @@ export default function Inbox() {
     if (!profile) return;
     let live = true;
     setError('');
+    warmScorer();
     loadRecords(shardsFor(profile))
       .then((d) => live && setData(d))
       .catch((e) => live && setError(String(e?.message || e)));

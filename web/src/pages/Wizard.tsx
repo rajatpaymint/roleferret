@@ -5,7 +5,7 @@ import { FAMILY_INFO, SECTOR_IDS } from '../profile/library';
 import { loadProfile, saveProfile } from '../profile/storage';
 import { LEVELS, type Level, type Profile } from '../profile/types';
 import { navigate } from '../router';
-import { scoreInWorker } from '../score/client';
+import { scoreInWorker, warmScorer } from '../score/client';
 import { ResumeStart } from '../components/ResumeStart';
 import type { ResumeProfile } from '../ai/resume';
 
@@ -60,6 +60,7 @@ export default function Wizard() {
     let live = true;
     const t = setTimeout(() => {
       setPreview((cur) => (cur.state === 'ok' ? cur : { state: 'loading' }));
+      warmScorer();
       loadRecords(shardsFor(draft))
         .then(
           ({ parts }) =>

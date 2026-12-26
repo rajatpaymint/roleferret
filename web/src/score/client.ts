@@ -64,6 +64,16 @@ function getWorker(): Worker {
   return worker;
 }
 
+/** Start the worker (module download and evaluation) ahead of the first score, e.g. while the job data
+ * loads, so that cost overlaps the download instead of following it. */
+export function warmScorer(): void {
+  try {
+    getWorker();
+  } catch {
+    /* scoreInWorker reports the failure */
+  }
+}
+
 /** Score the given shards in the worker. Only shards the worker does not hold yet are posted. */
 export function scoreInWorker(profile: Profile, parts: ShardPart[]): Promise<Scored> {
   const req = ++seq;
