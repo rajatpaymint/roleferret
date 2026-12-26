@@ -39,6 +39,10 @@ export const NOT_INDIA_COUNTRIES: string[] = ['pakistan', 'japan', 'bangladesh',
 export const UNKNOWN_LOCATIONS = new Set(['n/a', 'na', 'tbd', '-', 'not specified', 'unknown']);
 
 /** Location text, lowercased with separators as spaces; kept separate from title normalisation so "u.s." survives. */
+const LSEP_RUN_RE = /[\s,/()|;\u00b7\u2022[\]]+/g;
+
 export function lnorm(text: string): string {
-  return (text || '').replace(/\u2019/g, "'").toLowerCase().replace(/[,/()|;·•[\]]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (typeof text !== 'string' || !text) return '';
+  if (text.includes('\u2019')) text = text.replace(/\u2019/g, "'");
+  return text.toLowerCase().replace(LSEP_RUN_RE, ' ').trim();
 }

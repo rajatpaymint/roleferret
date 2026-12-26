@@ -31,7 +31,7 @@ const R6 = rec('r6', 'Backend Engineering Intern', 'Tinkerly', 'Pune', fids('pyt
 const RECORDS = [R1, R2, R3, R4, R5, R6];
 
 const base: Profile = {
-  families: [], titleTermOverrides: {}, seniority: [], cities: [], remoteIndia: false, globalRemote: false,
+  v: 1, families: [], titleTermOverrides: {}, seniority: [], cities: [], remoteIndia: false, globalRemote: false,
   relocate: false, indiaFirst: 1, sectors: [], neverTitles: [], neverCompanies: [], createdAt: '2026-12-25',
 };
 
@@ -43,7 +43,7 @@ const PRODUCT_LEAD: Profile = {
 
 /** A mid/senior engineer who wants global remote work and never wants Acme or internships. */
 const REMOTE_ENGINEER: Profile = {
-  ...base, families: ['engineering'], seniority: ['mid', 'senior'], globalRemote: true, indiaFirst: 0,
+  ...base, families: ['engineering'], seniority: ['mid', 'senior'], globalRemote: true, remoteOnly: true, indiaFirst: 0,
   neverCompanies: ['ACME'], neverTitles: ['intern'],
 };
 
@@ -95,5 +95,23 @@ describe('scorer golden fixtures', () => {
     expect(titleLevel('engineering manager')[0]).toBe('lead');
     expect(titleLevel('associate director product')[0]).toBe('director');
     expect(titleLevel('backend engineering intern')[0]).toBe('intern');
+  });
+
+  it('ranks on-site India roles lower only for remote-only profiles', () => {
+    const anywhere = { ...REMOTE_ENGINEER, remoteOnly: false, neverCompanies: [], neverTitles: [] };
+    const onsite = scoreRecord(R4, compileProfile(anywhere))!;
+    const remoteOnly = scoreRecord(R4, compileProfile({ ...anywhere, remoteOnly: true }))!;
+    expect(onsite.score - remoteOnly.score).toBe(10); // location factor 1.0 vs 0.5 of 20
+  });
+
+  it('ignores prototype keys in sectors, cities and overrides', () => {
+    const odd = {
+      ...PRODUCT_LEAD,
+      sectors: ['__proto__', 'constructor', 'toString', 'fintech'],
+      cities: ['constructor', '__proto__', 'hasOwnProperty', 'Bengaluru'],
+      titleTermOverrides: JSON.parse('{"__proto__": ["x"], "constructor": ["y"]}'),
+    } as Profile;
+    expect(() => compileProfile(odd)).not.toThrow();
+    expect(order(odd)).toEqual(order(PRODUCT_LEAD));
   });
 });

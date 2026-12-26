@@ -1,14 +1,16 @@
 /** Text normalisation and term matching shared by the scorer. */
 
-const SPACED_DASH_RE = /\s+[-–—]+\s+|[–—]/g;
-const SEP_RE = /[,/&()|:;_[\]]+/g;
-const WS_RE = /\s+/g;
+/** One run of separators and whitespace: spaces, , / & ( ) | : ; _ [ ], en and em dashes, and hyphens
+ * that stand between spaces (" - "). In-word hyphens are not separators. */
+const SEP_RUN_RE = /(?:\s+[-\u2013\u2014]+(?=\s)|[\s,/&()|:;_[\]\u2013\u2014])+/g;
 
 /** Lowercase and turn separators into spaces ("Director - Product (Payments/Fintech)" ->
  * "director product payments fintech"). In-word hyphens, dots, plus signs and apostrophes stay
- * ("co-founder", "node.js", "c++", "founder's office"). */
+ * ("co-founder", "node.js", "c++", "founder's office"). One lowercase and one replace pass. */
 export function tnorm(text: string): string {
-  return (text || '').replace(/\u2019/g, "'").toLowerCase().replace(SPACED_DASH_RE, ' ').replace(SEP_RE, ' ').replace(WS_RE, ' ').trim();
+  if (typeof text !== 'string' || !text) return '';
+  if (text.includes('\u2019')) text = text.replace(/\u2019/g, "'");
+  return text.toLowerCase().replace(SEP_RUN_RE, ' ').trim();
 }
 
 function escapeRe(s: string): string {

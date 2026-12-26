@@ -2,7 +2,11 @@
 export type Level = 'intern' | 'entry' | 'mid' | 'senior' | 'lead' | 'director';
 export const LEVELS: Level[] = ['intern', 'entry', 'mid', 'senior', 'lead', 'director'];
 
+export const PROFILE_VERSION = 1;
+
 export interface Profile {
+  /** profile format version (PROFILE_VERSION) */
+  v: number;
   /** role family ids from shared/families.json, 1-5 */
   families: string[];
   /** Advanced: replacement title terms per family id */
@@ -12,6 +16,8 @@ export interface Profile {
   /** Indian city labels (see score/geo.ts CITY_ALIASES) or free text */
   cities: string[];
   remoteIndia: boolean;
+  /** only remote roles wanted: on-site India roles rank lower */
+  remoteOnly?: boolean;
   globalRemote: boolean;
   relocate: boolean;
   /** 1 = India first, 0 = no preference */

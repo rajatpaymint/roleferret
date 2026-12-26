@@ -1,4 +1,4 @@
-import type { Profile } from './types';
+import { PROFILE_VERSION, type Profile } from './types';
 
 /** Wizard city chips (see score/geo.ts CITY_ALIASES for the spellings each one matches). */
 export const CITY_CHIPS = ['Bengaluru', 'Mumbai', 'Delhi NCR', 'Pune', 'Hyderabad', 'Chennai'];
@@ -28,11 +28,13 @@ export const MAX_FAMILIES = 5;
 
 export function defaultProfile(): Profile {
   return {
+    v: PROFILE_VERSION,
     families: [],
     titleTermOverrides: {},
     seniority: [],
     cities: [],
-    remoteIndia: true,
+    remoteIndia: false,
+    remoteOnly: false,
     globalRemote: false,
     relocate: false,
     indiaFirst: 1,

@@ -109,6 +109,10 @@ interface CompiledFamily {
 
 export interface CompiledProfile {
   families: CompiledFamily[];
+  /** every selected family's title terms in one regex, and the union of their domain ids: a record that
+   * hits neither (well enough) cannot match any family, so it is rejected before the per-family work */
+  anyTitle: Matcher;
+  anyDomain: Set<number>;
   vcBoost: boolean;
   neverTitles: Matcher;
   neverCompanies: Set<string>;
@@ -117,11 +121,12 @@ export interface CompiledProfile {
   levels: Set<Level>;
   leadershipOnly: boolean;
   remoteIndia: boolean;
+  remoteOnly: boolean;
   globalRemote: boolean;
   relocate: boolean;
   indiaFirst: number;
   vocab: string[];
-  /** lazily filled: normalised vocab term and its word-bounded regex, by term id */
+  /** lazily filled: normalised vocab term and its word-bounded regex, by term id (shared per vocab) */
   vocabNorm: (string | undefined)[];
   vocabRe: (RegExp | undefined)[];
 }
@@ -132,54 +137,85 @@ const NON_INDIA = new Matcher(NON_INDIA_REGIONS, lnorm);
 const NOT_INDIA = new Matcher(NOT_INDIA_COUNTRIES, lnorm);
 const INDIA_WORD = new Matcher(['india'], lnorm);
 
+const hasOwn = (o: object, k: string): boolean => Object.prototype.hasOwnProperty.call(o, k);
+
+/** Normalised vocab terms and their regexes, kept per vocab array across scoring passes. */
+const VOCAB_CACHE = new WeakMap<string[], { norm: (string | undefined)[]; re: (RegExp | undefined)[] }>();
+const VOCAB_INDEX = new WeakMap<string[], Map<string, number>>();
+
+function vocabIndex(vocab: string[]): Map<string, number> {
+  let index = VOCAB_INDEX.get(vocab);
+  if (!index) {
+    index = new Map<string, number>();
+    vocab.forEach((t, i) => index!.set(String(t).trim().toLowerCase(), i));
+    VOCAB_INDEX.set(vocab, index);
+  }
+  return index;
+}
+
 function ids(terms: readonly string[], index: Map<string, number>): number[] {
   const out: number[] = [];
   for (const t of terms) {
-    const id = index.get(t.trim().toLowerCase());
+    const id = typeof t === 'string' ? index.get(t.trim().toLowerCase()) : undefined;
     if (id !== undefined) out.push(id);
   }
   return out;
 }
 
+function stringList(v: unknown): string[] {
+  return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+}
+
 /** Precompute everything that depends only on the profile, once per scoring pass. */
 export function compileProfile(profile: Profile, library: FamilyLibrary = LIBRARY, vocab: string[] = VOCAB): CompiledProfile {
-  const index = new Map<string, number>();
-  vocab.forEach((t, i) => index.set(t.trim().toLowerCase(), i));
-  const sectorIds = (profile.sectors || []).flatMap((s) => ids(library.sectors[s] || [], index));
+  const index = vocabIndex(vocab);
+  const sectorIds = stringList(profile.sectors).flatMap((s) => (hasOwn(library.sectors, s) ? ids(library.sectors[s], index) : []));
   const byId = new Map(library.families.map((f) => [f.id, f]));
+  const overrides = profile.titleTermOverrides && typeof profile.titleTermOverrides === 'object' ? profile.titleTermOverrides : {};
   const families: CompiledFamily[] = [];
-  for (const id of profile.families || []) {
+  const titleTerms: string[] = [];
+  const anyDomain = new Set<number>();
+  for (const id of stringList(profile.families)) {
     const f = byId.get(id);
     if (!f) continue;
-    const override = profile.titleTermOverrides?.[id];
+    const override = hasOwn(overrides, id) ? stringList(overrides[id]) : [];
+    const terms = override.length ? override : f.title_terms;
     const famDomain = new Set(ids(f.domain_terms, index));
+    titleTerms.push(...terms);
+    famDomain.forEach((d) => anyDomain.add(d));
     families.push({
       id,
       label: f.label,
-      title: new Matcher(override && override.length ? override : f.title_terms),
+      title: new Matcher(terms),
       exclude: new Matcher(f.exclude_terms),
       famDomain,
       domain: new Set([...famDomain, ...sectorIds]),
       asks: new Set(ids(f.ask_terms, index)),
     });
   }
-  const cityTerms = (profile.cities || []).flatMap((c) => CITY_ALIASES[c] || [c]);
+  const cityTerms = stringList(profile.cities).flatMap((c) => (hasOwn(CITY_ALIASES, c) ? CITY_ALIASES[c] : [c]));
+  let vc = VOCAB_CACHE.get(vocab);
+  if (!vc) VOCAB_CACHE.set(vocab, (vc = { norm: [], re: [] }));
+  const indiaFirst = Number(profile.indiaFirst);
   return {
     families,
+    anyTitle: new Matcher(titleTerms),
+    anyDomain,
     vcBoost: families.some((f) => VC_BOOST_FAMILIES.has(f.id)),
-    neverTitles: new Matcher(profile.neverTitles || []),
-    neverCompanies: new Set((profile.neverCompanies || []).map(companyKey).filter(Boolean)),
+    neverTitles: new Matcher(stringList(profile.neverTitles)),
+    neverCompanies: new Set(stringList(profile.neverCompanies).map(companyKey).filter(Boolean)),
     cities: new Matcher(cityTerms, lnorm),
     hasCities: cityTerms.length > 0,
-    levels: new Set((profile.seniority || []).filter((l) => LEVELS.includes(l))),
+    levels: new Set(stringList(profile.seniority).filter((l): l is Level => (LEVELS as string[]).includes(l))),
     leadershipOnly: !!profile.leadershipOnly,
     remoteIndia: !!profile.remoteIndia,
+    remoteOnly: !!profile.remoteOnly,
     globalRemote: !!profile.globalRemote,
     relocate: !!profile.relocate,
-    indiaFirst: Math.min(1, Math.max(0, Number.isFinite(profile.indiaFirst) ? profile.indiaFirst : 1)),
+    indiaFirst: Number.isFinite(indiaFirst) ? Math.min(1, Math.max(0, indiaFirst)) : 1,
     vocab,
-    vocabNorm: [],
-    vocabRe: [],
+    vocabNorm: vc.norm,
+    vocabRe: vc.re,
   };
 }
 
@@ -192,13 +228,18 @@ function normTitle(raw: string): string {
 }
 
 /** Everything about a record that does not depend on the profile. Cached per record object, so the
- * wizard's live preview and filter changes rescore without redoing the text work. */
+ * wizard's live preview and filter changes rescore without redoing the text work. Only the title is
+ * normalised up front; the rest is filled in once a family has matched (most records never get there). */
 interface Prepared {
   title: string;
-  level: Level;
-  levelKnown: boolean;
   /** companyKey, computed on first use (only profiles with never-show companies need it) */
   company?: string;
+  rest?: PreparedRest;
+}
+
+interface PreparedRest {
+  level: Level;
+  levelKnown: boolean;
   loc: string;
   india: boolean;
   remote: boolean;
@@ -207,16 +248,24 @@ interface Prepared {
 }
 
 const PREPARED = new WeakMap<JobRecord, Prepared>();
+const NO_IDS: number[] = [];
 
-export function prepare(rec: JobRecord): Prepared {
+function prepTitle(rec: JobRecord): Prepared {
   let p = PREPARED.get(rec);
-  if (p) return p;
-  const title = normTitle(rec.t);
-  const [level, levelKnown] = titleLevel(title);
-  let loc = lnorm(rec.l);
+  if (!p) {
+    p = { title: normTitle(rec.t) };
+    PREPARED.set(rec, p);
+  }
+  return p;
+}
+
+function prepRest(rec: JobRecord, p: Prepared): PreparedRest {
+  if (p.rest) return p.rest;
+  const [level, levelKnown] = titleLevel(p.title);
+  const rawLoc = typeof rec.l === 'string' ? rec.l : '';
+  let loc = lnorm(rawLoc);
   if (UNKNOWN_LOCATIONS.has(loc)) loc = '';
-  p = {
-    title,
+  return (p.rest = {
     level,
     levelKnown,
     loc,
@@ -224,10 +273,14 @@ export function prepare(rec: JobRecord): Prepared {
     remote: REMOTE.any(loc) || (rec.r === 1 && !loc),
     india: loc ? INDIA.any(loc) && (INDIA_WORD.any(loc) || !NOT_INDIA.any(loc)) : rec.g === 'in',
     nonIndia: NON_INDIA.any(loc),
-    first: (rec.l || '').split(/[,·]/)[0].trim() || 'India',
-  };
-  PREPARED.set(rec, p);
-  return p;
+    first: rawLoc.split(/[,·]/)[0].trim() || 'India',
+  });
+}
+
+/** The fully prepared record (title, level and location flags). */
+export function prepare(rec: JobRecord): Prepared & PreparedRest {
+  const p = prepTitle(rec);
+  return { ...p, ...prepRest(rec, p) };
 }
 
 /** Title hits count fully; description-only hits are capped; desc_floor is the neutral share used for
@@ -237,10 +290,10 @@ function component(tHits: number, dHits: number, denom: { title: number; desc: n
 }
 
 /** Split the record's feature ids in `set` into title hits and description-only hits (term strings). */
-function splitHits(rec: JobRecord, title: string, set: Set<number>, cp: CompiledProfile): [string[], string[]] {
+function splitHits(f: readonly number[], title: string, set: Set<number>, cp: CompiledProfile): [string[], string[]] {
   const th: string[] = [];
   const dh: string[] = [];
-  for (const id of rec.f) {
+  for (const id of f) {
     if (!set.has(id)) continue;
     const term = cp.vocab[id];
     if (term === undefined) continue;
@@ -265,14 +318,15 @@ function seniorityFactor(level: Level, known: boolean, cp: CompiledProfile): [nu
   return [known ? f : Math.max(f, 0.5), level];
 }
 
-function locationFactor(p: Prepared, cp: CompiledProfile): [number, string] {
+function locationFactor(p: PreparedRest, cp: CompiledProfile): [number, string] {
   const { loc, remote, india, first } = p;
   if (india) {
     if (cp.hasCities && cp.cities.any(loc)) return [1, first];
-    if (remote) return [cp.remoteIndia ? 1 : 0.85, 'remote (India)'];
-    if (cp.hasCities) return [0.9, first];
-    // No cities chosen: anywhere in India is fine, unless the visitor only asked for remote roles.
-    return [cp.remoteIndia || cp.globalRemote ? 0.5 : 1, first];
+    // With no cities chosen, any India job is fine, remote ones included.
+    if (remote) return [cp.remoteIndia || cp.remoteOnly || !cp.hasCities ? 1 : 0.85, 'remote (India)'];
+    // On-site India roles rank lower only when the visitor explicitly asked for remote roles only.
+    if (cp.remoteOnly) return [0.5, first];
+    return [cp.hasCities ? 0.9 : 1, first];
   }
   if (remote && !p.nonIndia) {
     return [cp.globalRemote ? 0.4 + 0.3 * (1 - cp.indiaFirst) : 0.2, 'remote (global)'];
@@ -283,8 +337,18 @@ function locationFactor(p: Prepared, cp: CompiledProfile): [number, string] {
 
 /** Score one record, or null when no selected family matches or the profile excludes it. */
 export function scoreRecord(rec: JobRecord, cp: CompiledProfile): ScoreResult | null {
-  const p = prepare(rec);
+  const p = prepTitle(rec);
   const title = p.title;
+  const f = Array.isArray(rec.f) ? rec.f : NO_IDS;
+
+  // Fast reject: no selected family's title term and too few of their domain terms to match on the
+  // description alone.
+  if (!cp.anyTitle.any(title)) {
+    let d = 0;
+    for (let k = 0; k < f.length && d < DESC_ONLY_MIN; k++) if (cp.anyDomain.has(f[k])) d++;
+    if (d < DESC_ONLY_MIN) return null;
+  }
+
   if (cp.neverTitles.size && cp.neverTitles.any(title)) return null;
   if (cp.neverCompanies.size && cp.neverCompanies.has((p.company ??= companyKey(rec.c)))) return null;
 
@@ -301,7 +365,7 @@ export function scoreRecord(rec: JobRecord, cp: CompiledProfile): ScoreResult | 
   for (const fam of cp.families) {
     const t = fam.title.count(title);
     let d = 0;
-    for (const id of rec.f) if (fam.famDomain.has(id)) d++;
+    for (const id of f) if (fam.famDomain.has(id)) d++;
     if (t === 0 && d < DESC_ONLY_MIN) continue;
     if (fam.exclude.size && fam.exclude.any(title)) continue;
     const key = (t > 0 ? 1000 : 0) + 2 * t + d;
@@ -313,18 +377,19 @@ export function scoreRecord(rec: JobRecord, cp: CompiledProfile): ScoreResult | 
   }
   if (!best) return null;
 
+  const rest = prepRest(rec, p);
   let trackF = bestTitle ? 1 : DESC_ONLY_TRACK;
-  const floor = bestTitle && rec.f.length < SHORT_DESC_IDS ? SHORT_DESC_CREDIT : 0;
-  const [domTitle, domDesc] = splitHits(rec, title, best.domain, cp);
-  const [askTitle, askDesc] = splitHits(rec, title, best.asks, cp);
+  const floor = bestTitle && f.length < SHORT_DESC_IDS ? SHORT_DESC_CREDIT : 0;
+  const [domTitle, domDesc] = splitHits(f, title, best.domain, cp);
+  const [askTitle, askDesc] = splitHits(f, title, best.asks, cp);
   const domainF = component(domTitle.length, domDesc.length, DOMAIN_DENOM, floor);
   const asksF = component(askTitle.length, askDesc.length, ASKS_DENOM, floor);
-  let [senF] = seniorityFactor(p.level, p.levelKnown, cp);
+  let [senF] = seniorityFactor(rest.level, rest.levelKnown, cp);
   if (foundingIc) {
     trackF *= FOUNDING_IC_FACTOR;
     senF *= FOUNDING_IC_FACTOR;
   }
-  const [locF, locLabel] = locationFactor(p, cp);
+  const [locF, locLabel] = locationFactor(rest, cp);
 
   let total =
     WEIGHTS.track * trackF +
