@@ -1,6 +1,9 @@
 import type { ComponentChildren } from 'preact';
 import { Nav } from './components/Nav';
+import { lazyPage } from './lazy';
 import { useLocation, type Route } from './router';
+
+const Wizard = lazyPage(() => import('./pages/Wizard'));
 
 function Backdrop() {
   return (
@@ -41,9 +44,9 @@ function Landing() {
   );
 }
 
-const PAGES: Record<Route, () => preact.JSX.Element> = {
+const PAGES: Record<Route, preact.FunctionComponent> = {
   '/': Landing,
-  '/setup': () => <Placeholder title="Set up your interests" />,
+  '/setup': Wizard,
   '/inbox': () => <Placeholder title="Inbox" />,
   '/shortlist': () => <Placeholder title="Shortlist" />,
   '/tracker': () => <Placeholder title="Tracker" />,
