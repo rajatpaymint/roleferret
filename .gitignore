@@ -10,3 +10,5 @@ web/public/data/
 .private-denylist
 *.db
 .DS_Store
+docs/superpowers/
+scripts/export_registry.py
