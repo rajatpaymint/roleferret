@@ -336,3 +336,4 @@ footer.foot a:hover { color: var(--text); }
 .extracted { flex-basis: 100%; font-weight: 500; }
 .extracted pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 12px; background: var(--surface-2); padding: 10px; border-radius: 10px; }
 textarea.profile-doc { min-height: 260px; margin-top: 12px; }
+.chip.drafted { background: color-mix(in srgb, var(--great) 14%, transparent); border-color: transparent; color: var(--great); }

@@ -8,6 +8,7 @@
  */
 import { createStore, del, get, set, update, type UseStore } from 'idb-keyval';
 import { useEffect, useState } from 'preact/hooks';
+import { sanitizeDraft, sanitizeSmart, type Draft, type Smart } from '../ai/types';
 import type { JobRecord } from '../data/types';
 
 export const STATUSES = ['new', 'shortlisted', 'applied', 'interviewing', 'offer', 'rejected', 'hidden'] as const;
@@ -29,6 +30,10 @@ export interface JobState {
   reason?: string;
   /** "Title · Company" of a hidden job whose snapshot was dropped */
   label?: string;
+  /** AI-drafted resume and cover letter (after the truth check) */
+  draft?: Draft;
+  /** AI smart-check note and score adjustment */
+  smart?: Smart;
 }
 
 export type JobMap = Record<string, JobState>;
@@ -118,16 +123,18 @@ function queue(write: (s: UseStore) => Promise<unknown>) {
     });
 }
 
-/** Write one job (or its removal) into the saved map, leaving every other job as it is on disk. */
-function persistJob(id: string) {
-  const value = jobs[id];
+/** Write some jobs (or their removal) into the saved map, leaving every other job as it is on disk. */
+function persistJob(...ids: string[]) {
+  const values = ids.map((id) => [id, jobs[id]] as const);
   queue((s) =>
     update<JobMap>(
       KEY,
       (cur) => {
         const next: JobMap = cur && typeof cur === 'object' ? { ...cur } : {};
-        if (value) next[id] = value;
-        else delete next[id];
+        for (const [id, value] of values) {
+          if (value) next[id] = value;
+          else delete next[id];
+        }
         return next;
       },
       s,
@@ -211,7 +218,7 @@ export function setStatus(id: string, status: Status, ctx: StatusContext = {}): 
     if (!prev || !TRACKED.includes(prev.status)) delete next.snapshot;
   }
   const copy = { ...jobs };
-  if (status === 'new' && !next.notes && !next.followUp) delete copy[id];
+  if (status === 'new' && !next.notes && !next.followUp && !next.draft && !next.smart) delete copy[id];
   else copy[id] = next;
   jobs = copy;
   persistJob(id);
@@ -242,6 +249,25 @@ export function updateJob(id: string, patch: Partial<Pick<JobState, 'followUp' |
   if (!cur) return;
   jobs = { ...jobs, [id]: { ...cur, ...patch } };
   persistJob(id);
+  emit();
+}
+
+/** Save a draft on a saved job. */
+export function setDraft(id: string, draft: Draft): void {
+  const cur = jobs[id];
+  if (!cur) return;
+  jobs = { ...jobs, [id]: { ...cur, draft } };
+  persistJob(id);
+  emit();
+}
+
+/** Save smart-check results; jobs not saved yet are kept as "new" entries. */
+export function setSmart(entries: [string, Smart][]): void {
+  if (!entries.length) return;
+  const copy = { ...jobs };
+  for (const [id, smart] of entries) copy[id] = { ...(copy[id] || { status: 'new', history: [] }), smart };
+  jobs = copy;
+  persistJob(...entries.map(([id]) => id));
   emit();
 }
 
@@ -297,6 +323,10 @@ function cleanState(v: unknown, id: string): JobState | null {
   }
   const snap = cleanSnapshot(o.snapshot, id);
   if (snap) out.snapshot = snap;
+  const draft = sanitizeDraft(o.draft);
+  if (draft) out.draft = draft;
+  const smart = sanitizeSmart(o.smart);
+  if (smart) out.smart = smart;
   return out;
 }
 

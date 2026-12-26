@@ -1,0 +1,32 @@
+/* Resume and cover-letter pages: plain, black on white, A4. Loaded only with the draft view. */
+.print-page {
+  box-sizing: border-box; background: #fff; color: #15171c;
+  font: 10.5pt/1.45 "Plus Jakarta Sans Variable", "Plus Jakarta Sans", Helvetica, Arial, sans-serif;
+  padding: 16mm 18mm; overflow-wrap: anywhere;
+}
+.print-page h1 { font-size: 21pt; font-weight: 800; letter-spacing: -.02em; margin: 0 0 2pt; line-height: 1.15; color: #15171c; }
+.print-page .tagline { font-size: 11.5pt; font-weight: 600; color: #3d4250; margin: 0 0 8pt; }
+.print-page .summary { margin: 0 0 10pt; }
+.print-page h2 { font-size: 9.5pt; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: #3d4250; margin: 12pt 0 4pt; padding-bottom: 3pt; border-bottom: 1px solid #c9ccd6; }
+.print-page ul { margin: 0; padding-left: 14pt; }
+.print-page li { margin: 0 0 3pt; }
+.cover-page p { margin: 0 0 10pt; white-space: pre-line; }
+.cover-page .from { font-weight: 800; font-size: 13pt; margin-bottom: 2pt; }
+.cover-page .date { color: #555b6b; margin-bottom: 18pt; }
+.print-page.dense { font-size: 9.6pt; padding: 13mm 15mm; }
+.print-page.denser { font-size: 8.9pt; padding: 11mm 13mm; }
+
+/* The print host is laid out off screen (so it can be measured) and shown only when printing. */
+.print-host { position: fixed; left: -10000px; top: 0; }
+.print-host .print-page { width: 210mm; height: 297mm; overflow: hidden; }
+
+/* On-screen preview in the draft dialog. */
+.draft-preview .print-page { border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.18); padding: 26px 28px; max-width: 760px; margin: 0 auto; }
+
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body.printing { background: #fff !important; }
+  body.printing > *:not(.print-host) { display: none !important; }
+  body.printing .print-host { position: static; }
+  body.printing .print-host .print-page { break-after: avoid; page-break-after: avoid; }
+}
