@@ -5,7 +5,7 @@ import { useProfile } from '../profile/storage';
 
 const STEPS: [string, string][] = [
   ['Tell us what you want', 'Pick roles, levels, cities and sectors. It takes a minute and needs no account.'],
-  ['Get a ranked inbox', 'Fresh jobs every morning from about a thousand startup and VC portfolio job boards, scored for you right in your browser.'],
+  ['Get a ranked inbox', 'Fresh jobs every morning from more than 2,000 startup and VC portfolio job boards, scored for you right in your browser.'],
   ['Shortlist and track', 'Star the good ones, hide the rest, and follow each application from sent to offer.'],
 ];
 

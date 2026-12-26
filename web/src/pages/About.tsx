@@ -9,7 +9,7 @@ export default function About() {
       <div class="panel">
         <h3 class="first">Where the jobs come from</h3>
         <p>
-          Every morning a scheduled job reads the public job boards of about a thousand startups (on platforms such as Greenhouse,
+          Every morning a scheduled job reads the public job boards of more than 2,000 startups (on platforms such as Greenhouse,
           Lever and Ashby) and the portfolio job boards of venture funds. Each listing links straight to the original posting; we keep
           only the title, company, location and a short snippet.
         </p>
