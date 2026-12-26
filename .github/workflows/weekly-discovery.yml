@@ -1,0 +1,88 @@
+name: Weekly discovery and health check
+
+# Look for job boards of companies in registry/companies.csv (site scan, then a validated slug guess),
+# retire boards that keep failing and reactivate dead boards that work again. Registry changes are
+# committed to main with registry/VERSION bumped.
+
+on:
+  schedule:
+    - cron: "30 20 * * 6" # Saturday 20:30 UTC, well clear of the daily run
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "Companies to check"
+        required: false
+        default: "400"
+      hours:
+        description: "Time budget for discovery, in hours"
+        required: false
+        default: "2"
+
+permissions:
+  contents: write
+
+# Shares state/pipeline.db (actions/cache) with the daily run: never run both at once.
+concurrency:
+  group: pipeline-state
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install pipeline dependencies
+        run: pip install "httpx>=0.27" "pyyaml>=6"
+
+      - name: Restore pipeline state
+        uses: actions/cache/restore@v4
+        with:
+          path: state/
+          key: state-${{ github.run_id }}
+          restore-keys: state-
+
+      - name: Discover
+        env:
+          LIMIT: ${{ inputs.limit || '400' }}
+          HOURS: ${{ inputs.hours || '2' }}
+        run: python -m pipeline.discovery nightly --limit "$LIMIT" --hours "$HOURS"
+
+      - name: Health check
+        run: python -m pipeline.discovery health
+
+      - name: Status
+        if: always()
+        run: python -m pipeline.discovery status | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Save pipeline state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: state/
+          key: state-${{ github.run_id }}
+
+      - name: Commit registry changes
+        run: |
+          if git diff --quiet -- registry/boards.csv; then
+            echo "No registry changes."
+            exit 0
+          fi
+          git diff --stat -- registry/boards.csv
+          v="$(cat registry/VERSION 2>/dev/null || echo 0)"
+          echo $((v + 1)) > registry/VERSION
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/boards.csv registry/VERSION
+          git commit -m "registry: weekly discovery and health check (v$((v + 1)))"
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "::error::could not push the registry update"
+          exit 1
