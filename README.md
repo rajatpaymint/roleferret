@@ -39,6 +39,8 @@ Site: `https://roleferret.com` (planned). A fork serves its own copy at `https:/
   everything in one click.
 - **Light and dark themes**, and a layout that works on a phone.
 - **Optional AI with your own key:** see [Optional AI](#optional-ai).
+- **Optional email alerts:** bring in the jobs from your own LinkedIn, iimjobs and Wellfound alert emails with
+  [RoleFerret Mail](#jobs-from-your-alert-emails-optional).
 
 ## How it works
 
@@ -116,6 +118,26 @@ How your key is handled:
 - Calls go straight from your browser to the provider; RoleFerret never sees your key.
 - Settings shows an estimated cost and a running monthly tally, and lets you set a monthly cap. AI calls stop
   when the cap is reached.
+
+## Jobs from your alert emails (optional)
+
+[RoleFerret Mail](mail/README.md) is a small command-line helper you run on your own computer. It reads the
+job-alert emails that **LinkedIn, iimjobs and Wellfound** send to your Gmail, strictly read-only over IMAP with
+an app password kept in your system keychain, and writes `roleferret-email-jobs.json`. Import that file in
+**Inbox → Import email jobs**: the jobs are ranked with the rest, marked **✉ Email alert**, and can be filtered
+by source. Jobs already in the daily data show once; email jobs are kept for 30 days and can be removed in
+Settings.
+
+```sh
+pipx install ./mail        # from a clone of this repository
+roleferret-mail setup      # Gmail address + app password (needs 2-Step Verification and IMAP)
+roleferret-mail fetch      # writes ~/Downloads/roleferret-email-jobs.json
+roleferret-mail schedule --time 08:00   # optional daily run
+```
+
+Your mail never leaves your computer and email bodies are never saved. Only those three senders' alert emails
+are parsed for now; parsers for other boards are welcome, with **synthetic** sample emails (never real ones).
+See the [guide](mail/README.md).
 
 ## Self-hosting
 
