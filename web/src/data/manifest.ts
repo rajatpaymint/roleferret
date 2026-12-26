@@ -3,18 +3,31 @@ import type { Manifest } from './types';
 
 export const DATA_BASE = 'data/';
 let manifestP: Promise<Manifest> | null = null;
+let fetchedAt = 0;
 
-export function loadManifest(): Promise<Manifest> {
+/** The manifest; `maxAgeMs` re-fetches it when the copy in memory is older than that. */
+export function loadManifest(maxAgeMs = Infinity): Promise<Manifest> {
+  if (manifestP && Date.now() - fetchedAt > maxAgeMs) manifestP = null;
   manifestP ??= fetch(DATA_BASE + 'manifest.json', { cache: 'no-cache' })
     .then((r) => {
       if (!r.ok) throw new Error(`manifest: HTTP ${r.status}`);
       return r.json() as Promise<Manifest>;
+    })
+    .then((m) => {
+      if (!m || typeof m.generated_at !== 'string' || !m.shards || typeof m.shards !== 'object') throw new Error('manifest: unexpected format');
+      fetchedAt = Date.now();
+      return m;
     })
     .catch((e) => {
       manifestP = null; // allow a retry
       throw e;
     });
   return manifestP;
+}
+
+/** True when the data was built with a different vocabulary than this copy of the app (a newer deploy). */
+export function vocabOutdated(m: Manifest): boolean {
+  return !!m.vocab_hash && m.vocab_hash !== __VOCAB_HASH__;
 }
 
 /** "Updated 8:02 AM today" / "Updated 8:02 AM, 24 Dec" in the visitor's time zone. */

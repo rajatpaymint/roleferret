@@ -26,7 +26,7 @@ function Chip({ on, onClick, children, disabled }: { on: boolean; onClick: () =>
   );
 }
 
-type Preview = { state: 'idle' } | { state: 'loading' } | { state: 'error' } | { state: 'ok'; n: number; strong: number };
+type Preview = { state: 'idle' } | { state: 'loading' } | { state: 'error'; scoring: boolean } | { state: 'ok'; n: number; strong: number };
 
 export default function Wizard() {
   const existing = loadProfile();
@@ -59,11 +59,14 @@ export default function Wizard() {
     const t = setTimeout(() => {
       setPreview((cur) => (cur.state === 'ok' ? cur : { state: 'loading' }));
       loadRecords(shardsFor(draft))
-        .then(({ records }) => scoreInWorker(draft, records))
-        .then((res) => {
-          if (live) setPreview({ state: 'ok', n: res.results.length, strong: res.results.filter((r) => r.score >= 70).length });
-        })
-        .catch(() => live && setPreview({ state: 'error' }));
+        .then(
+          ({ parts }) =>
+            scoreInWorker(draft, parts).then(
+              (res) => live && setPreview({ state: 'ok', n: res.results.length, strong: res.results.filter((r) => r.score >= 70).length }),
+              () => live && setPreview({ state: 'error', scoring: true }),
+            ),
+          () => live && setPreview({ state: 'error', scoring: false }),
+        );
     }, 250);
     return () => {
       live = false;
@@ -87,6 +90,17 @@ export default function Wizard() {
     setCityInput('');
   };
 
+  /** Start over from a clean profile (when the current one breaks scoring). */
+  const resetProfile = () => {
+    saveProfile(null);
+    const fresh = defaultProfile();
+    setP(fresh);
+    setTermText(Object.fromEntries(FAMILY_INFO.map((f) => [f.id, f.title_terms.join(', ')])));
+    setNeverTitles('');
+    setNeverCompanies('');
+    setStep(0);
+  };
+
   const finish = () => {
     saveProfile({ ...draft, createdAt: existing?.createdAt || new Date().toISOString() });
     navigate('/inbox');
@@ -106,7 +120,15 @@ export default function Wizard() {
         <div class="pill preview" aria-live="polite">
           {preview.state === 'idle' && <span>Pick a role to see matches</span>}
           {preview.state === 'loading' && <span>Loading jobs…</span>}
-          {preview.state === 'error' && <span>Couldn't load jobs</span>}
+          {preview.state === 'error' && !preview.scoring && <span>Couldn't load jobs</span>}
+          {preview.state === 'error' && preview.scoring && (
+            <span>
+              Couldn't rank jobs ·{' '}
+              <button type="button" class="ghost link" onClick={resetProfile}>
+                Reset profile
+              </button>
+            </span>
+          )}
           {preview.state === 'ok' && (
             <span>
               ≈ <b>{preview.n.toLocaleString()}</b> match · <b>{preview.strong.toLocaleString()}</b> strong

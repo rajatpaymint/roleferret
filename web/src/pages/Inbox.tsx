@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { Filters, NO_FILTERS, type FilterState } from '../components/Filters';
 import { JobCard } from '../components/JobCard';
-import { loadRecords, shardsFor, updatedLabel, type Loaded } from '../data/load';
+import { loadManifest, loadRecords, shardsFor, updatedLabel, vocabOutdated, type Loaded } from '../data/load';
 import type { JobRecord } from '../data/types';
 import { familyLabel } from '../profile/library';
-import { useProfile } from '../profile/storage';
+import { saveProfile, useProfile } from '../profile/storage';
 import { scoreInWorker } from '../score/client';
 import type { ScoreResult } from '../score/scorer';
 import { restoreJob, setStatus, useJobs, type JobState, type Status } from '../state/store';
 
 const PAGE = 50;
+const MANIFEST_MAX_AGE = 60 * 60 * 1000;
 // Filters and page survive navigating away and back within a visit.
 let lastFilters: FilterState = NO_FILTERS;
 let lastPage = 0;
@@ -25,6 +26,7 @@ export default function Inbox() {
   const { jobs, ready } = useJobs();
   const [data, setData] = useState<Loaded | null>(null);
   const [error, setError] = useState('');
+  const [scoreError, setScoreError] = useState('');
   const [results, setResults] = useState<ScoreResult[] | null>(null);
   const [ms, setMs] = useState(0);
   const [filters, setFilters] = useState<FilterState>(lastFilters);
@@ -46,13 +48,31 @@ export default function Inbox() {
   useEffect(() => {
     if (!profile || !data) return;
     let live = true;
-    scoreInWorker(profile, data.records).then((r) => {
-      if (!live) return;
-      setResults(r.results);
-      setMs(r.ms);
-    });
+    setScoreError('');
+    scoreInWorker(profile, data.parts).then(
+      (r) => {
+        if (!live) return;
+        setResults(r.results);
+        setMs(r.ms);
+      },
+      (e) => live && setScoreError(String(e?.message || e)),
+    );
     return () => void (live = false);
   }, [profile, data]);
+
+  // Back on a tab left open for a while: pick up a newer data run.
+  useEffect(() => {
+    if (!data) return;
+    const onVisible = () => {
+      if (document.visibilityState !== 'visible') return;
+      loadManifest(MANIFEST_MAX_AGE).then(
+        (m) => m.generated_at !== data.manifest.generated_at && setAttempt((n) => n + 1),
+        () => undefined,
+      );
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => document.removeEventListener('visibilitychange', onVisible);
+  }, [data]);
 
   const byId = useMemo(() => {
     const m = new Map<string, JobRecord>();
@@ -145,6 +165,20 @@ export default function Inbox() {
         </div>
       )}
 
+      {data && vocabOutdated(data.manifest) && (
+        <div class="notice row" role="status">
+          <span>RoleFerret was updated, reload to see the latest.</span>
+          <span class="spacer" />
+          <button type="button" onClick={() => location.reload()}>Reload</button>
+        </div>
+      )}
+
+      {data?.notes.map((n) => (
+        <div key={n} class="notice" role="status">
+          {n}
+        </div>
+      ))}
+
       {error && (
         <div class="panel empty">
           <b>Couldn't load today's jobs</b>
@@ -153,7 +187,19 @@ export default function Inbox() {
         </div>
       )}
 
-      {!error && (!results || !ready) && <div class="empty" aria-busy="true">Ranking jobs for you…</div>}
+      {!error && scoreError && (
+        <div class="panel empty">
+          <b>Couldn't rank your jobs</b>
+          <p class="err">{scoreError}</p>
+          <p>Your saved profile may be damaged. Try again, or reset it and set it up again.</p>
+          <div class="row">
+            <button type="button" onClick={() => setAttempt((n) => n + 1)}>Try again</button>
+            <a class="btn" href="#/setup" onClick={() => saveProfile(null)}>Reset profile</a>
+          </div>
+        </div>
+      )}
+
+      {!error && !scoreError && (!results || !ready) && <div class="empty" aria-busy="true">Ranking jobs for you…</div>}
 
       {results && ready && !visible.length && (
         <div class="panel empty">
