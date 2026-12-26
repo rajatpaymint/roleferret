@@ -84,9 +84,10 @@ def _sources(raw: Optional[str]) -> List[str]:
     return [x.strip() for x in (raw or "").split(";") if x.strip()]
 
 
-def known_boards(boards: Iterable[Dict]) -> Dict[str, Set]:
-    """What the registry already covers: board domains, board company keys and (ats, token.lower()) keys."""
-    out: Dict[str, Set] = {"domains": set(), "names": set(), "keys": set()}
+def known_boards(boards: Iterable[Dict], skip: Optional[Dict] = None) -> Dict[str, Any]:
+    """What the registry already covers: board domains, board company keys and (ats, token.lower()) keys,
+    plus "skip": registry/skip_boards.csv keys ({(ats, token.lower()): reason}) that are never added."""
+    out: Dict[str, Any] = {"domains": set(), "names": set(), "keys": set(), "skip": dict(skip or {})}
     for b in boards:
         d = (b.get("domain") or "").strip().lower()
         if d:
@@ -103,12 +104,15 @@ def select_candidates(companies: Iterable[Dict], states: Dict[str, Dict], now: s
                       recheck_days: float = 30, error_retry_days: float = 1, discovery_cfg: Optional[Dict] = None,
                       rng: Optional[random.Random] = None) -> List[Dict]:
     """pending companies (no state row, or status 'pending'), 'none' rows older than recheck_days and 'error'
-    rows older than error_retry_days, sorted by (priority, india_rank, random within the band). Pending
-    companies whose domain or name the registry already has a board for are left out."""
+    rows older than error_retry_days, sorted by (priority, india_rank, random within the band). A 'found' row
+    whose board is not in the registry (the registry commit was lost) counts as pending, so it self-heals.
+    Pending companies whose domain the registry already has a board for are left out."""
     rules = IndiaRules(discovery_cfg if discovery_cfg is not None else DISCOVERY_CFG)
     rng = rng or random.Random()
     none_cut, err_cut = _ago(now, recheck_days), _ago(now, error_retry_days)
-    known = known or {"domains": set(), "names": set()}
+    known = known or {"domains": set(), "names": set(), "keys": set()}
+    known_keys = known.get("keys") or set()
+    skip_keys = known.get("skip") or {}
     rows = []
     seen: Set[str] = set()
     for c in sorted(companies, key=lambda c: (c.get("domain") or "").lower()):
@@ -125,8 +129,12 @@ def select_candidates(companies: Iterable[Dict], states: Dict[str, Dict], now: s
         st = states.get(domain) or {}
         status = st.get("status") or "pending"
         checked = st.get("checked_at") or ""
+        if status == "found":
+            key = ((st.get("ats") or "").strip(), (st.get("slug") or "").strip().lower())
+            if key[0] and key[1] and key not in known_keys and key not in skip_keys:
+                status = "pending"  # found earlier, but the board never reached the registry
         if status == "pending":
-            if domain in known["domains"] or (company_key(c.get("name")) or "~") in known["names"]:
+            if domain in known["domains"]:
                 continue
         elif not ((status == "none" and checked <= none_cut) or (status == "error" and checked <= err_cut)):
             continue
@@ -304,6 +312,10 @@ def _apply(conn: sqlite3.Connection, boards: List[Dict], known: Dict[str, Set], 
             status = "none"
     else:
         attempts = 0
+    if status == "found" and (o.ats, (o.slug or "").lower()) in known.get("skip", {}):
+        # registry/skip_boards.csv: never added; 'none' so the row is rechecked on the normal schedule
+        status, error = "none", "skip_board: %s" % known["skip"][(o.ats, (o.slug or "").lower())]
+        summary["skipped_boards"] = summary.get("skipped_boards", 0) + 1
     if status == "found":
         key = (o.ats, (o.slug or "").lower())
         if key in known["keys"]:
@@ -356,7 +368,7 @@ def utcnow() -> str:
 
 
 def discover(conn: sqlite3.Connection, client: Any, limiter: Any = None, now: Optional[str] = None, *,
-             companies: Iterable[Dict], boards: List[Dict],
+             companies: Iterable[Dict], boards: List[Dict], skip: Optional[Dict] = None,
              limit: Optional[int] = None, hours: Optional[float] = None, priorities: Optional[List[int]] = None,
              workers: int = 24, recheck_days: float = 30, error_retry_days: float = 1,
              scan_fn: Optional[Callable] = None, guess_fn: Optional[Callable] = None,
@@ -383,7 +395,7 @@ def discover(conn: sqlite3.Connection, client: Any, limiter: Any = None, now: Op
             return guess_mod.guess(name, domain, http, terms, robots=robots)
     stop = stop or threading.Event()
 
-    known = known_boards(boards)
+    known = known_boards(boards, skip)
     rows = select_candidates(companies, dstore.load(conn), now, known=known, priorities=priorities,
                              recheck_days=recheck_days, error_retry_days=error_retry_days,
                              discovery_cfg=discovery_cfg, rng=rng)
@@ -502,7 +514,7 @@ def status_report(conn: sqlite3.Connection, companies: Iterable[Dict], boards: I
         seen.add(d)
         priority[str(c.get("priority") or "4")] += 1
         st = (states.get(d) or {}).get("status") or "pending"
-        if st == "pending" and (d in known["domains"] or (company_key(c.get("name")) or "~") in known["names"]):
+        if st == "pending" and d in known["domains"]:
             st = "known"
         status[st] += 1
     ats = Counter(r["ats"] for r in states.values() if r["status"] == "found")

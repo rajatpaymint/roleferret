@@ -14,6 +14,7 @@ REGISTRY = Path(__file__).resolve().parent.parent / "registry"
 BOARD_COLUMNS = ("ats", "token", "company", "domain", "sector", "region", "method", "status", "last_checked")
 VC_BOARD_COLUMNS = ("name", "url", "platform", "region", "cap")
 COMPANY_COLUMNS = ("name", "domain", "sector", "sources", "priority")
+SKIP_BOARD_COLUMNS = ("ats", "token", "reason")
 
 
 def _path(name: str, registry_dir: Optional[Path]) -> Path:
@@ -46,7 +47,24 @@ def load_boards(registry_dir: Optional[Path] = None) -> List[Dict[str, str]]:
 
 
 def save_boards(rows: Iterable[Dict], registry_dir: Optional[Path] = None) -> int:
-    return _write(_path("boards.csv", registry_dir), BOARD_COLUMNS, rows, _board_key)
+    """Write boards.csv, keeping only the first row of each (ats, token.lower()) board."""
+    seen = set()
+    unique = []
+    for r in rows:
+        k = ((r.get("ats") or "").strip(), (r.get("token") or "").strip().lower())
+        if k in seen:
+            continue
+        seen.add(k)
+        unique.append(r)
+    return _write(_path("boards.csv", registry_dir), BOARD_COLUMNS, unique, _board_key)
+
+
+def load_skip_boards(registry_dir: Optional[Path] = None) -> Dict[Tuple[str, str], str]:
+    """registry/skip_boards.csv as {(ats, token.lower()): reason}: boards that fetch skips, discovery never
+    adds and suggest refuses (e.g. a board of store/restaurant roles)."""
+    return {(r["ats"].strip(), r["token"].strip().lower()): r["reason"].strip()
+            for r in _read(_path("skip_boards.csv", registry_dir), SKIP_BOARD_COLUMNS)
+            if r["ats"].strip() and r["token"].strip()}
 
 
 def load_vc_boards(registry_dir: Optional[Path] = None) -> List[Dict[str, str]]:

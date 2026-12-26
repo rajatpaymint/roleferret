@@ -520,9 +520,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     ap.add_argument("--out", required=True)
     args = ap.parse_args(argv)
 
+    skip = registry_io.load_skip_boards()
+    boards = [b for b in registry_io.load_boards()
+              if ((b.get("ats") or "").strip(), (b.get("token") or "").strip().lower()) not in skip]
     conn = state.open_state(args.state)
     try:
-        jobs, summary = run(registry_io.load_boards(), registry_io.load_vc_boards(), conn, budget_s=args.budget,
+        jobs, summary = run(boards, registry_io.load_vc_boards(), conn, budget_s=args.budget,
                             workers=args.workers, limit=args.limit, ats=args.ats, getro_cap=args.getro_cap)
     finally:
         conn.close()

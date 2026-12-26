@@ -64,7 +64,8 @@ def _run(args: argparse.Namespace, mode: str, limit: Optional[int], priorities: 
     try:
         with httpx.Client(headers={"User-Agent": USER_AGENT}, follow_redirects=True) as client:
             summary = run.discover(conn, client, HostLimiter(default_interval=HOST_INTERVAL), None,
-                                   companies=registry_io.load_companies(reg), boards=boards, limit=limit,
+                                   companies=registry_io.load_companies(reg), boards=boards,
+                                   skip=registry_io.load_skip_boards(reg), limit=limit,
                                    hours=args.hours, priorities=priorities, workers=args.workers, stop=stop,
                                    log_path=Path(args.log) if args.log else None, mode=mode,
                                    echo=lambda s: print(s, flush=True))

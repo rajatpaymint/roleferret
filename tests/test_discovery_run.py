@@ -568,14 +568,29 @@ def test_ambiguous_candidate_unrelated_slug_needs_strong_corroboration(conn):
 
 # ---------- registry-specific ----------
 
-def test_known_board_domain_or_name_not_selected(conn):
+def test_known_board_domain_not_selected(conn):
     conn.boards.append({"ats": "lever", "token": "x", "company": "Beta Pvt Ltd", "domain": "www.alpha.com"})
     _add(conn, "alpha.com", name="Alpha")
-    _add(conn, "beta.io", name="Beta")
+    _add(conn, "beta.io", name="Beta")  # same company name, different domain: still checked
     _add(conn, "gamma.com", name="Gamma")
     _add(conn, "beta-old.com", name="Beta", status="none", checked_at=_ago(40))  # rechecks still run
     got = sorted(r["domain"] for r in _select(conn, known=drun.known_boards(conn.boards)))
-    assert got == ["beta-old.com", "gamma.com"]
+    assert got == ["beta-old.com", "beta.io", "gamma.com"]
+
+
+def test_found_row_whose_board_was_lost_self_heals(conn):
+    # discovery_state says found, but the registry commit never landed: rediscover and re-add the board
+    _add(conn, "acme.com", name="Acme")
+    _add(conn, "kept.com", name="Kept")
+    dstore.save(conn.db, "acme.com", {"status": "found", "ats": "lever", "slug": "Acme", "checked_at": NOW})
+    dstore.save(conn.db, "kept.com", {"status": "found", "ats": "lever", "slug": "kept", "checked_at": NOW})
+    conn.boards.append({"ats": "lever", "token": "KEPT", "company": "Kept", "domain": ""})
+    assert [r["domain"] for r in _select(conn, known=drun.known_boards(conn.boards))] == ["acme.com"]
+    scan = FakeScan({"acme.com": ScanResult("lever", "acme", "https://acme.com/c", note="found")})
+    s = _discover(conn, scan)
+    assert scan.calls == ["acme.com"] and s["boards_added"] == 1
+    assert [b["token"] for b in _boards(conn, "acme")] == ["acme"]
+    assert _select(conn, known=drun.known_boards(conn.boards)) == []
 
 
 def test_india_company_gets_india_board_region(conn):
