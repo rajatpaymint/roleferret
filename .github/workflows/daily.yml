@@ -18,11 +18,14 @@ on:
         description: "Fetch only a sample of N boards (testing; empty = all)"
         required: false
         default: ""
+      skip_guard:
+        description: "Publish without the drop guard (no --prev-manifest): for a first run or a deliberate reset"
+        type: boolean
+        default: false
 
+# The build job only reads the repo and opens issues; Pages rights are granted to the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
   issues: write
 
 # Shares state/pipeline.db (actions/cache) with weekly discovery: never run both at once.
@@ -40,9 +43,9 @@ jobs:
     outputs:
       data_status: ${{ steps.data.outputs.status }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
@@ -50,10 +53,10 @@ jobs:
         run: pip install "httpx>=0.27" "pyyaml>=6"
 
       - name: Restore pipeline state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: state/
-          key: state-${{ github.run_id }}
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
 
       - name: Fetch boards
@@ -72,16 +75,17 @@ jobs:
 
       - name: Save pipeline state
         if: always()
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v6
         with:
           path: state/
-          key: state-${{ github.run_id }}
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Publish
         id: publish
         env:
           FETCH_RC: ${{ steps.fetch.outputs.rc }}
           FORCE_GUARD: ${{ inputs.FORCE_GUARD }}
+          SKIP_GUARD: ${{ inputs.skip_guard }}
         run: |
           set +e
           base="${SITE_URL%/}"
@@ -93,7 +97,12 @@ jobs:
             rc=10; reason="fetch produced no jobs (exit code $FETCH_RC)"
           else
             # Exit 5 (outage) still publishes: the drop guard decides.
-            python -m pipeline.publish --in state/jobs.jsonl --prev-manifest "$base/data/manifest.json"
+            guard=(--prev-manifest "$base/data/manifest.json")
+            if [ "$SKIP_GUARD" = "true" ]; then
+              echo "::warning::skip_guard set: publishing without the drop guard"
+              guard=()
+            fi
+            python -m pipeline.publish --in state/jobs.jsonl "${guard[@]}"
             rc=$?
             case "$rc" in
               0) reason="" ;;
@@ -166,7 +175,7 @@ jobs:
           fi
           echo "::warning::$title: $REASON. Redeploying yesterday's data."
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: npm
@@ -183,14 +192,14 @@ jobs:
           ls -la dist dist/data
 
       - name: Upload site preview artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: site
           path: web/dist
           retention-days: 14
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: web/dist
 
@@ -211,17 +220,21 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    # Pages may be unavailable (a private repo on a free plan, or Pages not enabled yet): the deploy is
-    # allowed to fail without failing the run. The built site is always in the "site" artifact.
-    continue-on-error: true
+    permissions:
+      pages: write
+      id-token: write
+    # Before launch Pages may be unavailable (a private repo on a free plan, or Pages not enabled yet), so
+    # the deploy may fail without failing the run; the built site is always in the "site" artifact. Once
+    # the repo variable PAGES_LIVE is 'true', a failed deploy fails the run.
+    continue-on-error: ${{ vars.PAGES_LIVE != 'true' }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        continue-on-error: true
-        uses: actions/deploy-pages@v4
+        continue-on-error: ${{ vars.PAGES_LIVE != 'true' }}
+        uses: actions/deploy-pages@v5
 
       - name: Report
         env:

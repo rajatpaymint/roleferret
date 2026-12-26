@@ -31,20 +31,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.11"
 
       - name: Install pipeline dependencies
-        run: pip install "httpx>=0.27" "pyyaml>=6"
+        run: pip install "httpx>=0.27" "pyyaml>=6" "pytest>=8"
+
+      # GITHUB_TOKEN pushes don't trigger ci.yml, so the tests run here before the bot commits.
+      - name: Tests
+        run: python -m pytest -q
 
       - name: Restore pipeline state
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v6
         with:
           path: state/
-          key: state-${{ github.run_id }}
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: state-
 
       - name: Discover
@@ -60,14 +64,8 @@ jobs:
         if: always()
         run: python -m pipeline.discovery status | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Save pipeline state
-        if: always()
-        uses: actions/cache/save@v4
-        with:
-          path: state/
-          key: state-${{ github.run_id }}
-
       - name: Commit registry changes
+        if: github.ref == 'refs/heads/main'
         run: |
           if git diff --quiet -- registry/boards.csv; then
             echo "No registry changes."
@@ -79,10 +77,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add registry/boards.csv registry/VERSION
+          # CI has no .private-denylist: only the generic secret patterns run here.
+          if ! python scripts/scan_private.py --staged; then
+            echo "::error::the private-data scan flagged the staged registry change"
+            exit 1
+          fi
           git commit -m "registry: weekly discovery and health check (v$((v + 1)))"
           for i in 1 2 3; do
             git pull --rebase origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null || true
             sleep 10
           done
           echo "::error::could not push the registry update"
           exit 1
+
+      # Saved after the commit so the state matches what reached the registry. Still saved on failure:
+      # a found board whose registry commit was lost is rediscovered by the next run (self-heal).
+      - name: Save pipeline state
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: state/
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
