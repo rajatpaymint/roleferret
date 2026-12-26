@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💡 Share an idea or vote on others
+    url: https://github.com/rajatpaymint/roleferret/discussions/categories/ideas
+    about: Open-ended ideas and upvoting live in Discussions → Ideas.
+  - name: 🙋 Ask a question
+    url: https://github.com/rajatpaymint/roleferret/discussions/categories/q-a
+    about: Questions about using or self-hosting RoleFerret.
