@@ -6,6 +6,8 @@ import { StoreNotice } from '../components/StoreNotice';
 import { AiSettings } from '../components/AiSettings';
 import { clearAi, getProfileDoc, PROFILE_DOC_MAX, setProfileDoc } from '../ai/config';
 import { loadUsage, mergeUsage, USAGE_KEY as AI_USAGE_KEY } from '../ai/usage';
+import { MAIL_GUIDE_URL } from '../components/Footer';
+import { clearEmailJobs, getEmailJobs, initEmailJobs, replaceEmailJobs, useEmailJobs } from '../state/emailJobs';
 import { clearSmart } from '../state/smart';
 import { clearJobs, getJobs, initStore, replaceJobs, unhide, useJobs } from '../state/store';
 
@@ -20,12 +22,15 @@ export default function Settings() {
   const profile = useProfile();
   const { jobs, ready } = useJobs();
   const [note, setNote] = useState<Note>(null);
+  const { email } = useEmailJobs();
+  const emailCount = Object.keys(email).length;
   const hidden = Object.entries(jobs)
     .filter(([, s]) => s.status === 'hidden')
     .sort((a, b) => (b[1].history.at(-1)?.at || '').localeCompare(a[1].history.at(-1)?.at || ''));
 
   const exportAll = async () => {
     await initStore();
+    await initEmailJobs();
     // Never includes an AI key. Smart-check notes are left out (they're redone from the profile document).
     const backup = {
       app: 'roleferret',
@@ -35,6 +40,7 @@ export default function Settings() {
       jobState: getJobs(),
       aiUsage: loadUsage(),
       profileDoc: getProfileDoc() || undefined,
+      emailJobs: getEmailJobs(),
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -61,6 +67,8 @@ export default function Settings() {
       const what = p ? `your profile and saved jobs` : `your saved jobs (your profile stays as it is)`;
       if (!confirm(`Replace ${what} with this backup (${count} jobs)? This can't be undone.`)) return;
       const kept = await replaceJobs(data.jobState);
+      // Older backups have no email jobs; those keep the current ones.
+      if (data.emailJobs !== undefined) await replaceEmailJobs(data.emailJobs);
       if (p) saveProfile(p);
       if (typeof data.profileDoc === 'string' && data.profileDoc.trim()) setProfileDoc(data.profileDoc.slice(0, PROFILE_DOC_MAX));
       // Never lowers this month's usage (that would loosen the cap).
@@ -72,10 +80,11 @@ export default function Settings() {
   };
 
   const resetAll = async () => {
-    if (!confirm('Delete your profile, shortlist, tracker, cached jobs and AI key and settings from this browser? Export first if you want a copy.')) return;
+    if (!confirm('Delete your profile, shortlist, tracker, email jobs, cached jobs and AI key and settings from this browser? Export first if you want a copy.')) return;
     saveProfile(null);
     await clearJobs();
     await clearSmart();
+    await clearEmailJobs();
     await clearDataCache();
     try {
       localStorage.removeItem(AI_USAGE_KEY);
@@ -154,6 +163,30 @@ export default function Settings() {
           )}
         </div>
 
+        <div class="panel">
+          <h3 class="first">Email jobs</h3>
+          <p class="sub">
+            {emailCount
+              ? `${emailCount} ${emailCount === 1 ? 'job' : 'jobs'} imported from your alert emails (kept for 30 days).`
+              : 'No email jobs. Import them in the Inbox with a file from RoleFerret Mail.'}{' '}
+            <a href={MAIL_GUIDE_URL} target="_blank" rel="noopener noreferrer">How RoleFerret Mail works</a>
+          </p>
+          {emailCount > 0 && (
+            <div class="row gap-top">
+              <button
+                type="button"
+                class="danger"
+                onClick={async () => {
+                  if (!confirm(`Remove all ${emailCount} email jobs from this browser? Saved or tracked ones stay in your shortlist and tracker.`)) return;
+                  await clearEmailJobs();
+                  setNote({ ok: true, text: 'Removed all email jobs.' });
+                }}
+              >
+                Remove all email jobs
+              </button>
+            </div>
+          )}
+        </div>
       </div>
       <AiSettings />
     </section>

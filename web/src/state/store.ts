@@ -313,7 +313,7 @@ function cleanSnapshot(v: unknown, id: string): JobRecord | undefined {
     l: str(o.l) ?? '',
     r: o.r === 1 || o.r === true ? 1 : 0,
     u: str(o.u) ?? '',
-    s: o.s === 'v' ? 'v' : 'c',
+    s: o.s === 'v' || o.s === 'e' ? o.s : 'c',
     v: str(o.v) ?? null,
     g: o.g === 'rm' ? 'rm' : 'in',
     f: Array.isArray(o.f) ? o.f.filter((n): n is number => typeof n === 'number' && Number.isInteger(n) && n >= 0) : [],

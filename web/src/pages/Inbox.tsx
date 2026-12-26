@@ -7,8 +7,9 @@ import { loadManifest, loadRecords, shardsFor, updatedLabel, vocabOutdated, type
 import type { JobRecord } from '../data/types';
 import { familyLabel } from '../profile/library';
 import { saveProfile, useProfile } from '../profile/storage';
-import { scoreInWorker, warmScorer } from '../score/client';
+import { scoreInWorker, warmScorer, type ShardPart } from '../score/client';
 import type { ScoreResult } from '../score/scorer';
+import { VOCAB_NOTE, emailOnly, importEmailJobs, parseEmailFile, useEmailJobs } from '../state/emailJobs';
 import { pruneSmart, setSmart, useSmart } from '../state/smart';
 import { restoreJob, setStatus, useJobs, type JobState, type Status } from '../state/store';
 
@@ -48,6 +49,8 @@ export default function Inbox() {
   const [attempt, setAttempt] = useState(0);
   const { hasKey, hasProfileDoc } = useAi();
   const [smart, setSmartUi] = useState<SmartUi>({ s: 'idle' });
+  const { email, version: emailVersion } = useEmailJobs();
+  const [importNote, setImportNote] = useState<{ ok: boolean; text: string; vocab?: boolean } | null>(null);
   const smartHint = !hasKey ? NO_KEY_HINT : !hasProfileDoc ? NO_PROFILE_HINT : '';
 
   const shardKey = profile ? shardsFor(profile).join(',') : '';
@@ -62,11 +65,18 @@ export default function Inbox() {
     return () => void (live = false);
   }, [shardKey, attempt]);
 
+  // Email jobs the daily data doesn't already have (same id, or same company + title), as one extra part.
+  const emailPart = useMemo<ShardPart | null>(() => {
+    if (!data) return null;
+    const records = emailOnly(email, data.records);
+    return records.length ? { key: `email${emailVersion}:email`, records } : null;
+  }, [data, email, emailVersion]);
+
   useEffect(() => {
     if (!profile || !data) return;
     let live = true;
     setScoreError('');
-    scoreInWorker(profile, data.parts).then(
+    scoreInWorker(profile, emailPart ? [...data.parts, emailPart] : data.parts).then(
       (r) => {
         if (!live) return;
         setResults(r.results);
@@ -75,7 +85,7 @@ export default function Inbox() {
       (e) => live && setScoreError(String(e?.message || e)),
     );
     return () => void (live = false);
-  }, [profile, data]);
+  }, [profile, data, emailPart]);
 
   // Back on a tab left open for a while: pick up a newer data run.
   useEffect(() => {
@@ -94,8 +104,9 @@ export default function Inbox() {
   const byId = useMemo(() => {
     const m = new Map<string, JobRecord>();
     for (const r of data?.records || []) m.set(r.i, r);
+    for (const r of emailPart?.records || []) m.set(r.i, r);
     return m;
-  }, [data]);
+  }, [data, emailPart]);
 
   // Smart-check results for jobs that have left today's data are dropped.
   useEffect(() => {
@@ -151,6 +162,29 @@ export default function Inbox() {
   const act = (s: ScoreResult, rec: JobRecord, status: Status, verb: string) => {
     const prev = setStatus(s.i, status, { rec, score: s.score, family: s.family, reason: s.reason });
     setUndo({ id: s.i, label: `${verb} ${rec.c}`, prev });
+  };
+
+  const importEmail = async (file: File | undefined) => {
+    if (!file) return;
+    try {
+      if (file.size > 5_000_000) throw new Error('That file is too large to be a RoleFerret Mail file.');
+      let raw: unknown;
+      try {
+        raw = JSON.parse(await file.text());
+      } catch {
+        throw new Error('That file is not valid JSON.');
+      }
+      const parsed = parseEmailFile(raw, __VOCAB_HASH__);
+      const { added, total } = await importEmailJobs(parsed.records);
+      const skipped = parsed.skipped ? ` ${parsed.skipped} invalid ${parsed.skipped === 1 ? 'entry was' : 'entries were'} skipped.` : '';
+      setImportNote({
+        ok: true,
+        text: `Imported ${added} new email ${added === 1 ? 'job' : 'jobs'} (${total} in all; older than 30 days are dropped).${skipped}`,
+        vocab: parsed.vocabMismatch,
+      });
+    } catch (e) {
+      setImportNote({ ok: false, text: `Import failed: ${e instanceof Error ? e.message : String(e)}` });
+    }
   };
 
   const topJobs = () => visible.slice(0, 50).map((s) => ({ id: s.i, rec: byId.get(s.i)! }));
@@ -218,12 +252,40 @@ export default function Inbox() {
           >
             ✦ Check my top 50
           </button>
+          <label class="btn" title="Import a roleferret-email-jobs.json file made by RoleFerret Mail">
+            ✉ Import email jobs
+            <input
+              type="file"
+              accept="application/json,.json"
+              class="sr-only"
+              onChange={(e) => {
+                const input = e.target as HTMLInputElement;
+                importEmail(input.files?.[0]).finally(() => (input.value = ''));
+              }}
+            />
+          </label>
           <a class="btn" href="#/setup">Edit interests</a>
         </div>
       </div>
       {smartHint && <p class="meta smart-hint">Smart check: {smartHint.toLowerCase()}.</p>}
 
       <StoreNotice />
+
+      {importNote && (
+        <div class={'notice row ' + (importNote.ok ? 'ok' : 'err')} role="status">
+          <span>
+            {importNote.text}
+            {importNote.vocab && <> {VOCAB_NOTE}</>}{' '}
+            {!importNote.ok && (
+              <a href="#/about">What is RoleFerret Mail?</a>
+            )}
+          </span>
+          <span class="spacer" />
+          <button type="button" class="ghost icon" aria-label="Dismiss" onClick={() => setImportNote(null)}>
+            ×
+          </button>
+        </div>
+      )}
 
       {smart.s === 'confirm' && (
         <div class="notice row" role="status">
@@ -255,7 +317,7 @@ export default function Inbox() {
         </div>
       )}
 
-      <Filters value={filters} families={profile.families} onChange={changeFilters} />
+      <Filters value={filters} families={profile.families} onChange={changeFilters} hasEmail={!!emailPart || filters.source === 'e'} />
 
       {undo && (
         <div class="notice ok row" role="status">

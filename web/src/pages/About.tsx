@@ -1,4 +1,4 @@
-import { CONTACT, REPO_URL, SUGGEST_URL } from '../components/Footer';
+import { CONTACT, FEATURE_URL, IDEAS_URL, MAIL_GUIDE_URL, REPO_URL, SUGGEST_URL } from '../components/Footer';
 
 export default function About() {
   return (
@@ -16,6 +16,19 @@ export default function About() {
         <p>
           Jobs from a fund's portfolio board are credited on the card as <b>"via &lt;fund&gt; portfolio"</b>. Thank you to those funds
           for publishing their boards.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3 class="first">Jobs from your alert emails (optional)</h3>
+        <p>
+          <b>RoleFerret Mail</b> is a small helper you run on your own computer. It reads the job-alert emails LinkedIn, iimjobs and
+          Wellfound send to your Gmail, read-only, and writes a file you import in the Inbox with <b>Import email jobs</b>. Your
+          password stays in your computer's keychain and your mail never leaves your computer. Only those three senders' alert
+          emails are understood so far; parsers for other boards are welcome.
+        </p>
+        <p>
+          <a href={MAIL_GUIDE_URL} target="_blank" rel="noopener noreferrer">Read the RoleFerret Mail guide</a>
         </p>
       </div>
 
@@ -38,6 +51,15 @@ export default function About() {
         </p>
         <p>
           Know a startup we're missing? <a href={SUGGEST_URL} target="_blank" rel="noopener noreferrer">Suggest a company</a>.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h3 class="first">Help shape RoleFerret</h3>
+        <p>
+          Have an idea for RoleFerret? Share it in{' '}
+          <a href={IDEAS_URL} target="_blank" rel="noopener noreferrer">Ideas on GitHub Discussions</a>, or use the{' '}
+          <a href={FEATURE_URL} target="_blank" rel="noopener noreferrer">feature request form</a>.
         </p>
       </div>
 

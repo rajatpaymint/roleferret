@@ -201,6 +201,7 @@ label.check { display: inline-flex; gap: 8px; align-items: center; font-weight: 
 .chip { font-size: 11.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .chip.track { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
 .chip.src-vc { background: var(--vc-bg); border-color: transparent; color: var(--vc); }
+.chip.src-email { background: color-mix(in srgb, var(--accent-2) 14%, transparent); border-color: transparent; color: var(--text); }
 .chip.new { background: color-mix(in srgb, var(--great) 14%, transparent); border-color: transparent; color: var(--great); }
 .reason { font-size: 12.5px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line-strong); }
 .links { font-size: 12.5px; font-weight: 600; margin-top: 8px; display: flex; gap: 14px; flex-wrap: wrap; }

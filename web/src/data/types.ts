@@ -1,4 +1,4 @@
-/** One compact job record as published by pipeline/features.py `extract`. */
+/** One compact job record as published by pipeline/features.py `extract` (or written by RoleFerret Mail). */
 export interface JobRecord {
   /** stable id: sha1(canonical url)[:12] */
   i: string;
@@ -12,9 +12,9 @@ export interface JobRecord {
   r: 0 | 1;
   /** posting url */
   u: string;
-  /** source: v = VC portfolio board, c = company board */
-  s: 'v' | 'c';
-  /** "via <fund>" for VC-board jobs */
+  /** source: v = VC portfolio board, c = company board, e = the visitor's own alert email (RoleFerret Mail) */
+  s: 'v' | 'c' | 'e';
+  /** "via <fund>" for VC-board jobs; the sender (linkedin, iimjobs, wellfound) for email jobs */
   v: string | null;
   /** region shard: in = India, rm = remote */
   g: 'in' | 'rm';

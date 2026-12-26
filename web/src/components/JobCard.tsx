@@ -7,6 +7,8 @@ import type { JobRecord } from '../data/types';
 import { hue, monogram, safeUrl } from '../util';
 import { ScoreGauge } from './ScoreGauge';
 
+const SENDER_LABEL: Record<string, string> = { linkedin: 'LinkedIn', iimjobs: 'iimjobs', wellfound: 'Wellfound' };
+
 export interface JobCardProps {
   rec: JobRecord;
   score?: number;
@@ -46,6 +48,11 @@ export function JobCard({ rec, score, familyLabel, reason, aiNote, isNew, chips,
           {rec.l && <span class="chip" title={rec.l}>{rec.l}</span>}
           {rec.r === 1 && !/remote/i.test(rec.l) && <span class="chip">Remote</span>}
           {rec.s === 'v' && <span class="chip src-vc">VC portfolio</span>}
+          {rec.s === 'e' && (
+            <span class="chip src-email" title={rec.v ? `From your ${SENDER_LABEL[rec.v] || rec.v} alert email` : 'From your alert email'}>
+              ✉ Email alert
+            </span>
+          )}
           {isNew && <span class="chip new">New today</span>}
           {chips}
         </div>

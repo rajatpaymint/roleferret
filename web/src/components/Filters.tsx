@@ -5,7 +5,7 @@ export interface FilterState {
   min: number;
   region: '' | 'in' | 'rm';
   loc: string;
-  source: '' | 'v' | 'c';
+  source: '' | 'v' | 'c' | 'e';
   newToday: boolean;
 }
 
@@ -23,7 +23,18 @@ function matches(f: FilterState, patch: Partial<FilterState>): boolean {
   return (Object.keys(patch) as (keyof FilterState)[]).every((k) => f[k] === patch[k]);
 }
 
-export function Filters({ value, families, onChange }: { value: FilterState; families: string[]; onChange: (f: FilterState) => void }) {
+export function Filters({
+  value,
+  families,
+  onChange,
+  hasEmail = false,
+}: {
+  value: FilterState;
+  families: string[];
+  onChange: (f: FilterState) => void;
+  /** show the "Email alerts" source option (the visitor imported email jobs) */
+  hasEmail?: boolean;
+}) {
   const set = (patch: Partial<FilterState>) => onChange({ ...value, ...patch });
   const quick = (patch: Partial<FilterState>) => {
     if (matches(value, patch)) {
@@ -63,6 +74,7 @@ export function Filters({ value, families, onChange }: { value: FilterState; fam
           <option value="">All sources</option>
           <option value="v">VC portfolio boards</option>
           <option value="c">Company boards</option>
+          {hasEmail && <option value="e">Email alerts</option>}
         </select>
         <label class="check min">
           Min
