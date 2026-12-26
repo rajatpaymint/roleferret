@@ -4,6 +4,9 @@ import {
   DEFAULT_MODELS,
   forgetKey,
   getKey,
+  getProfileDoc,
+  PROFILE_DOC_MAX,
+  setProfileDoc,
   isRemembered,
   keyHint,
   PROVIDERS,
@@ -16,7 +19,71 @@ import { formatCost, loadUsage, resetUsage } from '../ai/usage';
 
 type Note = { ok: boolean; text: string } | null;
 
+function ProfileDoc() {
+  const { hasProfileDoc } = useAi();
+  const [text, setText] = useState(getProfileDoc);
+  const [saved, setSaved] = useState(false);
+  const dirty = text !== getProfileDoc();
+  return (
+    <div class="panel ai-panel">
+      <h3 class="first">Your profile document</h3>
+      <p class="sub">
+        The facts AI drafting and checks may use: roles, employers, dates, achievements with numbers, skills and education, in
+        markdown. Drafts use only what's here. "Start from my resume" in setup fills it for you. Stored only in this browser.
+      </p>
+      <textarea
+        class="profile-doc"
+        rows={14}
+        maxLength={PROFILE_DOC_MAX}
+        aria-label="Profile document"
+        placeholder={'# Your name\n\n## Roles\n- Title, Employer (2021–2025): achievement with a number\n\n## Skills\n...\n\n## Education\n...'}
+        value={text}
+        onInput={(e) => {
+          setText((e.target as HTMLTextAreaElement).value);
+          setSaved(false);
+        }}
+      />
+      <div class="row gap-top">
+        <button
+          type="button"
+          class="primary"
+          disabled={!dirty}
+          onClick={() => {
+            setProfileDoc(text);
+            setSaved(true);
+          }}
+        >
+          Save profile document
+        </button>
+        {hasProfileDoc && (
+          <button
+            type="button"
+            class="ghost"
+            onClick={() => {
+              if (!confirm('Delete your profile document from this browser?')) return;
+              setProfileDoc('');
+              setText('');
+            }}
+          >
+            Delete
+          </button>
+        )}
+        {saved && !dirty && <span class="meta ok">Saved.</span>}
+      </div>
+    </div>
+  );
+}
+
 export function AiSettings() {
+  return (
+    <>
+      <AiKeyPanel />
+      <ProfileDoc />
+    </>
+  );
+}
+
+function AiKeyPanel() {
   const { settings, hasKey, mock } = useAi();
   const [keyInput, setKeyInput] = useState('');
   const [remember, setRemember] = useState(isRemembered);

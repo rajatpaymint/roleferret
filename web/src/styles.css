@@ -330,3 +330,9 @@ footer.foot a:hover { color: var(--text); }
 .field .row input { flex: 1 1 auto; min-width: 0; }
 .field.cap input { max-width: 160px; }
 .risk { margin: 6px 0 10px; max-width: 720px; }
+.resume-start { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.resume-start .notice { margin: 12px 0 0; }
+.btn.is-disabled { opacity: .5; cursor: not-allowed; }
+.extracted { flex-basis: 100%; font-weight: 500; }
+.extracted pre { max-height: 220px; overflow: auto; white-space: pre-wrap; font-size: 12px; background: var(--surface-2); padding: 10px; border-radius: 10px; }
+textarea.profile-doc { min-height: 260px; margin-top: 12px; }

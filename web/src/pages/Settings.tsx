@@ -4,7 +4,7 @@ import { familyLabel } from '../profile/library';
 import { sanitizeProfile, saveProfile, useProfile } from '../profile/storage';
 import { StoreNotice } from '../components/StoreNotice';
 import { AiSettings } from '../components/AiSettings';
-import { clearAi } from '../ai/config';
+import { clearAi, getProfileDoc, PROFILE_DOC_MAX, setProfileDoc } from '../ai/config';
 import { loadUsage, sanitizeUsage, USAGE_KEY as AI_USAGE_KEY } from '../ai/usage';
 import { clearJobs, getJobs, initStore, replaceJobs, unhide, useJobs } from '../state/store';
 
@@ -33,6 +33,7 @@ export default function Settings() {
       profile,
       jobState: getJobs(),
       aiUsage: loadUsage(),
+      profileDoc: getProfileDoc() || undefined,
     };
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -60,6 +61,7 @@ export default function Settings() {
       if (!confirm(`Replace ${what} with this backup (${count} jobs)? This can't be undone.`)) return;
       const kept = await replaceJobs(data.jobState);
       if (p) saveProfile(p);
+      if (typeof data.profileDoc === 'string' && data.profileDoc.trim()) setProfileDoc(data.profileDoc.slice(0, PROFILE_DOC_MAX));
       if (data.aiUsage && typeof data.aiUsage === 'object') {
         try {
           localStorage.setItem(AI_USAGE_KEY, JSON.stringify(sanitizeUsage(data.aiUsage)));

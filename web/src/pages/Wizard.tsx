@@ -6,6 +6,8 @@ import { loadProfile, saveProfile } from '../profile/storage';
 import { LEVELS, type Level, type Profile } from '../profile/types';
 import { navigate } from '../router';
 import { scoreInWorker } from '../score/client';
+import { ResumeStart } from '../components/ResumeStart';
+import type { ResumeProfile } from '../ai/resume';
 
 const STEPS = ['Roles', 'Seniority', 'Location', 'Sectors', 'Never show'];
 const DEFAULT_TERMS = new Map(FAMILY_INFO.map((f) => [f.id, f.title_terms]));
@@ -91,6 +93,16 @@ export default function Wizard() {
   };
 
   /** Start over from a clean profile (when the current one breaks scoring). */
+  /** Pre-fill from a resume: only fields the AI found are replaced. */
+  const fromResume = (r: ResumeProfile) =>
+    setP((cur) => ({
+      ...cur,
+      families: r.families.length ? r.families : cur.families,
+      seniority: r.seniority.length ? r.seniority : cur.seniority,
+      cities: r.cities.length ? r.cities : cur.cities,
+      sectors: r.sectors.length ? r.sectors : cur.sectors,
+    }));
+
   const resetProfile = () => {
     saveProfile(null);
     const fresh = defaultProfile();
@@ -157,6 +169,7 @@ export default function Wizard() {
       <div class="panel wiz-body">
         {step === 0 && (
           <>
+            <ResumeStart onProfile={fromResume} />
             <h3>Which roles? <span class="meta">Pick 1 to {MAX_FAMILIES}.</span></h3>
             <div class="choices">
               {FAMILY_INFO.map((f) => {
