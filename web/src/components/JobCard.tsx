@@ -12,6 +12,8 @@ export interface JobCardProps {
   score?: number;
   familyLabel?: string;
   reason?: string;
+  /** AI smart-check note */
+  aiNote?: string;
   isNew?: boolean;
   /** extra chips, e.g. a status */
   chips?: ComponentChildren;
@@ -19,7 +21,7 @@ export interface JobCardProps {
   children?: ComponentChildren;
 }
 
-export function JobCard({ rec, score, familyLabel, reason, isNew, chips, children }: JobCardProps) {
+export function JobCard({ rec, score, familyLabel, reason, aiNote, isNew, chips, children }: JobCardProps) {
   const url = safeUrl(rec.u);
   const h = hue(rec.c);
   return (
@@ -50,6 +52,7 @@ export function JobCard({ rec, score, familyLabel, reason, isNew, chips, childre
         {rec.x && <div class="snippet">{rec.x}</div>}
         {rec.s === 'v' && rec.v && <div class="via meta">via {rec.v} portfolio</div>}
         {reason && <div class="reason">{reason}</div>}
+        {aiNote && <div class="ai-note">AI: {aiNote}</div>}
       </div>
       <div class="side">
         {score !== undefined && <ScoreGauge score={score} />}

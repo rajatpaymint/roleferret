@@ -108,6 +108,7 @@ export default function Shortlist() {
           score={s.score}
           familyLabel={s.family ? familyLabel(s.family) : undefined}
           reason={s.reason}
+          aiNote={s.smart?.note}
           chips={
             <>
               {!s.snapshot && <span class="chip">No longer listed</span>}

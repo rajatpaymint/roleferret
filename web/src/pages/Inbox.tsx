@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
+import { NO_KEY_HINT, NO_PROFILE_HINT, getProfileDoc, useAi } from '../ai/config';
 import { Filters, NO_FILTERS, type FilterState } from '../components/Filters';
 import { JobCard } from '../components/JobCard';
 import { StoreNotice } from '../components/StoreNotice';
@@ -8,13 +9,22 @@ import { familyLabel } from '../profile/library';
 import { saveProfile, useProfile } from '../profile/storage';
 import { scoreInWorker } from '../score/client';
 import type { ScoreResult } from '../score/scorer';
-import { restoreJob, setStatus, useJobs, type JobState, type Status } from '../state/store';
+import { restoreJob, setSmart, setStatus, useJobs, type JobState, type Status } from '../state/store';
 
 const PAGE = 50;
 const MANIFEST_MAX_AGE = 60 * 60 * 1000;
 // Filters and page survive navigating away and back within a visit.
 let lastFilters: FilterState = NO_FILTERS;
 let lastPage = 0;
+
+type SmartUi =
+  | { s: 'idle' }
+  | { s: 'confirm'; n: number; est: string; model: string }
+  | { s: 'running'; done: number; n: number }
+  | { s: 'done'; text: string }
+  | { s: 'error'; text: string };
+
+const clamp = (n: number) => Math.max(0, Math.min(100, n));
 
 interface Undo {
   id: string;
@@ -34,6 +44,9 @@ export default function Inbox() {
   const [page, setPage] = useState(lastPage);
   const [undo, setUndo] = useState<Undo | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const { hasKey, hasProfileDoc } = useAi();
+  const [smart, setSmartUi] = useState<SmartUi>({ s: 'idle' });
+  const smartHint = !hasKey ? NO_KEY_HINT : !hasProfileDoc ? NO_PROFILE_HINT : '';
 
   const shardKey = profile ? shardsFor(profile).join(',') : '';
   useEffect(() => {
@@ -81,10 +94,23 @@ export default function Inbox() {
     return m;
   }, [data]);
 
+  /** Results with smart-check adjustments applied (clamped), re-sorted when any score changed. */
+  const adjusted = useMemo(() => {
+    if (!results) return null;
+    let changed = false;
+    const out = results.map((s) => {
+      const a = jobs[s.i]?.smart?.adjust;
+      if (!a) return s;
+      changed = true;
+      return { ...s, score: clamp(s.score + a) };
+    });
+    return changed ? out.sort((a, b) => b.score - a.score) : out;
+  }, [results, jobs]);
+
   const visible = useMemo(() => {
-    if (!results || !data) return [];
+    if (!adjusted || !data) return [];
     const loc = filters.loc.trim().toLowerCase();
-    return results.filter((s) => {
+    return adjusted.filter((s) => {
       const st = jobs[s.i]?.status;
       if (st && st !== 'new') return false;
       const r = byId.get(s.i);
@@ -97,7 +123,7 @@ export default function Inbox() {
       if (loc && !r.l.toLowerCase().includes(loc)) return false;
       return true;
     });
-  }, [results, data, byId, jobs, filters]);
+  }, [adjusted, data, byId, jobs, filters]);
 
   const pages = Math.max(1, Math.ceil(visible.length / PAGE));
   const cur = Math.min(page, pages - 1);
@@ -117,6 +143,38 @@ export default function Inbox() {
   const act = (s: ScoreResult, rec: JobRecord, status: Status, verb: string) => {
     const prev = setStatus(s.i, status, { rec, score: s.score, family: s.family, reason: s.reason });
     setUndo({ id: s.i, label: `${verb} ${rec.c}`, prev });
+  };
+
+  const topJobs = () => visible.slice(0, 50).map((s) => ({ id: s.i, rec: byId.get(s.i)! }));
+
+  const askSmart = async () => {
+    try {
+      const [{ smartCostEstimate }, { formatCost }, { loadSettings, modelsFor }] = await Promise.all([
+        import('../ai/smart'),
+        import('../ai/usage'),
+        import('../ai/config'),
+      ]);
+      const top = topJobs();
+      setSmartUi({ s: 'confirm', n: top.length, est: formatCost(smartCostEstimate(top.map((j) => j.rec), getProfileDoc())), model: modelsFor(loadSettings()).check });
+    } catch {
+      setSmartUi({ s: 'error', text: "The smart check didn't load. Check your connection and try again." });
+    }
+  };
+
+  const runSmart = async () => {
+    const top = topJobs();
+    setSmartUi({ s: 'running', done: 0, n: top.length });
+    try {
+      const { smartCheck } = await import('../ai/smart');
+      const n = await smartCheck(top, getProfileDoc(), (res, done) => {
+        setSmart(res);
+        setSmartUi({ s: 'running', done, n: top.length });
+      });
+      setSmartUi({ s: 'done', text: `Checked ${n} of ${top.length} jobs. Notes are on the cards; clear mismatches rank lower.` });
+    } catch (e) {
+      const { errorText } = await import('../ai/providers');
+      setSmartUi({ s: 'error', text: errorText(e) + ' Jobs checked before this kept their notes.' });
+    }
   };
 
   if (!profile)
@@ -142,10 +200,52 @@ export default function Inbox() {
             {results && <span class="meta"> · scored in {ms} ms</span>}
           </p>
         </div>
-        <a class="btn" href="#/setup">Edit interests</a>
+        <div class="row">
+          <button
+            type="button"
+            disabled={!!smartHint || !visible.length || smart.s === 'running' || smart.s === 'confirm'}
+            title={smartHint || 'AI adds a one-line fit note to your top 50 and lowers clear mismatches'}
+            aria-label={smartHint ? `Check my top 50 (${smartHint})` : undefined}
+            onClick={askSmart}
+          >
+            ✦ Check my top 50
+          </button>
+          <a class="btn" href="#/setup">Edit interests</a>
+        </div>
       </div>
+      {smartHint && <p class="meta smart-hint">Smart check: {smartHint.toLowerCase()}.</p>}
 
       <StoreNotice />
+
+      {smart.s === 'confirm' && (
+        <div class="notice row" role="status">
+          <span>
+            Send your profile document and the title, company and snippet of your top {smart.n} jobs to {smart.model} in{' '}
+            {Math.ceil(smart.n / 10)} calls? Estimated cost {smart.est}.
+          </span>
+          <span class="spacer" />
+          <button type="button" class="primary" onClick={runSmart}>
+            Run check
+          </button>
+          <button type="button" class="ghost" onClick={() => setSmartUi({ s: 'idle' })}>
+            Cancel
+          </button>
+        </div>
+      )}
+      {smart.s === 'running' && (
+        <div class="notice" role="status" aria-live="polite">
+          Checking your top jobs… {smart.done} of {smart.n}
+        </div>
+      )}
+      {(smart.s === 'done' || smart.s === 'error') && (
+        <div class={'notice row ' + (smart.s === 'done' ? 'ok' : 'err')} role="status">
+          <span>{smart.text}</span>
+          <span class="spacer" />
+          <button type="button" class="ghost icon" aria-label="Dismiss" onClick={() => setSmartUi({ s: 'idle' })}>
+            ×
+          </button>
+        </div>
+      )}
 
       <Filters value={filters} families={profile.families} onChange={changeFilters} />
 
@@ -224,7 +324,15 @@ export default function Inbox() {
         slice.map((s) => {
           const rec = byId.get(s.i)!;
           return (
-            <JobCard key={s.i} rec={rec} score={s.score} familyLabel={familyLabel(s.family)} reason={s.reason} isNew={rec.d === data!.today}>
+            <JobCard
+              key={s.i}
+              rec={rec}
+              score={s.score}
+              familyLabel={familyLabel(s.family)}
+              reason={s.reason}
+              aiNote={jobs[s.i]?.smart?.note}
+              isNew={rec.d === data!.today}
+            >
               <button type="button" class="primary" onClick={() => act(s, rec, 'shortlisted', 'Shortlisted')}>
                 ★ Shortlist
               </button>
