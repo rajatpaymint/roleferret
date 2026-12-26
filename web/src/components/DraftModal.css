@@ -18,3 +18,5 @@
   .modal-in { padding: 14px; }
   .draft-preview { padding: 6px; }
 }
+.notice.warn { background: color-mix(in srgb, var(--fair) 18%, transparent); margin: 0; }
+.notice.unmatched ul { margin: 6px 0 0; padding-left: 18px; font-weight: 500; }

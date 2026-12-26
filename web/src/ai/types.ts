@@ -20,6 +20,8 @@ export interface Draft {
   at?: string;
   /** bullets and sentences the truth check removed */
   removed?: string[];
+  /** flags the truth check raised that couldn't be located in the draft: the visitor must review these */
+  unmatched?: string[];
 }
 
 export interface Smart {
@@ -57,6 +59,8 @@ export function sanitizeDraft(raw: unknown): Draft | null {
   if (at) out.at = at;
   const removed = list(o.removed, 400, 40);
   if (removed.length) out.removed = removed;
+  const unmatched = list(o.unmatched, 1000, 40);
+  if (unmatched.length) out.unmatched = unmatched;
   return out;
 }
 

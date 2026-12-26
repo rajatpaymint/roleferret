@@ -18,7 +18,7 @@
 
 /* The print host is laid out off screen (so it can be measured) and shown only when printing. */
 .print-host { position: fixed; left: -10000px; top: 0; }
-.print-host .print-page { width: 210mm; height: 297mm; overflow: hidden; }
+.print-host .print-page { width: 210mm; min-height: 297mm; }
 
 /* On-screen preview in the draft dialog. */
 .draft-preview .print-page { border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.18); padding: 26px 28px; max-width: 760px; margin: 0 auto; }
@@ -28,5 +28,7 @@
   html, body.printing { background: #fff !important; }
   body.printing > *:not(.print-host) { display: none !important; }
   body.printing .print-host { position: static; }
-  body.printing .print-host .print-page { break-after: avoid; page-break-after: avoid; }
+  /* Too long for one page (the dialog warns): let it flow onto a second page instead of clipping. */
+  /* A hair under A4 so a page that fits doesn't spill an empty second sheet. */
+  body.printing .print-host .print-page { min-height: calc(297mm - 1px); height: auto; overflow: visible; break-after: avoid; page-break-after: avoid; }
 }

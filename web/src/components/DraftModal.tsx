@@ -30,6 +30,8 @@ export default function DraftModal({ id, rec, draft, onClose }: DraftModalProps)
   const [tab, setTab] = useState<PageKind>('resume');
   const [busyDocx, setBusyDocx] = useState(false);
   const [redo, setRedo] = useState(!draft);
+  /** which page last printed past one A4 sheet */
+  const [tooLong, setTooLong] = useState<PageKind | null>(null);
   const url = safeUrl(rec.u);
   const profileDoc = getProfileDoc();
   const canDraft = hasKey && hasProfileDoc && jd.trim().length >= MIN_JD && !phase;
@@ -46,6 +48,7 @@ export default function DraftModal({ id, rec, draft, onClose }: DraftModalProps)
       setDraft(id, out);
       setRedo(false);
       setTab('resume');
+      setTooLong(null);
     } catch (e) {
       setError(errorText(e));
     } finally {
@@ -152,7 +155,7 @@ export default function DraftModal({ id, rec, draft, onClose }: DraftModalProps)
                 </button>
               </div>
               <span class="spacer" />
-              <button type="button" class="primary" onClick={() => printPage(tab, draft)}>
+              <button type="button" class="primary" onClick={() => setTooLong(printPage(tab, draft) ? tab : null)}>
                 Save as PDF
               </button>
               <button type="button" disabled={busyDocx} onClick={() => docx(tab)}>
@@ -162,6 +165,21 @@ export default function DraftModal({ id, rec, draft, onClose }: DraftModalProps)
                 Redraft
               </button>
             </div>
+            {tooLong === tab && (
+              <div class="notice warn" role="status">
+                Too long for one page: trim it, or use the DOCX download.
+              </div>
+            )}
+            {draft.unmatched?.length ? (
+              <div class="notice warn unmatched" role="alert">
+                <b>Flagged but couldn't be located automatically: review these before using the draft.</b>
+                <ul>
+                  {draft.unmatched.map((u, i) => (
+                    <li key={i}>{u}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
             {draft.removed?.length ? (
               <details class="removed">
                 <summary>
@@ -173,7 +191,7 @@ export default function DraftModal({ id, rec, draft, onClose }: DraftModalProps)
                   ))}
                 </ul>
               </details>
-            ) : (
+            ) : draft.unmatched?.length ? null : (
               <p class="meta">The truth check found nothing unsupported.</p>
             )}
             <div class="draft-preview">{tab === 'resume' ? <ResumePage draft={draft} /> : <CoverPage draft={draft} />}</div>

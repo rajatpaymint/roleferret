@@ -48,4 +48,31 @@ describe('applyTruthCheck', () => {
     expect(out).toEqual(draft);
     expect(removed).toEqual([]);
   });
+
+  it('matches paraphrased flags, reports unmatched ones, and does not over-remove short bullets', () => {
+    const d: Draft = {
+      resume: {
+        tagline: 'Payments engineer',
+        summary: 'Builds payment systems.',
+        sections: [
+          {
+            heading: 'Experience',
+            bullets: ['Python, SQL', 'Led migration of the Python, SQL, Kubernetes and Terraform stack to AWS in 2023.', 'Cut payment failures by 32%.'],
+          },
+        ],
+      },
+      cover: { paragraphs: ['Dear Hiring Team,', 'I won the National Engineering Award (2024). I enjoy hard problems.'] },
+    };
+    const { draft: out, removed, unmatched } = applyTruthCheck(d, [
+      // paraphrased: different wording, punctuation and parentheses
+      'Led the migration of the Python/SQL/Kubernetes and Terraform stack to AWS (2023)',
+      'Won the National Engineering Award in 2024',
+      // nowhere in the draft
+      'Managed a $5M annual budget',
+    ]);
+    expect(out.resume.sections[0].bullets).toEqual(['Python, SQL', 'Cut payment failures by 32%.']);
+    expect(out.cover.paragraphs).toEqual(['Dear Hiring Team,', 'I enjoy hard problems.']);
+    expect(removed).toHaveLength(2);
+    expect(unmatched).toEqual(['Managed a $5M annual budget']);
+  });
 });
