@@ -104,6 +104,14 @@
       "domain_terms": ["p&l", "p&l ownership", "business operations", "strategy and operations", "operating plan", "okrs", "business planning", "market expansion", "go-to-market", "unit economics", "board of directors", "revenue growth", "team building", "new product", "launch"],
       "ask_terms": ["founder", "0 to 1", "0-1", "zero to one", "p&l", "fundraising", "m&a", "leadership", "build", "scale", "hands-on", "startup"],
       "exclude_terms": ["hotel general manager", "restaurant", "resort"]
+    },
+    {
+      "id": "consulting_advisory",
+      "label": "Consulting & Advisory",
+      "title_terms": ["consultant", "consulting", "advisor", "adviser", "advisory", "fractional", "freelance", "contractor", "contract", "independent consultant", "strategy consultant", "management consultant", "board advisor", "startup advisor", "mentor", "part-time", "interim"],
+      "domain_terms": ["consulting", "business planning", "operating plan", "go-to-market", "market expansion", "unit economics", "process improvement", "cost optimization", "strategic initiatives", "special projects", "fundraising", "board meetings", "board of directors", "due diligence", "market research", "p&l"],
+      "ask_terms": ["structured problem solving", "first principles", "stakeholder management", "operator experience", "generalist", "ambiguity", "network", "hands-on", "ownership", "0 to 1", "founder", "startup"],
+      "exclude_terms": ["sales consultant", "sales advisor", "solutions consultant", "pre-sales consultant", "presales consultant", "customer service", "customer support", "customer care", "service advisor", "beauty advisor", "insurance advisor", "travel consultant", "call center"]
     }
   ],
   "sectors": {
