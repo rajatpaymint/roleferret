@@ -20,6 +20,9 @@ export interface Profile {
   remoteOnly?: boolean;
   globalRemote: boolean;
   relocate: boolean;
+  /** no location preference: every location earns the full location score and both shards load.
+   * Optional (older v1 profiles lack it); default false. */
+  anywhere?: boolean;
   /** 1 = India first, 0 = no preference */
   indiaFirst: number;
   /** sector ids from shared/families.json `sectors` */

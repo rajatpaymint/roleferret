@@ -54,6 +54,7 @@ export function sanitizeProfile(raw: unknown): Profile | null {
     remoteOnly: !!o.remoteOnly,
     globalRemote: !!o.globalRemote,
     relocate: !!o.relocate,
+    anywhere: !!o.anywhere,
     indiaFirst: Number.isFinite(n) ? Math.min(1, Math.max(0, n)) : 1,
     sectors: strings(o.sectors).filter((x) => SECTORS.has(x)),
     neverTitles: strings(o.neverTitles),

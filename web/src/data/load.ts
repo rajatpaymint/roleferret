@@ -21,9 +21,10 @@ function cacheStore(): UseStore | null {
   }
 }
 
-/** Shards for a profile: India unless the visitor only wants global remote; remote when any remote toggle is on. */
-export function shardsFor(p: Pick<Profile, 'globalRemote' | 'remoteIndia' | 'cities'> | null): Shard[] {
-  if (!p) return ['india', 'remote'];
+/** Shards for a profile: India unless the visitor only wants global remote; remote when any remote toggle is on;
+ * both for "anywhere". */
+export function shardsFor(p: Pick<Profile, 'globalRemote' | 'remoteIndia' | 'cities' | 'anywhere'> | null): Shard[] {
+  if (!p || p.anywhere) return ['india', 'remote'];
   const globalOnly = p.globalRemote && !p.remoteIndia && !p.cities.length;
   const out: Shard[] = [];
   if (!globalOnly) out.push('india');

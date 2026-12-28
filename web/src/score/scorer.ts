@@ -124,6 +124,7 @@ export interface CompiledProfile {
   remoteOnly: boolean;
   globalRemote: boolean;
   relocate: boolean;
+  anywhere: boolean;
   indiaFirst: number;
   vocab: string[];
   /** lazily filled: normalised vocab term and its word-bounded regex, by term id (shared per vocab) */
@@ -212,6 +213,7 @@ export function compileProfile(profile: Profile, library: FamilyLibrary = LIBRAR
     remoteOnly: !!profile.remoteOnly,
     globalRemote: !!profile.globalRemote,
     relocate: !!profile.relocate,
+    anywhere: !!profile.anywhere,
     indiaFirst: Number.isFinite(indiaFirst) ? Math.min(1, Math.max(0, indiaFirst)) : 1,
     vocab,
     vocabNorm: vc.norm,
@@ -319,6 +321,12 @@ function seniorityFactor(level: Level, known: boolean, cp: CompiledProfile): [nu
 }
 
 function locationFactor(p: PreparedRest, cp: CompiledProfile): [number, string] {
+  const [f, label] = placeFactor(p, cp);
+  // No location preference: every place earns the full location share (the label still says where).
+  return [cp.anywhere ? 1 : f, label];
+}
+
+function placeFactor(p: PreparedRest, cp: CompiledProfile): [number, string] {
   const { loc, remote, india, first } = p;
   if (india) {
     if (cp.hasCities && cp.cities.any(loc)) return [1, first];

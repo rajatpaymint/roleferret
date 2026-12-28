@@ -37,6 +37,7 @@ export function defaultProfile(): Profile {
     remoteOnly: false,
     globalRemote: false,
     relocate: false,
+    anywhere: false,
     indiaFirst: 1,
     sectors: [],
     neverTitles: [],

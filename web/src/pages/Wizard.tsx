@@ -233,63 +233,70 @@ export default function Wizard() {
         {step === 2 && (
           <>
             <h3>Where?</h3>
-            <div class="choices">
-              {CITY_CHIPS.map((c) => (
-                <Chip key={c} on={p.cities.includes(c)} onClick={() => update({ cities: toggle(p.cities, c) })}>
-                  {c}
-                </Chip>
-              ))}
-              {customCities.map((c) => (
-                <Chip key={c} on onClick={() => update({ cities: p.cities.filter((x) => x !== c) })}>
-                  {c} ×
-                </Chip>
-              ))}
-            </div>
-            <form
-              class="row city-add"
-              onSubmit={(e) => {
-                e.preventDefault();
-                addCity();
-              }}
-            >
-              <input
-                placeholder="Another city"
-                aria-label="Another city"
-                value={cityInput}
-                onInput={(e) => setCityInput((e.target as HTMLInputElement).value)}
-              />
-              <button type="submit" disabled={!cityInput.trim()}>Add</button>
-            </form>
-            <div class="toggles">
-              <label class="check">
-                <input type="checkbox" checked={p.remoteIndia} onChange={(e) => update({ remoteIndia: (e.target as HTMLInputElement).checked })} />
-                Remote (India)
-              </label>
-              <label class="check">
-                <input type="checkbox" checked={!!p.remoteOnly} onChange={(e) => update({ remoteOnly: (e.target as HTMLInputElement).checked })} />
-                Remote only
-              </label>
-              <label class="check">
-                <input type="checkbox" checked={p.globalRemote} onChange={(e) => update({ globalRemote: (e.target as HTMLInputElement).checked })} />
-                Global remote
-              </label>
-              <label class="check">
-                <input type="checkbox" checked={p.relocate} onChange={(e) => update({ relocate: (e.target as HTMLInputElement).checked })} />
-                Open to relocating abroad
-              </label>
-            </div>
-            <div class="slider">
-              <span class="meta">India first</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={5}
-                aria-label="India first to no preference"
-                value={Math.round((1 - p.indiaFirst) * 100)}
-                onInput={(e) => update({ indiaFirst: 1 - Number((e.target as HTMLInputElement).value) / 100 })}
-              />
-              <span class="meta">No preference</span>
+            <label class="check anywhere">
+              <input type="checkbox" checked={!!p.anywhere} onChange={(e) => update({ anywhere: (e.target as HTMLInputElement).checked })} />
+              Anywhere / no location preference
+            </label>
+            {p.anywhere && <p class="meta flush">Every location ranks the same. The choices below are kept for when you turn this off.</p>}
+            <div class={p.anywhere ? 'loc-prefs muted' : 'loc-prefs'}>
+              <div class="choices">
+                {CITY_CHIPS.map((c) => (
+                  <Chip key={c} on={p.cities.includes(c)} onClick={() => update({ cities: toggle(p.cities, c) })}>
+                    {c}
+                  </Chip>
+                ))}
+                {customCities.map((c) => (
+                  <Chip key={c} on onClick={() => update({ cities: p.cities.filter((x) => x !== c) })}>
+                    {c} ×
+                  </Chip>
+                ))}
+              </div>
+              <form
+                class="row city-add"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  addCity();
+                }}
+              >
+                <input
+                  placeholder="Another city"
+                  aria-label="Another city"
+                  value={cityInput}
+                  onInput={(e) => setCityInput((e.target as HTMLInputElement).value)}
+                />
+                <button type="submit" disabled={!cityInput.trim()}>Add</button>
+              </form>
+              <div class="toggles">
+                <label class="check">
+                  <input type="checkbox" checked={p.remoteIndia} onChange={(e) => update({ remoteIndia: (e.target as HTMLInputElement).checked })} />
+                  Remote (India)
+                </label>
+                <label class="check">
+                  <input type="checkbox" checked={!!p.remoteOnly} onChange={(e) => update({ remoteOnly: (e.target as HTMLInputElement).checked })} />
+                  Remote only
+                </label>
+                <label class="check">
+                  <input type="checkbox" checked={p.globalRemote} onChange={(e) => update({ globalRemote: (e.target as HTMLInputElement).checked })} />
+                  Global remote
+                </label>
+                <label class="check">
+                  <input type="checkbox" checked={p.relocate} onChange={(e) => update({ relocate: (e.target as HTMLInputElement).checked })} />
+                  Open to relocating abroad
+                </label>
+              </div>
+              <div class="slider">
+                <span class="meta">India first</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  aria-label="India first to no preference"
+                  value={Math.round((1 - p.indiaFirst) * 100)}
+                  onInput={(e) => update({ indiaFirst: 1 - Number((e.target as HTMLInputElement).value) / 100 })}
+                />
+                <span class="meta">No preference</span>
+              </div>
             </div>
           </>
         )}

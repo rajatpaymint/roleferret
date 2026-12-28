@@ -13,8 +13,11 @@ const STEPS: [string, string][] = [
 function summary(p: Profile): string {
   const parts = [`${p.families.length} role ${p.families.length === 1 ? 'family' : 'families'}`];
   if (p.seniority.length) parts.push(`${p.seniority.length} seniority ${p.seniority.length === 1 ? 'level' : 'levels'}`);
-  if (p.cities.length) parts.push(p.cities.length <= 2 ? p.cities.join(' & ') : `${p.cities.length} cities`);
-  if (p.remoteIndia || p.globalRemote) parts.push('remote');
+  if (p.anywhere) parts.push('anywhere');
+  else {
+    if (p.cities.length) parts.push(p.cities.length <= 2 ? p.cities.join(' & ') : `${p.cities.length} cities`);
+    if (p.remoteIndia || p.globalRemote) parts.push('remote');
+  }
   if (p.sectors.length) parts.push(`${p.sectors.length} ${p.sectors.length === 1 ? 'sector' : 'sectors'}`);
   return parts.join(' · ');
 }

@@ -114,4 +114,19 @@ describe('scorer golden fixtures', () => {
     expect(() => compileProfile(odd)).not.toThrow();
     expect(order(odd)).toEqual(order(PRODUCT_LEAD));
   });
+
+  it('matches consulting and advisory titles, but not sales consultants, and scores any place fully for "anywhere"', () => {
+    const recs = [
+      rec('c1', 'Fractional CFO', 'Ledgerly', 'Remote (Worldwide)', fids('fundraising', 'startup'), { r: 1, g: 'rm' }),
+      rec('c2', 'Startup Advisor', 'Seedhouse', 'Mumbai', fids('operator experience')),
+      rec('c3', 'Sales Consultant', 'Carmart', 'Pune', fids('closing')),
+      rec('c4', 'Customer Service Advisor', 'Callify', 'Noida', []),
+    ];
+    const consult: Profile = { ...base, families: ['consulting_advisory'] };
+    const res = scoreAll(recs, consult);
+    expect(res.map((r) => r.i).sort()).toEqual(['c1', 'c2']);
+    expect(res.every((r) => r.family === 'consulting_advisory')).toBe(true);
+    const abroad = (p: Profile) => scoreAll(recs, p).find((r) => r.i === 'c1')!.score;
+    expect(abroad({ ...consult, anywhere: true }) - abroad(consult)).toBeGreaterThanOrEqual(15); // location 0.2 -> 1.0 of 20
+  });
 });

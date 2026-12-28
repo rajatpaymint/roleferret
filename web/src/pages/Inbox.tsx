@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { NO_KEY_HINT, NO_PROFILE_HINT, getProfileDoc, useAi } from '../ai/config';
-import { Filters, NO_FILTERS, type FilterState } from '../components/Filters';
+import { defaultFilters, Filters, filtersActive, matchesTypes, type FilterState } from '../components/Filters';
 import { JobCard } from '../components/JobCard';
 import { StoreNotice } from '../components/StoreNotice';
 import { loadManifest, loadRecords, shardsFor, updatedLabel, vocabOutdated, type Loaded } from '../data/load';
@@ -16,7 +16,9 @@ import { restoreJob, setStatus, useJobs, type JobState, type Status } from '../s
 const PAGE = 50;
 const MANIFEST_MAX_AGE = 60 * 60 * 1000;
 // Filters and page survive navigating away and back within a visit.
-let lastFilters: FilterState = NO_FILTERS;
+// They are dropped when the profile's "anywhere" setting changed (it decides the default region).
+let lastFilters: FilterState | null = null;
+let lastAnywhere = false;
 let lastPage = 0;
 
 type SmartUi =
@@ -43,8 +45,11 @@ export default function Inbox() {
   const [scoreError, setScoreError] = useState('');
   const [results, setResults] = useState<ScoreResult[] | null>(null);
   const [ms, setMs] = useState(0);
-  const [filters, setFilters] = useState<FilterState>(lastFilters);
-  const [page, setPage] = useState(lastPage);
+  const anywhere = !!profile?.anywhere;
+  const defaults = useMemo(() => defaultFilters(anywhere), [anywhere]);
+  const keep = lastAnywhere === anywhere;
+  const [filters, setFilters] = useState<FilterState>(() => (keep && lastFilters) || defaults);
+  const [page, setPage] = useState(keep ? lastPage : 0);
   const [undo, setUndo] = useState<Undo | null>(null);
   const [attempt, setAttempt] = useState(0);
   const { hasKey, hasProfileDoc } = useAi();
@@ -136,10 +141,11 @@ export default function Inbox() {
       if (!r) return false;
       if (s.score < filters.min) return false;
       if (filters.family && s.family !== filters.family) return false;
-      if (filters.region && r.g !== filters.region) return false;
+      if ((filters.region === 'in' || filters.region === 'rm') && r.g !== filters.region) return false;
       if (filters.source && r.s !== filters.source) return false;
       if (filters.newToday && r.d !== data.today) return false;
       if (loc && !r.l.toLowerCase().includes(loc)) return false;
+      if (!matchesTypes(r, filters.types)) return false;
       return true;
     });
   }, [adjusted, data, byId, jobs, filters]);
@@ -150,12 +156,14 @@ export default function Inbox() {
 
   const changeFilters = (f: FilterState) => {
     lastFilters = f;
+    lastAnywhere = anywhere;
     lastPage = 0;
     setFilters(f);
     setPage(0);
   };
   const goPage = (n: number) => {
     lastPage = n;
+    lastAnywhere = anywhere;
     setPage(n);
     window.scrollTo(0, 0);
   };
@@ -317,7 +325,7 @@ export default function Inbox() {
         </div>
       )}
 
-      <Filters value={filters} families={profile.families} onChange={changeFilters} hasEmail={!!emailPart || filters.source === 'e'} />
+      <Filters value={filters} families={profile.families} onChange={changeFilters} defaults={defaults} hasEmail={!!emailPart || filters.source === 'e'} />
 
       {undo && (
         <div class="notice ok row" role="status">
@@ -377,9 +385,9 @@ export default function Inbox() {
       {results && ready && !visible.length && (
         <div class="panel empty">
           <b>No jobs match</b>
-          {JSON.stringify(filters) !== JSON.stringify(NO_FILTERS) ? (
+          {filtersActive(filters, defaults) ? (
             <p>
-              Try fewer filters. <button type="button" class="ghost" onClick={() => changeFilters(NO_FILTERS)}>Clear filters</button>
+              Try fewer filters. <button type="button" class="ghost" onClick={() => changeFilters(defaults)}>Clear filters</button>
             </p>
           ) : (
             <p>
