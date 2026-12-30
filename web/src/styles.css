@@ -1,8 +1,8 @@
 /* RoleFerret design system:
-   glass panels, gradient accents, brand cube, ambient backdrop, orb, monogram tiles, conic score gauge.
+   glass panels, gradient accents, brand logo, ambient backdrop, orb, monogram tiles, conic score gauge.
    Hard rules: cards and buttons never move or tilt on hover (no hover transforms), and nothing inside a
    card uses translateZ / perspective / preserve-3d (that broke click hit-testing in the old UI). The 3D
-   effects live only in the nav brand cube, the hero orb and the fixed, pointer-events:none backdrop. */
+   effects live only in the hero orb and the fixed, pointer-events:none backdrop. */
 
 :root {
   --bg: #eef0f8; --bg-2: #e6e9f5; --surface: rgba(255,255,255,.78); --surface-solid: #fff; --surface-2: rgba(240,242,250,.9);
@@ -83,15 +83,7 @@ nav.top { position: sticky; top: 0; z-index: 20; padding: 12px 16px 0; }
 }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; letter-spacing: -.01em; color: var(--text); margin-right: 14px; }
 .brand:hover { text-decoration: none; }
-/* The brand cube is the only preserve-3d element, and it sits in the nav, never in a card. */
-.brand .cube { width: 22px; height: 22px; position: relative; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(38deg); animation: spin 14s linear infinite; pointer-events: none; }
-.brand .cube i { position: absolute; inset: 0; border-radius: 4px; border: 1px solid rgba(255,255,255,.35); }
-.brand .cube i:nth-child(1) { transform: translateZ(11px); background: linear-gradient(135deg, #6366f1, #a855f7); }
-.brand .cube i:nth-child(2) { transform: rotateY(90deg) translateZ(11px); background: linear-gradient(135deg, #4f46e5, #7c3aed); }
-.brand .cube i:nth-child(3) { transform: rotateX(90deg) translateZ(11px); background: linear-gradient(135deg, #818cf8, #d946ef); }
-.brand .cube i:nth-child(4) { transform: rotateY(180deg) translateZ(11px); background: #4338ca; }
-.brand .cube i:nth-child(5) { transform: rotateY(-90deg) translateZ(11px); background: #6d28d9; }
-.brand .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(11px); background: #3730a3; }
+.brand-logo { width: 28px; height: 28px; border-radius: 8px; display: block; box-shadow: 0 6px 18px -6px rgba(139,92,246,.7); }
 @keyframes spin { to { transform: rotateX(-24deg) rotateY(398deg); } }
 nav a.tab { color: var(--muted); font-weight: 600; padding: 7px 14px; border-radius: 12px; transition: background-color .2s, color .2s; }
 nav a.tab:hover { background: var(--accent-soft); text-decoration: none; color: var(--text); }

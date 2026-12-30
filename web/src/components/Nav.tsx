@@ -24,7 +24,7 @@ export function Nav({ route }: { route: Route }) {
     <nav class="top">
       <div class="nav-in">
         <a class="brand" href="#/" aria-label="RoleFerret home">
-          <span class="cube" aria-hidden="true"><i /><i /><i /><i /><i /><i /></span>
+          <img class="brand-logo" src="./logo.svg" alt="" width="28" height="28" />
           RoleFerret
         </a>
         {TABS.map(([r, label]) => (
