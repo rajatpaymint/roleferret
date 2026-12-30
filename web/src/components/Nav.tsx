@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import type { Route } from '../router';
 import { applyTheme, loadTheme, nextTheme, type Theme } from '../theme';
 import { useProfile } from '../profile/storage';
+import { REPO_URL } from './Footer';
 
 const TABS: [Route, string][] = [
   ['/inbox', 'Inbox'],
@@ -33,6 +34,9 @@ export function Nav({ route }: { route: Route }) {
           </a>
         ))}
         <div class="nav-end">
+          <a class="tab gh-link" href={REPO_URL} target="_blank" rel="noopener noreferrer" title="RoleFerret on GitHub">
+            ★ GitHub
+          </a>
           <button class="ghost icon" onClick={cycle} title={`Theme: ${theme} (click to change)`} aria-label={`Theme: ${theme}`}>
             {THEME_ICON[theme]}
           </button>

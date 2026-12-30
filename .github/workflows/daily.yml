@@ -73,13 +73,6 @@ jobs:
           echo "fetch exit code: $rc"
           exit 0
 
-      - name: Save pipeline state
-        if: always()
-        uses: actions/cache/save@v6
-        with:
-          path: state/
-          key: state-${{ github.run_id }}-${{ github.run_attempt }}
-
       - name: Publish
         id: publish
         env:
@@ -116,6 +109,22 @@ jobs:
           echo "publish exit code: $rc ${reason:+($reason)}"
           exit 0
 
+      # Optional extra for the homepage (famous companies, top jobs, logos). Never fails the run: without
+      # home.json the site shows its basic view.
+      - name: Homepage data
+        if: steps.publish.outputs.rc == '0'
+        run: |
+          timeout --kill-after=1m 10m python -m pipeline.home --in state/jobs.jsonl --out-dir data --logo-cache state/logos \
+            || echo "::warning::homepage data failed; the homepage falls back to the basic view"
+
+      # After the homepage step so the logo cache (state/logos) is saved too.
+      - name: Save pipeline state
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: state/
+          key: state-${{ github.run_id }}-${{ github.run_attempt }}
+
       - name: Keep yesterday's data
         id: data
         env:
@@ -133,7 +142,7 @@ jobs:
           rm -rf prev && mkdir -p prev
           kept=0
           if python - "$base" prev <<'PY'
-          import json, sys, urllib.request
+          import json, os, sys, urllib.request
           base, out = sys.argv[1], sys.argv[2]
           def get(name):
               with urllib.request.urlopen(f"{base}/data/{name}", timeout=60) as r:
@@ -145,6 +154,24 @@ jobs:
               data = get(shard["file"])
               json.loads(data)
               files[shard["file"]] = data
+          # Optional homepage data: any failure here just means no home.json (basic homepage view).
+          try:
+              raw_home = get("home.json")
+              home = json.loads(raw_home)
+              logos = {}
+              for c in home.get("companies") or []:
+                  logo = c.get("logo") or ""
+                  name = logo[len("logos/"):] if logo.startswith("logos/") else ""
+                  if name and "/" not in name and ".." not in name:
+                      try:
+                          logos["logos/" + name] = get("logos/" + name)
+                      except Exception:
+                          pass
+              files["home.json"] = raw_home
+              files.update(logos)
+          except Exception as e:
+              print("no home.json from yesterday:", type(e).__name__)
+          os.makedirs(f"{out}/logos", exist_ok=True)
           for name, data in files.items():
               open(f"{out}/{name}", "wb").write(data)
           print("downloaded yesterday's data:", ", ".join(sorted(files)), "-", manifest.get("totals"))
@@ -185,8 +212,8 @@ jobs:
         working-directory: web
         run: |
           mkdir -p public/data
-          rm -f public/data/*.json
-          cp ../data/*.json public/data/
+          rm -rf public/data/*.json public/data/logos
+          cp -R ../data/. public/data/
           npm ci
           npm run build  # vite.config.ts sets base "./", so the site works under /roleferret/
           ls -la dist dist/data

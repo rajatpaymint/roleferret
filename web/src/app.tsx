@@ -30,14 +30,14 @@ const PAGES: Record<Route, preact.FunctionComponent> = {
 };
 
 export function App() {
-  const { route } = useLocation();
+  const { route, params } = useLocation();
   const Page = PAGES[route];
   return (
     <>
       <Backdrop />
       <Nav route={route} />
       <main>
-        <Page />
+        <Page key={route + '?' + params.toString()} />
       </main>
       <Footer />
     </>

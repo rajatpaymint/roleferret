@@ -34,6 +34,10 @@ export function matchesTypes(rec: JobRecord, types: readonly JobType[]): boolean
 }
 
 export interface FilterState {
+  /** free text matched against title and company */
+  q: string;
+  /** one company, matched exactly (case-insensitive) */
+  company: string;
   family: string;
   min: number;
   /** '' India + remote, 'any' anywhere (no region restriction), or one region */
@@ -44,7 +48,7 @@ export interface FilterState {
   types: JobType[];
 }
 
-export const NO_FILTERS: FilterState = { family: '', min: 0, region: '', loc: '', source: '', newToday: false, types: [] };
+export const NO_FILTERS: FilterState = { q: '', company: '', family: '', min: 0, region: '', loc: '', source: '', newToday: false, types: [] };
 
 /** The cleared filters for a profile: region "Anywhere" when the profile has no location preference. */
 export function defaultFilters(anywhere?: boolean): FilterState {
@@ -105,6 +109,14 @@ export function Filters({
         <input
           class="q"
           type="search"
+          placeholder="Search title or company"
+          aria-label="Search title or company"
+          value={value.q}
+          onInput={(e) => set({ q: (e.target as HTMLInputElement).value })}
+        />
+        <input
+          class="q"
+          type="search"
           placeholder="Location, e.g. Pune"
           aria-label="Filter by location"
           value={value.loc}
@@ -154,6 +166,14 @@ export function Filters({
           </button>
         )}
       </div>
+      {value.company && (
+        <div class="types">
+          <span class="lbl">Company</span>
+          <button type="button" class="chip-link on" aria-label={`Remove company filter ${value.company}`} onClick={() => set({ company: '' })}>
+            {value.company} ×
+          </button>
+        </div>
+      )}
       <div class="types" role="group" aria-label="Job type">
         <span class="lbl">Job type</span>
         {JOB_TYPES.map(([id, icon, label]) => {

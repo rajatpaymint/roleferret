@@ -5,7 +5,11 @@ import { JobCard } from '../components/JobCard';
 import { StoreNotice } from '../components/StoreNotice';
 import { loadManifest, loadRecords, shardsFor, updatedLabel, vocabOutdated, type Loaded } from '../data/load';
 import type { JobRecord } from '../data/types';
-import { familyLabel } from '../profile/library';
+import { FAMILY_INFO, familyLabel } from '../profile/library';
+import { defaultProfile } from '../profile/defaults';
+import type { Profile } from '../profile/types';
+import { parseHash } from '../router';
+import { CITY_ALIASES } from '../score/geo';
 import { saveProfile, useProfile } from '../profile/storage';
 import { scoreInWorker, warmScorer, type ShardPart } from '../score/client';
 import type { ScoreResult } from '../score/scorer';
@@ -30,6 +34,35 @@ type SmartUi =
 
 const clamp = (n: number) => Math.max(0, Math.min(100, n));
 
+/** Without saved preferences the inbox browses every role, anywhere (nothing is saved). */
+const BROWSE: Profile = { ...defaultProfile(), families: FAMILY_INFO.map((f) => f.id), anywhere: true };
+
+/** Filters from homepage links, e.g. #/inbox?family=product&loc=Bengaluru&type=remote&company=Acme&q=pm */
+function linkFilters(p: URLSearchParams, base: FilterState): FilterState | null {
+  if (!['q', 'company', 'family', 'loc', 'region', 'type', 'src', 'new'].some((k) => p.has(k))) return null;
+  const f: FilterState = { ...base };
+  f.q = (p.get('q') || '').slice(0, 100);
+  f.company = (p.get('company') || '').slice(0, 100);
+  const fam = p.get('family') || '';
+  f.family = FAMILY_INFO.some((x) => x.id === fam) ? fam : '';
+  f.loc = (p.get('loc') || '').slice(0, 60);
+  const region = p.get('region');
+  if (region === 'in' || region === 'rm' || region === 'any' || region === '') f.region = region;
+  f.types = p.getAll('type').filter((t): t is FilterState['types'][number] => t === 'remote' || t === 'consult' || t === 'advisor');
+  const src = p.get('src');
+  if (src === 'v' || src === 'c') f.source = src;
+  f.newToday = p.get('new') === '1';
+  return f;
+}
+
+/** The spellings a location filter matches: a city chip's aliases ("Bengaluru" also matches Bangalore), else the text. */
+function locTerms(loc: string): string[] {
+  const t = loc.trim().toLowerCase();
+  if (!t) return [];
+  const city = Object.keys(CITY_ALIASES).find((c) => c.toLowerCase() === t);
+  return city ? CITY_ALIASES[city] : [t];
+}
+
 interface Undo {
   id: string;
   label: string;
@@ -37,7 +70,9 @@ interface Undo {
 }
 
 export default function Inbox() {
-  const profile = useProfile();
+  const saved = useProfile();
+  const browsing = !saved;
+  const profile = saved || BROWSE;
   const { jobs, ready } = useJobs();
   const smartById = useSmart();
   const [data, setData] = useState<Loaded | null>(null);
@@ -48,7 +83,7 @@ export default function Inbox() {
   const anywhere = !!profile?.anywhere;
   const defaults = useMemo(() => defaultFilters(anywhere), [anywhere]);
   const keep = lastAnywhere === anywhere;
-  const [filters, setFilters] = useState<FilterState>(() => (keep && lastFilters) || defaults);
+  const [filters, setFilters] = useState<FilterState>(() => linkFilters(parseHash(window.location.hash).params, defaults) || (keep && lastFilters) || defaults);
   const [page, setPage] = useState(keep ? lastPage : 0);
   const [undo, setUndo] = useState<Undo | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -133,7 +168,9 @@ export default function Inbox() {
 
   const visible = useMemo(() => {
     if (!adjusted || !data) return [];
-    const loc = filters.loc.trim().toLowerCase();
+    const locs = locTerms(filters.loc);
+    const q = filters.q.trim().toLowerCase();
+    const company = filters.company.trim().toLowerCase();
     return adjusted.filter((s) => {
       const st = jobs[s.i]?.status;
       if (st && st !== 'new') return false;
@@ -144,7 +181,12 @@ export default function Inbox() {
       if ((filters.region === 'in' || filters.region === 'rm') && r.g !== filters.region) return false;
       if (filters.source && r.s !== filters.source) return false;
       if (filters.newToday && r.d !== data.today) return false;
-      if (loc && !r.l.toLowerCase().includes(loc)) return false;
+      if (locs.length) {
+        const l = r.l.toLowerCase();
+        if (!locs.some((x) => l.includes(x))) return false;
+      }
+      if (company && r.c.toLowerCase() !== company) return false;
+      if (q && !r.t.toLowerCase().includes(q) && !r.c.toLowerCase().includes(q)) return false;
       if (!matchesTypes(r, filters.types)) return false;
       return true;
     });
@@ -227,25 +269,15 @@ export default function Inbox() {
     }
   };
 
-  if (!profile)
-    return (
-      <section>
-        <h2>Inbox</h2>
-        <div class="panel empty">
-          <b>Tell us what you're looking for</b>
-          <p>Pick a few roles and places, and your inbox fills with jobs ranked for you.</p>
-          <a class="btn primary" href="#/setup">Set up your interests</a>
-        </div>
-      </section>
-    );
-
   return (
     <section>
       <div class="page-head">
         <div>
           <h2>Inbox</h2>
           <p class="sub">
-            {results ? `${visible.length.toLocaleString()} jobs ranked for you` : error ? '' : 'Loading today’s jobs…'}
+            {results
+              ? `${visible.length.toLocaleString()} ${browsing ? 'jobs, all roles' : 'jobs ranked for you'}`
+              : error ? '' : 'Loading today’s jobs…'}
             {data && <span class="meta"> · {updatedLabel(data.manifest.generated_at)}</span>}
             {results && <span class="meta"> · scored in {ms} ms</span>}
           </p>
@@ -272,9 +304,19 @@ export default function Inbox() {
               }}
             />
           </label>
-          <a class="btn" href="#/setup">Edit interests</a>
+          <a class="btn" href="#/setup">{browsing ? '🎯 Set role preferences' : 'Edit interests'}</a>
         </div>
       </div>
+      {browsing && (
+        <div class="notice row browse-note" role="status">
+          <span>
+            <b>You're browsing every role.</b> Set your role preferences and RoleFerret ranks all of these for you. Nothing is
+            saved until you do.
+          </span>
+          <span class="spacer" />
+          <a class="btn primary" href="#/setup">🎯 Set role preferences →</a>
+        </div>
+      )}
       {smartHint && <p class="meta smart-hint">Smart check: {smartHint.toLowerCase()}.</p>}
 
       <StoreNotice />
