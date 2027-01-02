@@ -1,0 +1,19 @@
+Arjun Nair
+Senior Sales Engineer (Pre-sales)
+Bengaluru | arjun.nair@example.com | +91 98765 43210
+SUMMARY
+Pre-sales and solutions consultant with 6 years supporting enterprise sales of cloud security and API products.
+I run technical discovery, demos and proofs of concept, and help account executives close deals.
+EXPERIENCE
+Senior Sales Engineer | Postman | Bengaluru | Jan 2024 – Present
+• Partner with 5 account executives on enterprise deals; technical win rate of 70% on $8M pipeline
+• Run demos, POCs and RFP responses; map customer requirements to the product
+• Feed customer needs back to product management
+Solutions Consultant | Druva | Pune | Aug 2021 – Dec 2023
+• Pre-sales for SaaS backup products across APAC; supported $4M in closed-won ARR
+Software Engineer | Wipro | Bengaluru | Jul 2019 – Jul 2021
+• Built integrations in Java for a telecom client
+SKILLS
+Pre-sales, solution selling, demos, proof of concept, RFP, enterprise sales, APIs, AWS, REST, Python, SaaS, Salesforce
+EDUCATION
+B.E., Information Science, RV College of Engineering, Bengaluru 2015 – 2019

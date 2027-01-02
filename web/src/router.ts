@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 
 /** Hash routes. Hash routing works on GitHub Pages without server rewrites. */
-export const ROUTES = ['/', '/setup', '/inbox', '/shortlist', '/tracker', '/settings', '/about'] as const;
+export const ROUTES = ['/', '/setup', '/inbox', '/shortlist', '/tracker', '/settings', '/about', '/resume'] as const;
 export type Route = (typeof ROUTES)[number];
 
 export interface Location {

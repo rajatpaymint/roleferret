@@ -52,6 +52,14 @@ const ASKS_DENOM = { title: 4, desc: 5 };
 const SHORT_DESC_IDS = 3; // fewer feature ids than this = short or missing description
 const SHORT_DESC_CREDIT = 0.4; // neutral description share for short descriptions with a title hit
 const VC_BOARD_BOOST = 3;
+// Resume fit (profile.skills): up to SKILL_POINTS of the 100, the other components scaled to make room.
+// Each skill is weighted by rarity across today's records (idf), so "pyspark" counts more than "excel";
+// skills in more than SKILL_COMMON of records are ignored. A job reaches full fit when its matched weight
+// is SKILL_TARGET of the profile's SKILL_TOP_K rarest skills.
+const SKILL_POINTS = 15;
+const SKILL_COMMON = 0.25;
+const SKILL_TOP_K = 5;
+const SKILL_TARGET = 0.6;
 const VC_BOOST_FAMILIES = new Set(['vc_investing', 'founders_office']);
 const TITLE_STRIP = ['office of the cto', 'office of the cfo', 'office of the cpo'].map((p) => termRe(tnorm(p)));
 
@@ -113,6 +121,9 @@ export interface CompiledProfile {
    * hits neither (well enough) cannot match any family, so it is rejected before the per-family work */
   anyTitle: Matcher;
   anyDomain: Set<number>;
+  /** resume skill vocab ids -> idf weight (filled by weighSkills; empty = no resume fit) */
+  skills: Map<number, number>;
+  skillTarget: number;
   vcBoost: boolean;
   neverTitles: Matcher;
   neverCompanies: Set<string>;
@@ -202,6 +213,8 @@ export function compileProfile(profile: Profile, library: FamilyLibrary = LIBRAR
     families,
     anyTitle: new Matcher(titleTerms),
     anyDomain,
+    skills: new Map(ids(stringList(profile.skills), index).map((id) => [id, 1])),
+    skillTarget: 0,
     vcBoost: families.some((f) => VC_BOOST_FAMILIES.has(f.id)),
     neverTitles: new Matcher(stringList(profile.neverTitles)),
     neverCompanies: new Set(stringList(profile.neverCompanies).map(companyKey).filter(Boolean)),
@@ -408,6 +421,18 @@ export function scoreRecord(rec: JobRecord, cp: CompiledProfile): ScoreResult | 
   const boosted = cp.vcBoost && rec.s === 'v';
   if (boosted) total += VC_BOARD_BOOST;
 
+  let skillHits: string[] = [];
+  if (cp.skillTarget > 0) {
+    const hits: [string, number][] = [];
+    let got = 0;
+    for (const id of f) {
+      const w = cp.skills.get(id);
+      if (w) (got += w), hits.push([cp.vocab[id], w]);
+    }
+    total = total * ((100 - SKILL_POINTS) / 100) + SKILL_POINTS * Math.min(1, got / cp.skillTarget);
+    skillHits = hits.sort((x, y) => y[1] - x[1]).map(([t]) => t);
+  }
+
   const label = best.label + (foundingIc ? ' (founding IC)' : bestTitle ? '' : ' (desc only)');
   const domainHits = [...domTitle, ...domDesc];
   const askHits = [...askTitle, ...askDesc];
@@ -417,13 +442,35 @@ export function scoreRecord(rec: JobRecord, cp: CompiledProfile): ScoreResult | 
     'asks: ' + (askHits.slice(0, 3).join(', ') || 'none'),
     locLabel,
   ];
+  if (skillHits.length) parts.push('your skills: ' + skillHits.slice(0, 3).join(', '));
   if (boosted) parts.push('VC portfolio');
   return { i: rec.i, score: Math.max(0, Math.min(100, Math.round(total))), family: best.id, reason: parts.join(' · ') };
+}
+
+/** Weigh the profile's resume skills by rarity across `records` (see SKILL_*). Skills no record mentions,
+ * or too common to tell jobs apart, are dropped; with none left there is no resume fit. */
+export function weighSkills(cp: CompiledProfile, records: readonly JobRecord[]): void {
+  cp.skillTarget = 0;
+  if (!cp.skills.size || !records.length) return cp.skills.clear();
+  const df = new Map<number, number>();
+  for (const r of records) {
+    if (!Array.isArray(r.f)) continue;
+    for (const id of r.f) if (cp.skills.has(id)) df.set(id, (df.get(id) ?? 0) + 1);
+  }
+  const n = records.length;
+  for (const id of [...cp.skills.keys()]) {
+    const d = df.get(id) ?? 0;
+    if (!d || d / n > SKILL_COMMON) cp.skills.delete(id);
+    else cp.skills.set(id, Math.log((n + 1) / (d + 1)));
+  }
+  const top = [...cp.skills.values()].sort((a, b) => b - a).slice(0, SKILL_TOP_K);
+  cp.skillTarget = SKILL_TARGET * top.reduce((a, b) => a + b, 0);
 }
 
 /** Score every record; the non-null results, best first (ties keep the input order, newest first). */
 export function scoreAll(records: readonly JobRecord[], profile: Profile): ScoreResult[] {
   const cp = compileProfile(profile);
+  weighSkills(cp, records);
   const out: ScoreResult[] = [];
   for (const r of records) {
     const s = scoreRecord(r, cp);

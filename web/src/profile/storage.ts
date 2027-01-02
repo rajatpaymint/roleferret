@@ -60,6 +60,7 @@ export function sanitizeProfile(raw: unknown): Profile | null {
     neverTitles: strings(o.neverTitles),
     neverCompanies: strings(o.neverCompanies),
     leadershipOnly: !!o.leadershipOnly,
+    skills: strings(o.skills).slice(0, 300),
     createdAt: typeof o.createdAt === 'string' ? o.createdAt : new Date().toISOString(),
   };
 }

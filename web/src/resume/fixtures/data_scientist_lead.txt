@@ -1,0 +1,29 @@
+Meera Pillai
+Lead Data Scientist | Machine Learning
+Hyderabad, Telangana | meera.pillai@example.com | +91 98765 43210
+SUMMARY
+Lead data scientist with 9 years of experience in machine learning, NLP and recommender systems. I lead a team
+of 6 data scientists and ML engineers shipping models to production for 50M users.
+EXPERIENCE
+Lead Data Scientist
+PhonePe, Hyderabad
+Jan 2023 – Present
+• Lead a team of 6; own the fraud detection models (XGBoost, graph features) saving ₹40 Cr a year
+• Built the feature store and MLOps pipeline on Airflow and MLflow
+Senior Data Scientist
+Swiggy, Bengaluru
+Apr 2020 – Dec 2022
+• Built delivery-time prediction models and a restaurant recommender using deep learning (PyTorch)
+• Ran experiments and causal inference studies with the product team
+Data Scientist
+Mu Sigma, Bengaluru
+Jul 2017 – Mar 2020
+• Forecasting and NLP models for retail and CPG clients
+SKILLS
+Python, SQL, PyTorch, TensorFlow, scikit-learn, XGBoost, NLP, LLMs, Spark, Airflow, MLflow, statistics,
+machine learning, deep learning, recommender systems, time series forecasting
+EDUCATION
+M.Tech, Computer Science, IIT Bombay 2015 – 2017
+B.Tech, Electronics, NIT Warangal 2011 – 2015
+PUBLICATIONS
+Two papers at KDD workshops on fraud graphs

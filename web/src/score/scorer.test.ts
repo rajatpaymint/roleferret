@@ -130,3 +130,22 @@ describe('scorer golden fixtures', () => {
     expect(abroad({ ...consult, anywhere: true }) - abroad(consult)).toBeGreaterThanOrEqual(15); // location 0.2 -> 1.0 of 20
   });
 });
+
+describe('resume fit (profile.skills)', () => {
+  const eng: Profile = { ...base, families: ['engineering'], cities: ['Bengaluru'] };
+  const filler = Array.from({ length: 20 }, (_, k) => rec(`f${k}`, 'Software Engineer', 'Filler', 'Bengaluru', fids('java')));
+  const records = [R3, R4, ...filler];
+
+  it('ranks the job that shares the rare resume skills higher and says why', () => {
+    const plain = scoreAll(records, eng);
+    const fit = scoreAll(records, { ...eng, skills: ['kubernetes', 'distributed systems', 'java'] });
+    const s = (rs: typeof fit, i: string) => rs.find((r) => r.i === i)!;
+    expect(s(fit, 'r3').score - s(fit, 'r4').score).toBeGreaterThan(s(plain, 'r3').score - s(plain, 'r4').score);
+    expect(s(fit, 'r3').reason).toContain('your skills: kubernetes');
+    expect(s(fit, 'f0').reason).not.toContain('your skills'); // java is in >25% of records: too common to count
+  });
+
+  it('scores exactly as before without skills', () => {
+    expect(scoreAll(records, { ...eng, skills: [] })).toEqual(scoreAll(records, eng));
+  });
+});

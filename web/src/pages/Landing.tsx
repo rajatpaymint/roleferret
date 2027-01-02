@@ -210,7 +210,7 @@ export default function Landing() {
         <div class="txt">
           <span class="eyebrow">Free · Open source · Updated every morning</span>
           <h1>
-            {totals ? <span class="grad">{fmt(totals.jobs)}</span> : 'Every'} startup jobs.
+            {totals ? <><span class="grad">{fmt(totals.jobs)}</span> startup jobs.</> : 'Every startup job.'}
             <br />
             Ranked for you.
           </h1>
@@ -236,6 +236,11 @@ export default function Landing() {
               </a>
             ))}
           </div>
+          <a class="resume-cta" href="#/resume">
+            <span aria-hidden="true">📄</span>
+            <span><b>Have a resume?</b> Upload it and we'll match jobs to you. It stays on your device.</span>
+            <span aria-hidden="true">→</span>
+          </a>
           {generated && <p class="meta live-line"><span class="live-dot" aria-hidden="true" />{updatedLabel(generated)}</p>}
         </div>
         {preview.length ? (
@@ -277,7 +282,8 @@ export default function Landing() {
               <span>Roles</span><span>Seniority</span><span>Cities</span><span>Remote</span><span>Sectors</span>
             </div>
             <div class="pref-actions">
-              <a class="btn primary xl pulse" href="#/setup">Set my role preferences →</a>
+              <a class="btn primary xl pulse" href="#/resume">Match from my resume →</a>
+              <a class="btn xl" href="#/setup">Pick preferences by hand</a>
               <a class="btn xl ghostish" href={href('/inbox', { region: 'any' })}>Browse all jobs</a>
             </div>
           </>

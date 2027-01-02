@@ -1,0 +1,21 @@
+Aditya Sharma
+Senior Product Manager · Payments
+Bengaluru | aditya.sharma@example.com | +91 98765 43210
+Summary
+Senior product manager with 7 years in fintech: payments, UPI and lending. I take products from 0 to 1,
+write crisp PRDs, and own roadmaps with engineering, design and business teams.
+Experience
+Senior Product Manager | Razorpay | Bengaluru | Jan 2022 – Present
+• Own the UPI autopay and subscriptions roadmap; grew TPV 3x in 18 months
+• Launched a recurring payments product for 20,000 merchants; defined success metrics and pricing
+• Lead discovery with user research, customer interviews and A/B experiments
+Product Manager | Cred | Bengaluru | Jun 2019 – Dec 2021
+• Built the rewards and credit card bill payment experience from scratch
+• Partnered with data science on a credit-limit feature; wrote PRDs and user stories
+Associate Product Manager | MakeMyTrip | Gurugram | Jul 2017 – May 2019
+• Shipped hotel search ranking improvements; ran funnel analysis in SQL
+Skills
+Product strategy, roadmap, PRD, user research, A/B testing, SQL, Mixpanel, Amplitude, Jira, Figma, go-to-market
+Education
+MBA, IIM Bangalore 2015 – 2017
+B.Tech, Mechanical Engineering, VIT Vellore 2011 – 2015

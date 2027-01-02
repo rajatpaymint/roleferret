@@ -1,0 +1,30 @@
+Suresh Venkataraman
+Director of Engineering
+Hyderabad | suresh.v@example.com | +91 98765 43210
+SUMMARY
+Engineering leader with 17 years building and scaling platform teams in fintech and SaaS. I lead 90 engineers
+across 10 teams; own architecture, delivery, hiring and engineering culture.
+EXPERIENCE
+Director of Engineering
+PhonePe, Bengaluru
+Apr 2022 – Present
+• Lead 90 engineers (10 teams, 9 engineering managers) across payments platform and merchant APIs
+• Own reliability for 5,000 TPS UPI systems; drove 99.99% availability
+• Set engineering strategy, hiring plans and the career framework
+Senior Engineering Manager
+Microsoft India, Hyderabad
+Jun 2016 – Mar 2022
+• Managed 4 teams building Azure billing services (C#, distributed systems)
+Principal Software Engineer
+Oracle, Hyderabad
+Jul 2012 – May 2016
+• Architect for the financials cloud ledger; Java, microservices
+Software Engineer
+Infosys, Pune
+Jul 2009 – Jun 2012
+• Java developer on banking projects
+SKILLS
+Engineering management, architecture, distributed systems, microservices, Java, Go, AWS, Azure, Kubernetes,
+hiring, technical strategy, reliability, system design
+EDUCATION
+B.Tech, Computer Science, JNTU Hyderabad 2005 – 2009

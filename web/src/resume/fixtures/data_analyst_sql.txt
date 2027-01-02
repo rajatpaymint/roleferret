@@ -1,0 +1,23 @@
+Rohan Kulkarni
+Data Analyst
+Mumbai | rohan.k@example.com | +91 98765 43210
+PROFILE SUMMARY
+Data analyst with 3 years of experience turning messy data into dashboards and decisions for trading and
+fintech products. Strong in SQL, Excel and Tableau; comfortable with Python for analysis.
+WORK EXPERIENCE
+Zerodha — Data Analyst
+Jun 2023 – Present
+- Own weekly business reporting for the brokerage platform; built 25+ Tableau dashboards used by leadership
+- Write complex SQL queries (window functions, CTEs) on PostgreSQL and BigQuery
+- Ran cohort and retention analysis that changed onboarding flows; A/B testing analysis with product teams
+Tata Consultancy Services (TCS)
+Business Analyst Trainee
+Jul 2022 – May 2023
+- Prepared MIS reports and Excel models for an insurance client
+- Cleaned data and automated reports with Python (pandas)
+SKILLS
+SQL, Excel, Tableau, Power BI, Python (pandas), Statistics, A/B testing, Google Analytics, data visualization
+EDUCATION
+B.Com (Hons), Narsee Monjee College of Commerce and Economics, Mumbai 2019 – 2022
+CERTIFICATIONS
+Google Data Analytics Professional Certificate

@@ -1,0 +1,25 @@
+Tanvi Deshpande
+Product Designer
+Pune | tanvi.d@example.com | +91 98765 43210 | portfolio: example.com/tanvi
+About me
+Product designer with 5 years of experience designing consumer and SaaS products. I work closely with product
+managers and engineers across the product lifecycle, from product discovery to product launch, and care about
+product thinking as much as pixels.
+Experience
+Senior Product Designer
+Groww, Bengaluru (remote from Pune) Mar 2024 – Present
+• Led design for the mutual funds product; redesigned SIP flows, improving conversion by 18%
+• Built and maintain the Figma design system used by 4 product squads
+• Ran usability testing and user research with product managers
+Product Designer
+Freshworks, Chennai Jun 2021 – Feb 2024
+• Designed the product onboarding and dashboard experience for a B2B SaaS CRM
+• Prototyping, interaction design and handoff to engineering
+UX Design Intern
+Tata Elxsi, Pune Jan 2021 – May 2021
+• Wireframes and visual design for an automotive HMI
+Skills
+Figma, prototyping, interaction design, visual design, design systems, user research, usability testing,
+wireframing, product thinking, Adobe XD, accessibility
+Education
+B.Des, Interaction Design, NID Ahmedabad 2017 – 2021

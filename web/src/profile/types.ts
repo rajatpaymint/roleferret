@@ -32,5 +32,8 @@ export interface Profile {
   /** Optional rule: individual-contributor engineering titles (engineer, developer, sde, scientist
    * without a leadership word) are hidden, except founding ones, which score as ICs. Default off. */
   leadershipOnly?: boolean;
+  /** shared/vocab.json skill terms read from the visitor's resume (never the resume itself); jobs whose
+   * description mentions them earn the resume-fit points. Optional; empty or absent = no resume fit. */
+  skills?: string[];
   createdAt: string;
 }

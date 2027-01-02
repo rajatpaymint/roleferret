@@ -103,6 +103,14 @@ form.
   variable, so forks and local copies send nothing.
 - *Reset everything* in Settings wipes all of it.
 
+## Match from your resume
+
+Upload a PDF or Word resume and RoleFerret suggests your roles, level, cities, sectors and skills, with the
+words it matched, for you to check before anything is saved. It runs on keyword rules
+(`shared/resume_lexicon.json`, about 9,000 titles, skills and phrases across 14 role families) entirely in
+your browser: no AI key, and the file never leaves your device. Jobs whose descriptions mention your rarer
+skills rank higher. Better keywords are very welcome as pull requests.
+
 ## Optional AI
 
 AI is off until you add your own Anthropic or OpenAI API key in **Settings → AI**. With a key you can:

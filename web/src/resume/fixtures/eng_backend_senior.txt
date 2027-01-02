@@ -1,0 +1,22 @@
+KARTIK MENON
+Senior Software Engineer
+Bengaluru, India | kartik.menon@example.com | +91 98765 43210 | github.com/example-kartik
+SUMMARY
+Backend engineer with 7+ years building high-throughput distributed systems for food delivery and e-commerce.
+Comfortable owning services end to end: design, code review, on-call and cost optimisation.
+EXPERIENCE
+Senior Software Engineer (SDE III) | Swiggy | Bengaluru | Apr 2022 – Present
+● Led the redesign of the order-dispatch service in Go and Kafka, cutting p99 latency from 900 ms to 180 ms
+● Designed a Redis-backed rate limiter used by 40+ microservices
+● Mentored 4 engineers; ran design reviews and the backend guild
+Software Engineer II | Flipkart | Bengaluru | Jul 2019 – Mar 2022
+● Built catalogue ingestion pipelines in Java and Spring Boot handling 30M SKUs/day
+● Migrated services from VMs to Kubernetes on GCP; set up CI/CD with Jenkins
+Systems Engineer | Infosys | Mysuru | Jun 2017 – Jun 2019
+● Maintained REST APIs for a banking client; wrote unit and integration tests
+TECHNICAL SKILLS
+Languages: Go, Java, Python, SQL
+Infra: Kubernetes, Docker, AWS, GCP, Terraform, Kafka, Redis, PostgreSQL, MySQL
+Practices: microservices, system design, distributed systems, observability, code review
+EDUCATION
+B.Tech, Computer Science | NIT Trichy | 2013 – 2017

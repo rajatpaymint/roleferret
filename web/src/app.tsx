@@ -10,6 +10,7 @@ const Inbox = lazyPage(() => import('./pages/Inbox'));
 const Shortlist = lazyPage(() => import('./pages/Shortlist'));
 const Tracker = lazyPage(() => import('./pages/Tracker'));
 const Settings = lazyPage(() => import('./pages/Settings'));
+const Resume = lazyPage(() => import('./pages/Resume'));
 
 function Backdrop() {
   return (
@@ -27,6 +28,7 @@ const PAGES: Record<Route, preact.FunctionComponent> = {
   '/tracker': Tracker,
   '/settings': Settings,
   '/about': About,
+  '/resume': Resume,
 };
 
 export function App() {

@@ -1,0 +1,19 @@
+Ananya Iyer
+ananya.iyer@example.com • +91 98765 43210 • Chennai
+linkedin.com/in/example-ananya
+EDUCATION
+Indian Institute of Technology Madras
+B.Tech in Computer Science and Engineering, CGPA 8.9/10 2023 – 2027 (expected)
+Final year student
+INTERNSHIPS
+Software Engineering Intern
+Zerodha, Bengaluru May 2026 – Jul 2026
+• Built a React dashboard for internal order analytics
+• Wrote Python scripts to automate test data generation
+PROJECTS
+Campus Marketplace — a web app for buying and selling used books (React, Node.js, MongoDB)
+Compiler for a toy language in C++ (course project)
+SKILLS
+C++, Python, JavaScript, React, Node.js, SQL, Git, data structures and algorithms
+ACHIEVEMENTS
+Codeforces Specialist; top 5% in Smart India Hackathon 2025

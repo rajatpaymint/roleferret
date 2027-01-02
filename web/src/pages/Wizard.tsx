@@ -170,6 +170,11 @@ export default function Wizard() {
       <div class="panel wiz-body">
         {step === 0 && (
           <>
+            <a class="resume-cta" href="#/resume">
+              <span aria-hidden="true">📄</span>
+              <span><b>Start from your resume</b> — we read it on this device and suggest roles, level and cities. No AI key needed.</span>
+              <span aria-hidden="true">→</span>
+            </a>
             <ResumeStart onProfile={fromResume} />
             <h3>Which roles? <span class="meta">Pick 1 to {MAX_FAMILIES}.</span></h3>
             <div class="choices">

@@ -1,0 +1,22 @@
+{
+  "eng_backend_senior.txt": { "family": "engineering", "levels": ["senior"], "cities": ["Bengaluru"] },
+  "student_eng_intern.txt": { "family": "engineering", "levels": ["intern"], "cities": ["Chennai"] },
+  "data_analyst_sql.txt": { "family": "data_ml", "levels": ["mid"], "cities": ["Mumbai"] },
+  "data_scientist_lead.txt": { "family": "data_ml", "levels": ["lead"], "cities": ["Hyderabad"] },
+  "product_manager_senior.txt": { "family": "product", "levels": ["senior"], "cities": ["Bengaluru"] },
+  "consultant_to_product.txt": { "family": "product", "alsoIn": ["consulting_advisory"], "cities": ["Delhi NCR"] },
+  "product_designer.txt": { "family": "design", "levels": ["senior"], "cities": ["Pune"] },
+  "growth_marketer.txt": { "family": "marketing_growth", "levels": ["senior"], "cities": ["Delhi NCR"] },
+  "sales_enterprise.txt": { "family": "sales_bd", "cities": ["Chennai"] },
+  "sales_engineer.txt": { "family": ["sales_bd", "engineering"], "cities": ["Bengaluru"] },
+  "customer_success.txt": { "family": "customer_success", "levels": ["senior"], "cities": ["Delhi NCR"] },
+  "operations_strategy.txt": { "family": "operations_strategy", "levels": ["senior"], "cities": ["Bengaluru"] },
+  "finance_cfo_ca.txt": { "family": "finance", "levels": ["director"], "cities": ["Mumbai"] },
+  "hr_generalist.txt": { "family": "people_hr", "levels": ["mid"], "cities": ["Pune"] },
+  "chief_of_staff.txt": { "family": "founders_office", "cities": ["Bengaluru"] },
+  "vc_associate_ex_banking.txt": { "family": "vc_investing", "cities": ["Mumbai"] },
+  "founder_ceo.txt": { "family": "general_management", "levels": ["director"], "cities": ["Bengaluru"] },
+  "consultant_manager.txt": { "family": "consulting_advisory", "cities": ["Mumbai"] },
+  "eng_director.txt": { "family": "engineering", "levels": ["director"], "cities": ["Hyderabad"] },
+  "marketing_brand_two_column.txt": { "family": "marketing_growth", "cities": ["Mumbai"] }
+}
