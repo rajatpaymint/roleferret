@@ -13,6 +13,9 @@ served from our origin).
 Cache: cache_dir/<slug>.<ext> plus cache_dir/index.json {slug: {dom, date, file|null}}; a result
 (including "no logo", file null) is reused for CACHE_DAYS days. out_dir/logos/ is rebuilt from the cache
 on every run. Any failure means no logo; nothing here raises. The whole fetch stops after DEADLINE seconds.
+
+Manual logos: registry/logos/<slug>.<png|svg|jpg|webp|ico> (checked in, reviewed in a PR) wins over anything
+fetched, for companies whose site blocks us or has no usable icon. It passes the same validation.
 """
 from __future__ import annotations
 
@@ -33,9 +36,11 @@ import httpx
 from pipeline.ratelimit import HostLimiter, LimitedClient
 
 CACHE_DAYS = 30
+FETCHER = 2  # bump when the fetcher gets better, so cached misses from older versions are retried
+MISS_DAYS = 7  # a "no logo" result is retried sooner: many misses are a timeout or a site that was down
 TIMEOUT = 10
 MAX_BYTES = 300 * 1024
-MAX_HTML = 512 * 1024
+MAX_HTML = 2 * 1024 * 1024  # some homepages inline megabytes of CSS before their <link rel=icon> tags
 WORKERS = 8
 DEADLINE = 180.0
 MAX_CANDIDATES = 4
@@ -154,11 +159,18 @@ def fetch_icon(client: Any, robots: Any, domain: str, deadline: float) -> Option
     CDN, is fetched like a browser rendering that page would, without a robots check (CDNs often answer
     /robots.txt with 403, which RobotsCache reads as disallow-all)."""
     home = f"https://{domain}/"
-    base, html = home, ""
-    try:
-        got = _download(client, home, MAX_HTML, truncate=True) if robots.allowed(client, home) else None
-    except Exception:
-        got = None  # still try /favicon.ico
+    base, html, got = home, "", None
+    hosts = [domain] if domain.startswith("www.") else [domain, "www." + domain]
+    for host in hosts:  # some bare domains have no server at all (getpostman.com): try www. only then
+        url = f"https://{host}/"
+        try:
+            got = _download(client, url, MAX_HTML, truncate=True) if robots.allowed(client, url) else None
+        except httpx.TransportError:
+            continue
+        except Exception:
+            pass
+        base = url
+        break
     if got:
         ctype, body, base = got
         if "html" in ctype.lower():
@@ -196,7 +208,9 @@ def _fresh(entry: Optional[Dict[str, Any]], domain: str, cache: Path, today: dat
         age = (today - date.fromisoformat(entry.get("date") or "")).days
     except ValueError:
         return False
-    if not 0 <= age < CACHE_DAYS:
+    if not 0 <= age < (CACHE_DAYS if entry.get("file") else MISS_DAYS):
+        return False
+    if not entry.get("file") and entry.get("v") != FETCHER:
         return False
     return entry.get("file") is None or (cache / entry["file"]).is_file()
 
@@ -212,25 +226,53 @@ def _store(cache: Path, slug: str, result: Optional[Tuple[str, bytes]]) -> Optio
     return name
 
 
+MANUAL_TYPES = {"png": "image/png", "svg": "image/svg+xml", "jpg": "image/jpeg", "webp": "image/webp",
+                "ico": "image/x-icon", "gif": "image/gif"}
+
+
+def manual_logos(manual_dir: Optional[Path]) -> Dict[str, Tuple[str, bytes]]:
+    """{slug: (ext, bytes)} for the valid files in manual_dir (see module doc); invalid ones are skipped."""
+    found: Dict[str, Tuple[str, bytes]] = {}
+    if not manual_dir or not manual_dir.is_dir():
+        return found
+    for f in sorted(manual_dir.iterdir()):
+        slug, _, ext = f.name.rpartition(".")
+        if not re.fullmatch(r"[a-z0-9-]+", slug) or ext.lower() not in MANUAL_TYPES:
+            continue
+        try:
+            data = f.read_bytes()
+        except OSError:
+            continue
+        kind = validate(MANUAL_TYPES[ext.lower()], data)
+        if kind:
+            found[slug] = (kind, data)
+        else:
+            print(f"logos: skipping {f}: not a valid image (or over {MAX_BYTES} bytes)")
+    return found
+
+
 def fetch_logos(companies: Sequence[Dict[str, Any]], cache_dir: str, out_dir: str, client: Any = None,
-                today: Optional[date] = None, deadline_s: float = DEADLINE) -> Dict[str, str]:
+                today: Optional[date] = None, deadline_s: float = DEADLINE,
+                manual_dir: Optional[str] = "registry/logos") -> Dict[str, str]:
     """Refresh stale cache entries, rebuild out_dir/logos/ and return {slug: "logos/<file>"}. Never raises."""
     try:
-        return _fetch_logos(companies, Path(cache_dir), Path(out_dir), client, today, deadline_s)
+        return _fetch_logos(companies, Path(cache_dir), Path(out_dir), client, today, deadline_s,
+                            manual_logos(Path(manual_dir)) if manual_dir else {})
     except Exception as e:  # a logo problem must never break the homepage data
         print(f"logos: {type(e).__name__}: {e}")
         return {}
 
 
 def _fetch_logos(companies: Sequence[Dict[str, Any]], cache: Path, out: Path, client: Any,
-                 today: Optional[date], deadline_s: float) -> Dict[str, str]:
+                 today: Optional[date], deadline_s: float,
+                 manual: Dict[str, Tuple[str, bytes]]) -> Dict[str, str]:
     from pipeline.discovery.sitescan import RobotsCache
     from pipeline.fetch import USER_AGENT
 
     today = today or datetime.now(timezone.utc).date()
     cache.mkdir(parents=True, exist_ok=True)
     index = _load_index(cache)
-    todo = [c for c in companies if c.get("dom") and not _fresh(index.get(c["k"]), c["dom"], cache, today)]
+    todo = [c for c in companies if c.get("dom") and c["k"] not in manual and not _fresh(index.get(c["k"]), c["dom"], cache, today)]
     deadline = time.monotonic() + deadline_s
     lock = threading.Lock()
     own_client = client is None
@@ -253,7 +295,7 @@ def _fetch_logos(companies: Sequence[Dict[str, Any]], cache: Path, out: Path, cl
         with lock:
             if stopped.is_set():
                 return
-            index[c["k"]] = {"dom": c["dom"], "date": today.isoformat(), "file": _store(cache, c["k"], result)}
+            index[c["k"]] = {"dom": c["dom"], "v": FETCHER, "date": today.isoformat(), "file": _store(cache, c["k"], result)}
 
     pool = ThreadPoolExecutor(max_workers=WORKERS)
     futures: List[Any] = []
@@ -278,6 +320,11 @@ def _fetch_logos(companies: Sequence[Dict[str, Any]], cache: Path, out: Path, cl
     dest.mkdir(parents=True, exist_ok=True)
     got: Dict[str, str] = {}
     for c in companies:
+        if c["k"] in manual:
+            ext, data = manual[c["k"]]
+            (dest / f"{c['k']}.{ext}").write_bytes(data)
+            got[c["k"]] = f"logos/{c['k']}.{ext}"
+            continue
         entry = snapshot.get(c["k"])
         if c.get("dom") and _fresh(entry, c["dom"], cache, today) and entry.get("file"):
             shutil.copyfile(cache / entry["file"], dest / entry["file"])
