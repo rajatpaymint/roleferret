@@ -8,37 +8,19 @@ import { loadProfile, saveProfile } from '../profile/storage';
 import { LEVELS, type Level } from '../profile/types';
 import { navigate } from '../router';
 import type { ResumeAnalysis } from '../resume/analyze';
+import { ResumeDrop, takePendingResume, type ReadResume } from '../components/ResumeDrop';
 
 const LABEL = new Map(FAMILY_INFO.map((f) => [f.id, f.label]));
 const MAX_SKILLS_SHOWN = 40;
-
-type State =
-  | { s: 'idle' }
-  | { s: 'reading'; name: string }
-  | { s: 'review'; name: string; a: ResumeAnalysis }
-  | { s: 'error'; text: string };
 
 function toggle<T>(list: T[], v: T): T[] {
   return list.includes(v) ? list.filter((x) => x !== v) : [...list, v];
 }
 
 export default function Resume() {
-  const [st, setSt] = useState<State>({ s: 'idle' });
-  const [drag, setDrag] = useState(false);
+  const [read, setRead] = useState<ReadResume | null>(() => takePendingResume());
 
-  const pick = async (file: File | undefined) => {
-    if (!file) return;
-    setSt({ s: 'reading', name: file.name });
-    try {
-      const [{ extractText }, { analyzeResume }] = await Promise.all([import('../resume/extract'), import('../resume/analyze')]);
-      const text = await extractText(file);
-      setSt({ s: 'review', name: file.name, a: analyzeResume(text) });
-    } catch (e) {
-      setSt({ s: 'error', text: e instanceof Error ? e.message : "Couldn't read this file." });
-    }
-  };
-
-  if (st.s === 'review') return <Review name={st.name} a={st.a} onRestart={() => setSt({ s: 'idle' })} />;
+  if (read) return <Review name={read.name} a={read.a} onRestart={() => setRead(null)} />;
 
   return (
     <section class="resume-page">
@@ -46,38 +28,7 @@ export default function Resume() {
       <p class="sub lead">
         Upload your resume and we'll suggest the roles, level and cities to search, then rank every job against them.
       </p>
-      <label
-        class={'drop-zone' + (drag ? ' over' : '')}
-        onDragOver={(e) => (e.preventDefault(), setDrag(true))}
-        onDragLeave={() => setDrag(false)}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDrag(false);
-          void pick(e.dataTransfer?.files?.[0]);
-        }}
-      >
-        <input
-          type="file"
-          accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-          class="sr-only"
-          disabled={st.s === 'reading'}
-          onChange={(e) => {
-            const input = e.target as HTMLInputElement;
-            void pick(input.files?.[0]);
-            input.value = '';
-          }}
-        />
-        <span class="drop-icon" aria-hidden="true">📄</span>
-        {st.s === 'reading' ? (
-          <b>Reading {st.name}…</b>
-        ) : (
-          <>
-            <b>Choose your resume</b>
-            <span class="meta">or drop it here · PDF or Word (.docx)</span>
-          </>
-        )}
-      </label>
-      {st.s === 'error' && <div class="notice err" role="alert">{st.text}</div>}
+      <ResumeDrop onRead={setRead} />
       <p class="meta privacy-line">
         🔒 Your resume is read on this device. It is never uploaded and isn't saved, only the preferences you confirm.
       </p>

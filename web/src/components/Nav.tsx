@@ -41,13 +41,13 @@ export function Nav({ route }: { route: Route }) {
             {THEME_ICON[theme]}
           </button>
           <a
-            class={'btn primary pref-cta' + (profile ? '' : ' pulse') + (route === '/setup' ? ' on' : '')}
-            href="#/setup"
-            title={profile ? 'Change the roles, levels, cities and sectors you want' : 'Tell RoleFerret what roles you want'}
+            class={'btn primary pref-cta' + (profile ? '' : ' pulse') + (route === (profile ? '/setup' : '/resume') ? ' on' : '')}
+            href={profile ? '#/setup' : '#/resume'}
+            title={profile ? 'Change the roles, levels, cities and sectors you want' : 'Upload your resume and get matching jobs'}
           >
-            <span aria-hidden="true">🎯</span>
-            <span class="full">{profile ? 'Edit role preferences' : 'Set role preferences'}</span>
-            <span class="short">{profile ? 'Preferences' : 'Set preferences'}</span>
+            <span aria-hidden="true">{profile ? '🎯' : '📄'}</span>
+            <span class="full">{profile ? 'Edit role preferences' : 'Upload resume'}</span>
+            <span class="short">{profile ? 'Preferences' : 'Resume'}</span>
           </a>
         </div>
       </div>

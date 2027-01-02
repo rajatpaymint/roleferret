@@ -5,11 +5,12 @@ import { loadManifest, updatedLabel } from '../data/manifest';
 import type { Manifest } from '../data/types';
 import { useProfile } from '../profile/storage';
 import type { Profile } from '../profile/types';
-import { href } from '../router';
+import { href, navigate } from '../router';
+import { ResumeDrop, setPendingResume, type ReadResume } from '../components/ResumeDrop';
 import { hue, monogram, safeUrl } from '../util';
 
 const STEPS: [string, string][] = [
-  ['Set your role preferences', 'Pick roles, levels, cities and sectors. One minute, no account.'],
+  ['Upload your resume', 'We read your roles, level and skills on your device (or pick them yourself). No account.'],
   ['Get a ranked inbox', 'Every morning, fresh jobs from 2,000+ startup and VC portfolio job boards, scored for you in your browser.'],
   ['Shortlist and track', 'Star the good ones, hide the rest, and follow each application from sent to offer.'],
 ];
@@ -186,6 +187,34 @@ function TopJobs({ home }: { home: Home }) {
   );
 }
 
+/** The main call to action for new visitors: upload a resume, review what we read, get ranked jobs. */
+function ResumeSection({ jobs }: { jobs?: number }) {
+  const onRead = (r: ReadResume) => {
+    setPendingResume(r);
+    navigate('/resume');
+  };
+  return (
+    <section class="resume-hero" aria-labelledby="resume-hero-h">
+      <div class="rh-copy">
+        <p class="eyebrow">No sign-up · no AI key · stays on your device</p>
+        <h2 id="resume-hero-h">Upload your resume. We'll find matching jobs for you.</h2>
+        <ol class="rh-steps">
+          <li><b>We read it in your browser</b><span>Roles, level, cities, sectors and skills, with the words we matched.</span></li>
+          <li><b>You check what we found</b><span>Remove anything wrong, add what's missing.</span></li>
+          <li><b>Every job, ranked for you</b><span>{jobs ? `All ${fmt(jobs)} open roles` : 'Every open role'} scored against your resume, best matches first.</span></li>
+        </ol>
+      </div>
+      <div class="rh-drop">
+        <ResumeDrop onRead={onRead} />
+        <p class="meta privacy-line">🔒 Your resume is never uploaded or saved.</p>
+        <p class="meta rh-alt">
+          Prefer to choose? <a href="#/setup">Pick preferences by hand</a> · <a href={href('/inbox', { region: 'any' })}>Browse all jobs</a>
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function Landing() {
   const profile = useProfile();
   const [m, setM] = useState<Manifest | null>(null);
@@ -236,11 +265,6 @@ export default function Landing() {
               </a>
             ))}
           </div>
-          <a class="resume-cta" href="#/resume">
-            <span aria-hidden="true">📄</span>
-            <span><b>Have a resume?</b> Upload it and we'll match jobs to you. It stays on your device.</span>
-            <span aria-hidden="true">→</span>
-          </a>
           {generated && <p class="meta live-line"><span class="live-dot" aria-hidden="true" />{updatedLabel(generated)}</p>}
         </div>
         {preview.length ? (
@@ -254,41 +278,24 @@ export default function Landing() {
         )}
       </div>
 
-      <div class="pref-card">
-        {profile ? (
-          <>
-            <div class="pref-head">
-              <span class="pref-icon" aria-hidden="true">🎯</span>
-              <div>
-                <b>Your role preferences are set</b>
-                <p class="sub flush">{summary(profile)}</p>
-              </div>
+      {profile ? (
+        <div class="pref-card">
+          <div class="pref-head">
+            <span class="pref-icon" aria-hidden="true">🎯</span>
+            <div>
+              <b>Your role preferences are set</b>
+              <p class="sub flush">{summary(profile)}</p>
             </div>
-            <div class="pref-actions">
-              <a class="btn primary xl" href="#/inbox">Open your ranked inbox →</a>
-              <a class="btn xl" href="#/setup">Edit role preferences</a>
-            </div>
-          </>
-        ) : (
-          <>
-            <div class="pref-head">
-              <span class="pref-icon" aria-hidden="true">🎯</span>
-              <div>
-                <b>Get every job ranked for you</b>
-                <p class="sub flush">Set your role preferences in one minute. No sign-up; we score every job against them.</p>
-              </div>
-            </div>
-            <div class="pref-chips" aria-hidden="true">
-              <span>Roles</span><span>Seniority</span><span>Cities</span><span>Remote</span><span>Sectors</span>
-            </div>
-            <div class="pref-actions">
-              <a class="btn primary xl pulse" href="#/resume">Match from my resume →</a>
-              <a class="btn xl" href="#/setup">Pick preferences by hand</a>
-              <a class="btn xl ghostish" href={href('/inbox', { region: 'any' })}>Browse all jobs</a>
-            </div>
-          </>
-        )}
-      </div>
+          </div>
+          <div class="pref-actions">
+            <a class="btn primary xl" href="#/inbox">Open your ranked inbox →</a>
+            <a class="btn xl" href="#/setup">Edit role preferences</a>
+            <a class="btn xl ghostish" href="#/resume">Update from a resume</a>
+          </div>
+        </div>
+      ) : (
+        <ResumeSection jobs={totals?.jobs} />
+      )}
 
       {totals && (
         <div class="stat-band" aria-label="Today's data">
