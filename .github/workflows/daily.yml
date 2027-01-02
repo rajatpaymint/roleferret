@@ -210,6 +210,8 @@ jobs:
 
       - name: Build site
         working-directory: web
+        env:
+          VITE_CF_BEACON: ${{ vars.CF_BEACON_TOKEN }}
         run: |
           mkdir -p public/data
           rm -rf public/data/*.json public/data/logos

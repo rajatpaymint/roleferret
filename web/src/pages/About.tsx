@@ -39,6 +39,7 @@ export default function About() {
           <li>We never get around logins, captchas or bot protection.</li>
           <li>Sites whose terms forbid scraping or republishing (such as LinkedIn, Naukri, Wellfound, Indeed and Glassdoor) are excluded.</li>
           <li>Ranking happens in your browser. Nothing you enter is sent anywhere.</li>
+          <li>The site counts anonymous page visits with Cloudflare Web Analytics: no cookies, no fingerprinting, and nothing you enter. It is skipped if your browser sends Do Not Track.</li>
         </ul>
       </div>
 

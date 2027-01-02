@@ -16,7 +16,7 @@ const STEPS: [string, string][] = [
 
 const WHY: [string, string, string][] = [
   ['🔗', 'Straight from the source', 'Jobs come from company careers pages and VC portfolio boards, not reposts. Apply on the company’s own page.'],
-  ['🔒', 'No account, no tracking', 'Your preferences, shortlist and tracker live only in your browser. There is no RoleFerret server.'],
+  ['🔒', 'No account, no cookies', 'Your preferences, shortlist and tracker live only in your browser. There is no RoleFerret server; we only count anonymous page visits.'],
   ['🧑‍💻', 'Free and open source', 'MIT licensed. Anyone can read the code, suggest a company or improve the ranking.'],
   ['✦', 'Optional AI help', 'Bring your own Anthropic or OpenAI key for fit checks and cover letter drafts. Off by default.'],
 ];

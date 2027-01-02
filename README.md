@@ -94,11 +94,13 @@ form.
 
 ## Privacy
 
-- **There are no accounts, no server and no telemetry.**
+- **There are no accounts and no server.**
 - Your interests, shortlist and tracker stay in your browser (local storage and IndexedDB). They leave it only
   when you export them yourself.
-- **The site makes no third-party requests:** fonts are self-hosted, and there are no analytics or tracking
-  pixels.
+- **No cookies and no tracking pixels.** Fonts are self-hosted. The public site counts anonymous page visits
+  with Cloudflare Web Analytics (cookieless; it never sees your preferences, searches or shortlist, and is
+  skipped when your browser sends Do Not Track). It loads only when the build sets the `CF_BEACON_TOKEN` repo
+  variable, so forks and local copies send nothing.
 - *Reset everything* in Settings wipes all of it.
 
 ## Optional AI
