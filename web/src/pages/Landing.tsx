@@ -187,30 +187,68 @@ function TopJobs({ home }: { home: Home }) {
   );
 }
 
-/** The main call to action for new visitors: upload a resume, review what we read, get ranked jobs. */
+/** The illustration beside the resume upload: a resume being read, the skills pulled out of it, and the
+ * matched roles it turns into. Decorative only (aria-hidden); motion stops under prefers-reduced-motion. */
+function ResumeArt() {
+  return (
+    <div class="ra" aria-hidden="true">
+      <div class="ra-glow" />
+      <div class="ra-doc">
+        <div class="ra-head">
+          <span class="ra-avatar" />
+          <span class="ra-lines"><i style="width:70%" /><i style="width:45%" /></span>
+        </div>
+        {[92, 80, 86, 60, 74, 88, 52, 78, 66].map((w, k) => (
+          <i key={k} class={'ra-line' + (k === 3 || k === 6 ? ' gap' : '')} style={`width:${w}%`} />
+        ))}
+        <div class="ra-scan" />
+      </div>
+      <span class="ra-chip c1">Product</span>
+      <span class="ra-chip c2">Senior</span>
+      <span class="ra-chip c3">SQL</span>
+      <span class="ra-chip c4">Bengaluru</span>
+      <div class="ra-jobs">
+        {[
+          ['Senior Product Manager', 'Fintech · Bengaluru', 96],
+          ['Group PM, Payments', 'Series C · Remote India', 91],
+          ['Product Lead, Growth', 'Consumer · Mumbai', 87],
+        ].map(([t, m, s], k) => (
+          <div class={'ra-job j' + k} key={k}>
+            <span class="ra-logo" style={`--h:${[250, 290, 200][k]}`} />
+            <span class="ra-jt"><b>{t}</b><small>{m}</small></span>
+            <span class="ra-score">{s}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The resume call to action: its own full-width band. Reading happens here; the review card is /resume. */
 function ResumeSection({ jobs }: { jobs?: number }) {
   const onRead = (r: ReadResume) => {
     setPendingResume(r);
     navigate('/resume');
   };
   return (
-    <section class="resume-hero" aria-labelledby="resume-hero-h">
-      <div class="rh-copy">
-        <p class="eyebrow">No sign-up · no AI key · stays on your device</p>
-        <h2 id="resume-hero-h">Upload your resume. We'll find matching jobs for you.</h2>
-        <ol class="rh-steps">
-          <li><b>We read it in your browser</b><span>Roles, level, cities, sectors and skills, with the words we matched.</span></li>
-          <li><b>You check what we found</b><span>Remove anything wrong, add what's missing.</span></li>
-          <li><b>Every job, ranked for you</b><span>{jobs ? `All ${fmt(jobs)} open roles` : 'Every open role'} scored against your resume, best matches first.</span></li>
-        </ol>
-      </div>
-      <div class="rh-drop">
-        <ResumeDrop onRead={onRead} />
-        <p class="meta privacy-line">🔒 Your resume is never uploaded or saved.</p>
-        <p class="meta rh-alt">
-          Prefer to choose? <a href="#/setup">Pick preferences by hand</a> · <a href={href('/inbox', { region: 'any' })}>Browse all jobs</a>
+    <section class="resume-band" aria-labelledby="resume-band-h">
+      <div class="rb-copy">
+        <p class="rb-eyebrow">✨ Resume match · free · private</p>
+        <h2 id="resume-band-h">
+          Upload your resume and we'll find the <span class="rb-grad">best matching roles</span> for you.
+        </h2>
+        <p class="rb-sub">
+          We read your roles, level, cities and skills right in your browser, then rank {jobs ? `all ${fmt(jobs)}` : 'every'} open
+          startup roles against them. No sign-up, no AI key.
         </p>
+        <ResumeDrop onRead={onRead} />
+        <ul class="rb-trust">
+          <li>🔒 Never uploaded or saved</li>
+          <li>⚡ Results in seconds</li>
+          <li>✏️ You review before we match</li>
+        </ul>
       </div>
+      <ResumeArt />
     </section>
   );
 }
@@ -278,7 +316,9 @@ export default function Landing() {
         )}
       </div>
 
-      {profile ? (
+      <ResumeSection jobs={totals?.jobs} />
+
+      {profile && (
         <div class="pref-card">
           <div class="pref-head">
             <span class="pref-icon" aria-hidden="true">🎯</span>
@@ -293,8 +333,6 @@ export default function Landing() {
             <a class="btn xl ghostish" href="#/resume">Update from a resume</a>
           </div>
         </div>
-      ) : (
-        <ResumeSection jobs={totals?.jobs} />
       )}
 
       {totals && (
